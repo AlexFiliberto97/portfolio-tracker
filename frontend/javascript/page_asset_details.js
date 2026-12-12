@@ -140,6 +140,18 @@ const SAFE_POSITIONS = [
 
 
 
+//favorite star toggle: visual only for now
+//todo: call the backend to add/remove the asset from favorites and load the initial state
+function setup_favorite_button(){
+    const favorite_btn = document.getElementById("favorite-btn");
+    favorite_btn.addEventListener("click", () => {
+        const is_favorite = favorite_btn.classList.toggle("active");
+        favorite_btn.setAttribute("aria-pressed", String(is_favorite));
+        favorite_btn.title = is_favorite ? "Remove from favorites" : "Add to favorites";
+    });
+}
+setup_favorite_button();
+
 //
 function hide_all_panels(){
     document.getElementById("revenue-chart").classList.add("invisible");

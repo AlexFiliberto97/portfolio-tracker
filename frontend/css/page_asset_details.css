@@ -76,6 +76,67 @@ body {
     background: transparent;
 }
 
+/* small box on the left of the thumbnail with the favorite star */
+.favorite-box {
+    position: absolute;
+    top: 46px; /* vertically centered on #asset-thumbnail: 11px + (110px - 40px) / 2 */
+    left: 140px;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #29292e;
+    border-radius: 4px;
+    background: #16161a;
+}
+
+.favorite-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #6b6b75;
+    transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.favorite-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    transition: fill 0.15s ease;
+}
+
+.favorite-btn:hover {
+    color: #c8c8c8;
+    background-color: #1f1f24;
+}
+
+.favorite-btn:active {
+    transform: scale(0.9);
+}
+
+.favorite-btn:focus-visible {
+    outline: 1px solid #f5b301;
+    outline-offset: 1px;
+}
+
+.favorite-btn.active {
+    color: #f5b301;
+}
+
+.favorite-btn.active svg {
+    fill: currentColor;
+}
+
 .asset-long-name {
     position: absolute;
     left: 26.1%;
