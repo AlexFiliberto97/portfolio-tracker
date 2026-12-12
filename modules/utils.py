@@ -1,0 +1,96 @@
+
+from dateutil.relativedelta import relativedelta
+from datetime import datetime
+import pandas as pd
+import requests
+import calendar
+import math
+import time
+import json
+import re
+
+#get recent n months labels
+def get_recent_months_labels(n):
+    now = datetime.now()
+    labels = []
+    for i in range(n - 1, -1, -1):
+        year = now.year
+        month = now.month - i
+        while month <= 0:
+            month += 12
+            year -= 1
+        labels.append(calendar.month_abbr[month])
+    return labels
+
+#get quarter label of given date
+def get_quarter_label(date_obj):
+    quarter = (date_obj.month - 1) // 3 + 1
+    year_short = str(date_obj.year)[-2:]
+    return f"Q{quarter} {year_short}"
+
+#get label for next quarter
+def get_next_quarter_label():
+    return get_quarter_label(datetime.now() +relativedelta(months=1))
+
+# get asset info by asset_id from asset_info_dict
+def get_asset_info_from_dict(asset_id, asset_info_dict):
+    for asset_info in asset_info_dict["assets"]:
+        if asset_info["asset_id"] == asset_id:
+            return asset_info
+    return None
+
+#sanitize data removing
+def sanitize_data(data):
+    if isinstance(data, dict):
+        return {k: sanitize_data(v) for k, v in data.items()}
+    elif isinstance(data, list):
+        return [sanitize_data(v) for v in data]
+    elif isinstance(data, (float, int)):
+        if math.isnan(data) or math.isinf(data):
+            return None
+        return data
+    elif pd.isna(data):
+        return None
+    return data
+
+# retrieve asset info from cache
+def get_asset_info_from_cache(asset_id):
+    cache = json.load(open("data/cache.json", "r"))
+    if asset_id in cache.keys():
+        asset_info = cache[asset_id]
+        current_timestamp = int(time.time())
+        if asset_info["expiration_timestamp"] >= current_timestamp:
+            return asset_info
+        else:
+            # remove element from the cache
+            del cache[asset_id]
+            json.dump(cache, open("data/cache.json", "w"))
+    return None
+
+# write an asset_info into the cache
+def put_asset_info_to_cache(asset_id, asset_info):
+    cache = json.load(open("data/cache.json", "r"))
+    expiration_timestamp = int(time.time() + 7200)
+    cache[asset_id] = asset_info
+    cache[asset_id]["expiration_timestamp"] = expiration_timestamp
+    json.dump(cache, open("data/cache.json", "w"))
+
+#get the currency conversion rates dict
+#def get_currency_conversion_rates():
+#    conversion_rates = get_asset_info_from_cache("conversion_rates")
+#    if conversion_rates:
+#        return conversion_rates
+#    response = requests.get("https://open.er-api.com/v6/latest/USD")
+#    data = response.json()
+#    put_asset_info_to_cache("conversion_rates", data["rates"])
+#    return data["rates"]
+
+#convert some prices (list) from a given base currency to a destination currency
+#def prices_currency_conversion(original_prices, base_currency, destination_currency):
+#    base_currency = base_currency.upper()
+#    destination_currency = destination_currency.upper()
+#    if base_currency != destination_currency:
+#        currency_conversion_rates = get_currency_conversion_rates()
+#        conversion_rate = currency_conversion_rates[base_currency] / currency_conversion_rates[destination_currency]
+#        return [p * conversion_rate for p in original_prices]
+#    return original_prices

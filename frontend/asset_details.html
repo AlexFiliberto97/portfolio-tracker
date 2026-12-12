@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Syne:wght@800&family=Unbounded:wght@900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/page_asset_details.css">
+    <link rel="stylesheet" href="css/top_bar.css">
+</head>
+<body>
+
+    <!-- current asset id -->
+    <input type="hidden" id="asset-id" value="">
+
+    <div class="top-bar">
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="assetSearchInput" placeholder="Search for an asset" autocomplete="off">
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </div>
+
+    <!-- sidebar --->
+    <div class="sidebar"></div>
+
+    <!--- contains asset header information and historical price chart --->
+    <div class="main-container">
+
+        <div class="asset-thumbnail" id="asset-thumbnail"></div>
+        <div class="tags-area" id="tags-area"></div>
+        <div class="asset-long-name">
+            <span id="asset-long-name"></span>
+            <span id="ticker-badge" class="ticker-badge"></span>
+        </div>
+
+        <span class="price-area">
+            <span id="price-value"></span>
+            <span id="currency-area"></span>
+            <span id="price-change-badge" class="change-badge"></span>
+        </span>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <div class="timeframe-selector">
+                    <button class="tf-btn">1D</button>
+                    <button class="tf-btn">1W</button>
+                    <button class="tf-btn">1M</button>
+                    <button class="tf-btn">6M</button>
+                    <button class="tf-btn">1Y</button>
+                    <button class="tf-btn active">YTD</button>
+                    <button class="tf-btn">MAX</button>
+                </div>
+            </div>
+            <div id="price-chart-tooltip" class="chart-tooltip"></div>
+            <canvas id="financialChart"></canvas>
+        </div>
+    </div>
+
+    <!--- contains revenue/financials chart --->
+    <div class="revenue-chart" id="revenue-chart">
+           <div class="bloomberg-pill-switch" id="earningsPeriodSwitch">
+            <button class="pill-btn active" data-period="quarterly">Quarterly</button>
+            <button class="pill-btn" data-period="annually">Annually</button>
+        </div>
+        <canvas id="revenueChart"></canvas>
+    </div>
+
+    <!--- contains analyst recommendations chart --->
+    <div class="range-card" id="recommendations-chart">
+        <canvas id="analystRecChart"></canvas>
+    </div>
+
+    <!--- contains earnings per share chart --->
+    <div class="eps-card" id="esp-chart">
+        <canvas id="epsSurpriseChart"></canvas>
+    </div>
+
+    <!--- contains list of news related to asset --->
+    <div class="news-card" id="news-card">
+        <div class="news-list" id="news-list"></div>
+    </div>
+
+    <!--- contains the dividends chart --->
+    <div class="dividends-card" id="dividends-chart">
+        <canvas id="dividendsChartCanvas"></canvas>
+    </div>
+
+    <!--- contains the BTC rainbow chart --->
+    <div class="eps-card" id="rainbow-chart">
+        <canvas id="rainbowChartCanvas"></canvas>
+    </div>
+
+    <!--- crypto supply info card --->
+    <div class="range-card" id="supply-card">
+
+        <div class="supply-title">Token Info</div>
+        <div class="supply-row">
+            <span class="supply-label">Circulating Supply</span>
+            <span class="supply-value supply-highlight" id="val-circulating"></span>
+        </div>
+
+        <div class="supply-divider"></div>
+        <div class="supply-row">
+            <span class="supply-label">Total Supply</span>
+            <span class="supply-value" id="val-total"></span>
+        </div>
+
+        <div class="supply-divider"></div>
+        <div class="supply-row">
+            <span class="supply-label">Max Supply</span>
+            <span class="supply-value" id="val-max"></span>
+        </div>
+
+        <div class="supply-divider"></div>
+        <div class="supply-row">
+            <span class="supply-label">Website</span>
+            <a href="#" id="val-website" class="supply-link" target="_blank" rel="noopener"></a>
+        </div>
+
+        <div class="supply-divider"></div>
+        <div class="supply-row">
+            <span class="supply-label">Launch Date</span>
+            <span class="supply-value" id="val-launch"></span>
+        </div>
+
+        <div class="supply-divider"></div>
+        <div class="supply-tags-container">
+            <!---<span class="supply-label" style="display: block; margin-bottom: 4px;">Tags</span>--->
+            <div class="supply-tags-list" id="val-tags">
+                <span class="crypto-tag">DIO</span>
+            </div>
+        </div>
+    </div>
+
+    <!---->
+    <div class="revenue-chart" id="yield-panel">
+        <!----<canvas id="revenueChart"></canvas>--->
+        <canvas id="yieldHorizontalChart"></canvas>
+    </div>
+
+    <!----->
+    <div class="revenue-chart" id="pie-chart_container">
+        <canvas id="etfAllocationChart"></canvas>
+         <!---<div class="pie-chart-container">
+         </div>
+        <div id="etfLegend" class="legend-test"></div>---->
+    </div>
+
+
+    <script src="javascript/search_bar.js"></script>
+    <script type="module" src="javascript/page_asset_details.js"></script>
+
+</body>
+</html>
