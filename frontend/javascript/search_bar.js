@@ -11,15 +11,23 @@ window.addEventListener('pywebviewready', async () => {
 
 const NO_MATCH = -1;
 
+//the list is very long, so only the best matches are shown
+const MAX_RESULTS = 50;
+
+//lower case without accents, e.g. "Nestlé" -> "nestle"
+function normalize_text(text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
 //0: same ticker or name, 1: the ticker or the name starts with the query, 2: it contains the query, 3: it contains all its words
 function get_match_rank(asset, query) {
     //the id of the cryptos is skipped because it always ends with USDT (e.g. BTCUSDT), unless it's typed in full
-    const texts = [asset.asset_name, asset.asset_ticker].map(text => text.toLowerCase());
+    const texts = [asset.asset_name, asset.asset_ticker].map(normalize_text);
     const id = asset.asset_id.toLowerCase();
     if (asset.asset_type !== 'crypto' || query === id) texts.push(id);
 
-    //the ticker of the ETFs also counts without the exchange (e.g. SWDA for SWDA.MI)
-    if (asset.asset_type === 'etf') texts.push(asset.asset_ticker.split('.')[0].toLowerCase());
+    //the ticker also counts without the exchange (e.g. SWDA for SWDA.MI)
+    if (asset.asset_type !== 'crypto') texts.push(asset.asset_ticker.split('.')[0].toLowerCase());
 
     if (texts.includes(query)) return 0;
     if (texts.some(text => text.startsWith(query))) return 1;
@@ -31,7 +39,7 @@ function get_match_rank(asset, query) {
 //event listener (typing on searchbar)
 searchInput.addEventListener('input', async (e) => {
 
-    const query = e.target.value.toLowerCase().trim();
+    const query = normalize_text(e.target.value).trim();
     if (query.length === 0) {
         searchResults.classList.remove('active');
         searchResults.innerHTML = '';
@@ -43,6 +51,7 @@ searchInput.addEventListener('input', async (e) => {
         .map(asset => ({ asset, rank: get_match_rank(asset, query) }))
         .filter(match => match.rank !== NO_MATCH)
         .sort((a, b) => a.rank - b.rank)
+        .slice(0, MAX_RESULTS)
         .map(match => match.asset);
     renderResults(filtered);
 });

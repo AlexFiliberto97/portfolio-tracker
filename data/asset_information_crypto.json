@@ -2,7 +2,7 @@
   {
     "asset_id": "BTCUSDT",
     "asset_type": "crypto",
-    "asset_thumbnail": "images/BTC.webp",
+    "asset_thumbnail": "images/crypto/BTC.webp",
     "asset_tags": [
       "crypto_tag"
     ],
@@ -13,7 +13,7 @@
   {
     "asset_id": "ETHUSDT",
     "asset_type": "crypto",
-    "asset_thumbnail": "images/ETH.png",
+    "asset_thumbnail": "images/crypto/ETH.png",
     "asset_tags": [
       "crypto_tag"
     ],
@@ -255,7 +255,7 @@
   {
     "asset_id": "PEPEUSDT",
     "asset_type": "crypto",
-    "asset_thumbnail": "images/PEPE.png",
+    "asset_thumbnail": "images/crypto/PEPE.png",
     "asset_tags": [
       "crypto_tag"
     ],

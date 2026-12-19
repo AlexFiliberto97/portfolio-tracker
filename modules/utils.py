@@ -3,6 +3,7 @@ from dateutil.relativedelta import relativedelta
 from datetime import datetime
 import pandas as pd
 import requests
+import unicodedata
 import calendar
 import math
 import time
@@ -56,26 +57,45 @@ def get_asset_info_from_dict(asset_id, asset_info_dict):
 
 # words ignored when comparing the names of two companies
 COMPANY_SUFFIXES = {
-    "the", "and", "inc", "incorporated", "corp", "corporation", "co", "company", "companies", "ltd", "limited", "plc",
-    "nv", "sa", "ag", "se", "holding", "holdings", "group", "technologies", "international"
+    "the", "and", "incorporated", "corporation", "company", "companies", "limited", "plc", "nv", "sa", "ag", "se",
+    "holding", "holdings", "group", "technologies", "international", "kgaa", "spa", "ab", "asa", "oyj", "as", "sca"
 }
 
-# e.g. "Alphabet, Inc. A" and "Alphabet Inc." -> "alphabet"
-def normalize_company_name(name):
-    name = re.sub(r"\s+[ABC]$", "", name.strip()).lower()     #share class
-    name = name.replace(".com", " ").replace("'", "").replace(".", "")
-    words = re.sub(r"[^a-z0-9]+", " ", name).split()
-    return " ".join(word for word in words if word not in COMPANY_SUFFIXES)
+# legal forms written in more than one way
+LEGAL_FORMS = {
+    "inc": "incorporated", "corp": "corporation", "co": "company", "ltd": "limited", "aktiengesellschaft": "ag",
+    "societe anonyme": "sa", "societe europeenne": "se", "societe en commandite par actions": "sca", "publ": ""
+}
+
+# e.g. "Alphabet, Inc. A" and "Alphabet Inc. Class A" -> "alphabet" ("alphabet incorporated" if the suffixes are kept)
+def normalize_company_name(name, keep_suffixes=False):
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()     #e.g. "Nestlé" -> "Nestle"
+    name = re.sub(r"\s+((Class|Series) [A-Z]|Pref|[ABC])\b.*$", "", name.strip()).lower()     #share class
+    name = name.replace(".com", " ").replace("'", "").replace(".", "").replace("a/s", "as")
+    name = " ".join(re.sub(r"[^a-z0-9]+", " ", name).split())
+    for form, replacement in LEGAL_FORMS.items():
+        name = re.sub(rf"\b{form}\b", replacement, name)
+    return " ".join(word for word in name.split() if keep_suffixes or word not in COMPANY_SUFFIXES)
 
 # find the tracked stock of each company: {company name: asset info}, the companies that are not tracked are missing
 # (the names must be the same, so a company is never confused with a similar one)
 def find_stocks_by_company_name(company_names, asset_info_dict):
-    stocks = {}
+    full_names, short_names, tickers = {}, {}, {}
     for asset_info in asset_info_dict["assets"]:
         if asset_info["asset_type"] == "stock":
-            stocks[normalize_company_name(asset_info["asset_name"])] = asset_info
-            stocks[asset_info["asset_ticker"]] = asset_info     #sometimes the ticker is used as name (e.g. AMD)
-    matches = {name: stocks.get(name) or stocks.get(normalize_company_name(name)) for name in company_names}
+            #a company can have more than one stock (e.g. share classes): the first one is used
+            full_names.setdefault(normalize_company_name(asset_info["asset_name"], keep_suffixes=True), asset_info)
+            short_names.setdefault(normalize_company_name(asset_info["asset_name"]), asset_info)
+            tickers.setdefault(asset_info["asset_ticker"], asset_info)
+    short_names.pop("", None)     #names made only of ignored words
+
+    #the legal form is needed for the companies with the same name (e.g. Merck & Co. and Merck KGaA)
+    #sometimes the ticker is used as name (e.g. AMD)
+    matches = {
+        name: full_names.get(normalize_company_name(name, keep_suffixes=True))
+              or short_names.get(normalize_company_name(name)) or tickers.get(name)
+        for name in company_names
+    }
     return {name: stock for name, stock in matches.items() if stock}
 
 #sanitize data removing

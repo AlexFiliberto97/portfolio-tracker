@@ -24,11 +24,22 @@ def get_asset_price_from_yahoo(asset, price_timeframe="YTD", reference_currency=
 
     # retrieving asset price history
     asset_df = asset.history(period=timeframes_dict[price_timeframe]['period'], interval=timeframes_dict[price_timeframe]['interval'])
-    asset_df['timestamp'] = asset_df.index.astype('int64').dropna()
-    price_tooltips = asset_df.index.strftime('%b %d %Y %I:%M %p').tolist()
+    # the less traded stocks can have no intraday prices: the ones of the last week are used, or else the daily ones
+    for interval in ("15m", "1d"):
+        if asset_df.empty:
+            asset_df = asset.history(period="5d", interval=interval)
+    # yahoo sometimes returns days without a price (NaN), which would break the whole page:
+    # the last one gets the current market price, the others are removed
+    market_price = asset.history_metadata.get("regularMarketPrice")
+    if len(asset_df) > 0 and pd.isna(asset_df["Close"].iloc[-1]) and market_price is not None:
+        asset_df.loc[asset_df.index[-1], "Close"] = market_price
+    asset_df = asset_df.dropna(subset=['Close'])
+    asset_df['timestamp'] = asset_df.index.astype('int64')
     if price_timeframe == 'YTD':
         current_year_first_day = int(pd.Timestamp(year=pd.Timestamp.now().year, month=1, day=1, tz='UTC').timestamp())
         asset_df = asset_df[asset_df["timestamp"] >= current_year_first_day]
+
+    price_tooltips = asset_df.index.strftime('%b %d %Y %I:%M %p').tolist()
 
     # adjusting dates based on timeframe
     if price_timeframe == '1D':
@@ -56,7 +67,7 @@ def get_asset_price_from_yahoo(asset, price_timeframe="YTD", reference_currency=
         "historical_volumes": historical_volumes,
         "price_labels": price_labels,
         "price_tooltips": price_tooltips,
-        "last_price": round(historical_prices[-1], 2),
+        "last_price": round(historical_prices[-1], 2 if historical_prices[-1] >= 1 else 4),
         "price_change": round((historical_prices[-1] - historical_prices[0]) / historical_prices[0] * 100, 2)
     }
 
@@ -69,6 +80,8 @@ def get_asset_price_from_yahoo(asset, price_timeframe="YTD", reference_currency=
 # retrieving asset analyst recommendations
 def get_asset_analyst_recommendations(asset):
     recs = asset.recommendations
+    if "strongSell" not in recs.columns:     #no analysts follow the stock
+        return None
     return {
         "labels": get_recent_months_labels(recs.shape[0]),
         "strongSell": recs["strongSell"].values.tolist(),
@@ -148,7 +161,7 @@ def get_asset_financials(asset, n_labels=4):
 
 # retrieving earnings per share and estimate, None if there is no data
 def get_earnings_per_share(esp_data, esp_estimate_data):
-    if "epsActual" not in esp_data.columns or "epsEstimate" not in esp_data.columns:
+    if "epsActual" not in esp_data.columns or "epsEstimate" not in esp_data.columns or "avg" not in esp_estimate_data.columns:
         return None
     estimate_earnings = esp_data["epsEstimate"].values.tolist() + [float(esp_estimate_data.loc['+1q', 'avg'])]
     return {
@@ -201,6 +214,19 @@ def get_asset_news(ticker, max_news=8):
     ]
 
 
+# yahoo links the news about the foreign companies to their stock traded in the US (e.g. NSRGY for Nestlé),
+# so it's searched by name: the names must be the same, so a company is never confused with a similar one
+def get_foreign_stock_news(company_name):
+    name = normalize_company_name(company_name)
+    for quote in yf.Search(company_name, max_results=10, news_count=0).quotes:
+        quote_name = normalize_company_name(quote.get("longname") or quote.get("shortname") or "")
+        if quote.get("quoteType") == "EQUITY" and "." not in quote["symbol"] and quote_name == name:
+            news = get_asset_news(quote["symbol"])
+            if news:
+                return news
+    return []
+
+
 # run a retrieval function, returning a default value if it fails
 # (a missing piece of data should hide its own chart, not break the whole page)
 # the error is added to the errors list
@@ -247,6 +273,8 @@ def get_asset_information(asset_id):
 
     # getting asset news
     asset_info["news"] = get_or_default(lambda: get_asset_news(asset_id), errors, [])
+    if not asset_info["news"] and "." in asset_id:
+        asset_info["news"] = get_or_default(lambda: get_foreign_stock_news(asset.info["longName"]), errors, [])
 
     # getting asset dividends
     asset_info["dividends"] = get_or_default(lambda: get_asset_dividends(asset.dividends), errors)
