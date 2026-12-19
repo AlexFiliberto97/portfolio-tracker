@@ -1,5 +1,6 @@
 
 from modules.utils import *
+from yfinance.data import YfData
 import yfinance as yf
 import pandas as pd
 
@@ -78,32 +79,77 @@ def get_asset_analyst_recommendations(asset):
     }
 
 
-# retrieving asset revenue and net income (quarterly and annually)
+# retrieving (total revenue, net income) by period end date (quarterly and annually)
+# yahoo removed "Total Revenue" from the endpoint used by yfinance, but still returns it here
+# note: "Operating Revenue" is not a valid replacement (it's wrong for companies like V, PM, META)
+def get_income_statements(ticker):
+    response = YfData().get(
+        f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{ticker}",
+        params={"modules": "incomeStatementHistory,incomeStatementHistoryQuarterly"}
+    )
+    response.raise_for_status()
+    data = response.json()["quoteSummary"]["result"][0]
+
+    # yahoo uses 0 for missing values
+    def _get_value(statement, field):
+        return statement.get(field, {}).get("raw") or None
+
+    def _get_statements(module):
+        return {
+            pd.Timestamp(statement["endDate"]["fmt"]): (
+                _get_value(statement, "totalRevenue"), _get_value(statement, "netIncome")
+            )
+            for statement in data.get(module, {}).get("incomeStatementHistory", [])
+        }
+
+    return _get_statements("incomeStatementHistoryQuarterly"), _get_statements("incomeStatementHistory")
+
+
+# retrieving asset revenue and net income (quarterly and annually), None if there is no data
 def get_asset_financials(asset, n_labels=4):
-    def _get_financials(financials_data, is_quarterly=False):
+    def _get_financials(financials_data, statements, is_quarterly=False):
+        nan = float("nan")
+        labels, revenues, net_income = [], [], []
+
+        # each source can miss some periods (usually the latest one), so both are used
+        dates = sorted(set(financials_data.columns) | set(statements), reverse=True)
+        for date in dates[:n_labels]:
+            yf_statement = financials_data[date] if date in financials_data.columns else {}
+            revenue, income = statements.get(date, (None, None))
+            if revenue is None:
+                # gross profit + cost of revenue = total revenue
+                revenue = yf_statement.get("Gross Profit", nan) + yf_statement.get("Cost Of Revenue", nan)
+            if not pd.isna(yf_statement.get("Net Income", nan)):
+                income = yf_statement["Net Income"]
+            if pd.isna(revenue): continue
+            labels.append(get_quarter_label(date) if is_quarterly else date.year)
+            revenues.append(float(revenue))
+            net_income.append(nan if income is None else float(income))
+
+        if not labels:
+            return None
+
         unit_divisor_dict = {"M": 1e6, "B": 1e9}
-        labels = financials_data.loc["Total Revenue"].index.tolist()[:n_labels]
-        labels = [get_quarter_label(ql) for ql in labels] if is_quarterly else [l.year for l in labels]
-        revenues = financials_data.loc["Total Revenue"].tolist()[:n_labels]
-        net_income = financials_data.loc["Net Income"].tolist()[:n_labels]
-        unit = "M" if max(revenues + net_income) < 1e9 else "B"
-        revenues = [round(r / unit_divisor_dict[unit], 1) for r in revenues]
-        net_income = [round(r / unit_divisor_dict[unit], 1) for r in net_income]
+        unit = "M" if max(v for v in revenues + net_income if not pd.isna(v)) < 1e9 else "B"
         return {
             "labels": labels,
-            "revenues": revenues,
-            "net_income": net_income,
+            "revenues": [round(r / unit_divisor_dict[unit], 1) for r in revenues],
+            "net_income": [round(n / unit_divisor_dict[unit], 1) for n in net_income],
             "unit": unit
         }
 
     # retrieving asset financials data
-    quarterly_financials = asset.quarterly_financials
-    annually_financials = asset.financials
-    return _get_financials(quarterly_financials, is_quarterly=True), _get_financials(annually_financials)
+    quarterly_statements, annual_statements = get_income_statements(asset.ticker)
+    return (
+        _get_financials(asset.quarterly_financials, quarterly_statements, is_quarterly=True),
+        _get_financials(asset.financials, annual_statements)
+    )
 
 
-# retrieving earnings per share and estimate
+# retrieving earnings per share and estimate, None if there is no data
 def get_earnings_per_share(esp_data, esp_estimate_data):
+    if "epsActual" not in esp_data.columns or "epsEstimate" not in esp_data.columns:
+        return None
     estimate_earnings = esp_data["epsEstimate"].values.tolist() + [float(esp_estimate_data.loc['+1q', 'avg'])]
     return {
         "labels": [get_quarter_label(l) for l in esp_data.index.tolist()] + [get_next_quarter_label()],
@@ -149,6 +195,16 @@ def get_asset_news(news_data, max_news=4):
     return res
 
 
+# run a retrieval function, returning a default value if it fails
+# (a missing piece of data should hide its own chart, not break the whole page)
+def get_or_default(retrieve, default=None):
+    try:
+        return retrieve()
+    except Exception as e:
+        print(f"[YahooFinance] data not available: {e!r}")
+        return default
+
+
 # retrieving asset info from yahoo finance
 def get_asset_information(asset_id):
 
@@ -167,18 +223,22 @@ def get_asset_information(asset_id):
     #asset_info["price"]["price_change"] =  round((h_prices[-1] - h_prices[0])/h_prices[0] *100, 2)
 
     # getting asset analyst recommendations
-    asset_info["analyst_recommendations"] = get_asset_analyst_recommendations(asset)
-    quarterly_financials, annual_financials = get_asset_financials(asset)
+    asset_info["analyst_recommendations"] = get_or_default(lambda: get_asset_analyst_recommendations(asset))
+
+    # getting revenue and net income
+    quarterly_financials, annual_financials = get_or_default(lambda: get_asset_financials(asset), (None, None))
     asset_info["quarterly_financials"] = quarterly_financials
     asset_info["annual_financials"] = annual_financials
 
     # getting earnings per share and estimate
-    asset_info["earnings_per_share"] = get_earnings_per_share(asset.earnings_history, asset.get_earnings_estimate())
+    asset_info["earnings_per_share"] = get_or_default(
+        lambda: get_earnings_per_share(asset.earnings_history, asset.get_earnings_estimate())
+    )
 
     # getting asset news
     #asset_info["news"] = get_asset_news(asset.news)
-    asset_info["news"] = {}
+    asset_info["news"] = []
 
     # getting asset dividends
-    asset_info["dividends"] = get_asset_dividends(asset.dividends)
+    asset_info["dividends"] = get_or_default(lambda: get_asset_dividends(asset.dividends))
     return sanitize_data(asset_info)

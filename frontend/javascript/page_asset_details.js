@@ -165,6 +165,20 @@ function hide_all_panels(){
     document.getElementById("pie-chart_container").classList.add("invisible");
 }
 
+//quarterly or annual financials (null if not available)
+function get_financials(asset_info, period){
+    return period === "annually" ? asset_info.annual_financials : asset_info.quarterly_financials;
+}
+
+async function draw_revenue_chart(financials){
+    await generate_revenue_chart(
+        financials.labels,
+        financials.revenues,
+        financials.net_income,
+        financials.unit
+    );
+}
+
 //wait for page listener to be ready
 window.addEventListener('pywebviewready', async () => {
 
@@ -218,37 +232,45 @@ window.addEventListener('pywebviewready', async () => {
 
     if (asset_info.asset_type === "stock"){
 
-        //generating revenue chart (quarterly)
-        document.getElementById("revenue-chart").classList.remove("invisible");
-        await generate_revenue_chart(
-            asset_info.quarterly_financials.labels,
-            asset_info.quarterly_financials.revenues,
-            asset_info.quarterly_financials.net_income,
-            asset_info.quarterly_financials.unit
-        );
+        //generating revenue chart (quarterly, or annually if there is no quarterly data)
+        const default_period = asset_info.quarterly_financials ? "quarterly" : "annually";
+        if (get_financials(asset_info, default_period)){
+            document.getElementById("revenue-chart").classList.remove("invisible");
+            pillButtons.forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.period === default_period);
+                btn.classList.toggle("invisible", !get_financials(asset_info, btn.dataset.period));
+            });
+            await draw_revenue_chart(get_financials(asset_info, default_period));
+        }
 
         // generate analyst recommendation chart
-        document.getElementById("recommendations-chart").classList.remove("invisible");
-        await generate_analyst_recommendation_chart(
-            asset_info.analyst_recommendations.labels,
-            asset_info.analyst_recommendations.strongSell,
-            asset_info.analyst_recommendations.sell,
-            asset_info.analyst_recommendations.hold,
-            asset_info.analyst_recommendations.buy,
-            asset_info.analyst_recommendations.strongBuy
-        );
+        if (asset_info.analyst_recommendations){
+            document.getElementById("recommendations-chart").classList.remove("invisible");
+            await generate_analyst_recommendation_chart(
+                asset_info.analyst_recommendations.labels,
+                asset_info.analyst_recommendations.strongSell,
+                asset_info.analyst_recommendations.sell,
+                asset_info.analyst_recommendations.hold,
+                asset_info.analyst_recommendations.buy,
+                asset_info.analyst_recommendations.strongBuy
+            );
+        }
 
         //generate earnings per share chart
-        document.getElementById("esp-chart").classList.remove("invisible");
-        await generate_earnings_per_share_chart(
-            asset_info.earnings_per_share.labels,
-            asset_info.earnings_per_share.actual,
-            asset_info.earnings_per_share.estimate
-        );
+        if (asset_info.earnings_per_share){
+            document.getElementById("esp-chart").classList.remove("invisible");
+            await generate_earnings_per_share_chart(
+                asset_info.earnings_per_share.labels,
+                asset_info.earnings_per_share.actual,
+                asset_info.earnings_per_share.estimate
+            );
+        }
 
         //generate news chart
-        document.getElementById("news-card").classList.remove("invisible");
-        generate_news_chart(asset_info.news);
+        if (asset_info.news && asset_info.news.length > 0){
+            document.getElementById("news-card").classList.remove("invisible");
+            generate_news_chart(asset_info.news);
+        }
 
         //generate dividends chart
         if (asset_info.dividends != null){
@@ -361,21 +383,8 @@ pillButtons.forEach(button => {
         const asset_id = document.getElementById("asset-id").value;
         let asset_info = await window.pywebview.api.get_asset_information(asset_id, false, "YTD", true);
 
-        //generating revenue chart (annually)
-        if (period === "annually"){
-            await generate_revenue_chart(
-                asset_info.annual_financials.labels,
-                asset_info.annual_financials.revenues,
-                asset_info.annual_financials.net_income,
-                asset_info.annual_financials.unit
-            );
-        }else{
-              await generate_revenue_chart(
-                asset_info.quarterly_financials.labels,
-                asset_info.quarterly_financials.revenues,
-                asset_info.quarterly_financials.net_income,
-                asset_info.quarterly_financials.unit
-            );
-        }
+        //generating revenue chart for the selected period
+        const financials = get_financials(asset_info, period);
+        if (financials) await draw_revenue_chart(financials);
     });
 });
