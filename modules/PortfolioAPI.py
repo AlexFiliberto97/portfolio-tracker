@@ -25,6 +25,8 @@ class PortfolioAPI:
 
         # the cache contains everything but the prices of the other timeframes
         if asset_cache and price_timeframe == "YTD":
+            #the links are updated because some stocks could have been added after the asset was cached
+            self.link_holdings(asset_cache.get("top_holdings", []))
             return asset_cache
 
         # stock asset handling
@@ -47,14 +49,7 @@ class PortfolioAPI:
                 res = JustEtf.get_asset_price_from_yahoo(asset_info["asset_ticker"], price_timeframe)
                 return {"price": res}
             res = JustEtf.get_asset_information(asset_id, asset_info["asset_ticker"])
-
-            #icon and id (used for the link) of the holdings tracked by the app
-            names = [holding["name"] for holding in res["top_holdings"]]
-            stocks = utils.find_stocks_by_company_name(names, self.asset_information_dict)
-            for holding in res["top_holdings"]:
-                stock = stocks.get(holding["name"])
-                holding["asset_id"] = stock["asset_id"] if stock else None
-                holding["asset_thumbnail"] = stock["asset_thumbnail"] if stock else None
+            self.link_holdings(res["top_holdings"])
 
         # add asset basic info
         res["asset_id"] = asset_info["asset_id"]
@@ -74,6 +69,17 @@ class PortfolioAPI:
         if not res.pop("has_errors", False):
             utils.put_asset_info_to_cache(asset_id, res)
         return res
+
+    #add icon and id (used for the link) to the holdings tracked by the app
+    def link_holdings(self, holdings):
+        if not holdings:
+            return
+        names = [holding["name"] for holding in holdings]
+        stocks = utils.find_stocks_by_company_name(names, self.asset_information_dict)
+        for holding in holdings:
+            stock = stocks.get(holding["name"])
+            holding["asset_id"] = stock["asset_id"] if stock else None
+            holding["asset_thumbnail"] = stock["asset_thumbnail"] if stock else None
 
     #get full list of available assets
     def get_full_asset_list(self):

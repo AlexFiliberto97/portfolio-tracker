@@ -61,16 +61,18 @@ COMPANY_SUFFIXES = {
     "holding", "holdings", "group", "technologies", "international", "kgaa", "spa", "ab", "asa", "oyj", "as", "sca"
 }
 
-# legal forms written in more than one way
+# legal forms and other words written in more than one way
 LEGAL_FORMS = {
     "inc": "incorporated", "corp": "corporation", "co": "company", "ltd": "limited", "aktiengesellschaft": "ag",
-    "societe anonyme": "sa", "societe europeenne": "se", "societe en commandite par actions": "sca", "publ": ""
+    "societe anonyme": "sa", "societe europeenne": "se", "societe en commandite par actions": "sca", "publ": "",
+    "intl": "international", "cos": "companies", "svc": "service"
 }
 
 # e.g. "Alphabet, Inc. A" and "Alphabet Inc. Class A" -> "alphabet" ("alphabet incorporated" if the suffixes are kept)
 def normalize_company_name(name, keep_suffixes=False):
     name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()     #e.g. "Nestlé" -> "Nestle"
     name = re.sub(r"\s+((Class|Series) [A-Z]|Pref|[ABC])\b.*$", "", name.strip()).lower()     #share class
+    name = re.sub(r"^l'|\s*/us$", "", name)     #e.g. "L'Air Liquide" and "United Parcel Svc /US"
     name = name.replace(".com", " ").replace("'", "").replace(".", "").replace("a/s", "as")
     name = " ".join(re.sub(r"[^a-z0-9]+", " ", name).split())
     for form, replacement in LEGAL_FORMS.items():

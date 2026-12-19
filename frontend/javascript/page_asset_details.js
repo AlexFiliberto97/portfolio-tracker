@@ -209,6 +209,19 @@ function show_news_card(news, has_chart_below){
     generate_news_chart(news.slice(0, is_long ? LONG_NEWS_COUNT : SHORT_NEWS_COUNT));
 }
 
+//shows a chart card without data: only the title and a message, in place of the chart
+function show_empty_card(card_id, title, message){
+    const card = document.getElementById(card_id);
+    card.classList.remove("invisible");
+    card.classList.add("chart-card-empty");
+    [["card-title", title], ["card-empty", message]].forEach(([class_name, text]) => {
+        const element = document.createElement("div");
+        element.className = class_name;
+        element.textContent = text;
+        card.append(element);
+    });
+}
+
 //financials of the asset shown in the page, used by the quarterly/annually buttons
 let loaded_financials = {};
 
@@ -278,6 +291,8 @@ window.addEventListener('pywebviewready', async () => {
                 btn.classList.toggle("invisible", !get_financials(asset_info, btn.dataset.period));
             });
             await draw_revenue_chart(get_financials(asset_info, default_period));
+        }else{
+            show_empty_card("revenue-chart", "Revenue vs net income", "No financials available");
         }
 
         // generate analyst recommendation chart
@@ -291,6 +306,8 @@ window.addEventListener('pywebviewready', async () => {
                 asset_info.analyst_recommendations.buy,
                 asset_info.analyst_recommendations.strongBuy
             );
+        }else{
+            show_empty_card("recommendations-chart", "Analyst recommendations", "No recommendations available");
         }
 
         //generate earnings per share chart
@@ -301,14 +318,14 @@ window.addEventListener('pywebviewready', async () => {
                 asset_info.earnings_per_share.actual,
                 asset_info.earnings_per_share.estimate
             );
+        }else{
+            show_empty_card("esp-chart", "Earnings per share", "No earnings available");
         }
 
         //generate news chart (long version with more news if there is the dividends chart on its left)
-        if (asset_info.news && asset_info.news.length > 0){
-            show_news_card(asset_info.news, asset_info.dividends != null);
-        }
+        show_news_card(asset_info.news || [], asset_info.dividends != null);
 
-        //generate dividends chart
+        //generate dividends chart (the card is hidden if the company has never paid them)
         if (asset_info.dividends != null){
             document.getElementById("dividends-chart").classList.remove("invisible");
             generate_dividends_chart(asset_info.dividends.labels, asset_info.dividends.values);

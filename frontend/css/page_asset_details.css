@@ -514,6 +514,11 @@ body {
     padding: 0;
 }
 
+/* chart card without data: the title and the message are shown in place of the chart */
+.chart-card-empty > :not(.card-title, .card-empty) {
+    display: none !important;
+}
+
 /* message shown in the middle of a card without data */
 .card-empty {
     display: flex;
@@ -687,14 +692,16 @@ body {
 }
 
 /* allocation card (etf): title, doughnut on the left and legend on the right */
-#pie-chart_container .card-title {
+#pie-chart_container .card-title,
+.chart-card-empty .card-title {
     position: absolute;
     top: 17px;
     left: 0;
     right: 0;
 }
 
-#etf-allocation-empty {
+#etf-allocation-empty,
+.chart-card-empty .card-empty {
     position: absolute;
     inset: 0;
 }
