@@ -340,7 +340,7 @@ window.addEventListener('pywebviewready', async () => {
             document.getElementById("eth-btc-chart").classList.remove("invisible");
             generate_history_chart({
                 canvas_id: "ethBtcChartCanvas",
-                title: "Ethereum vs Bitcoin",
+                title: "ETH/BTC ratio",
                 history: asset_info.eth_btc,
                 rgb: ETH_BTC_RGB,
                 format_label: (value) => value.toFixed(2),
