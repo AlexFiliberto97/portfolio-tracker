@@ -203,8 +203,9 @@ const BITCOIN_RGB = "247, 147, 26";
 const ETHEREUM_RGB = "98, 126, 234";
 const ETH_BTC_RGB = "16, 185, 129";
 
-//color of the gold/silver ratio chart
-const GOLD_RGB = "234, 179, 8";
+//colors of the gold/silver ratio chart (the one of the metal shown in the page)
+const GOLD_RGB = "212, 160, 23";
+const SILVER_RGB = "192, 192, 200";
 
 //number of news in the normal card and in the long one (as tall as two cards)
 const SHORT_NEWS_COUNT = 4;
@@ -450,7 +451,7 @@ window.addEventListener('pywebviewready', async () => {
                 canvas_id: "goldSilverChartCanvas",
                 title: "Gold/silver ratio",
                 history: asset_info.gold_silver_ratio,
-                rgb: GOLD_RGB,
+                rgb: asset_id === "SI=F" ? SILVER_RGB : GOLD_RGB,
                 format_label: (value) => value.toFixed(0),
                 format_value: (value) => value.toFixed(2),
                 y_options: { min: 40 }
