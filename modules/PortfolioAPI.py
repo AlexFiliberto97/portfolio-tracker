@@ -5,6 +5,7 @@ from modules import CryptoPrices
 from modules import Favorites
 from modules.Accounts import Account
 from modules import JustEtf
+from modules import WebviewErrors
 from modules import utils
 
 class PortfolioAPI:
@@ -13,6 +14,7 @@ class PortfolioAPI:
         self.asset_information_dict = utils.load_asset_information()
         #private, otherwise pywebview would expose it to the pages
         self._account = Account()
+        WebviewErrors.ignore_page_left_errors()
 
     #get asset information
     def get_asset_information(
@@ -77,6 +79,13 @@ class PortfolioAPI:
         if not res.pop("has_errors", False):
             utils.put_asset_info_to_cache(asset_id, res)
         return res
+
+    #delete the saved data of a page, so they are retrieved again: an asset or (without asset_id) the favorites
+    def clear_saved_data(self, asset_id=None):
+        if asset_id:
+            utils.delete_asset_info_from_cache(asset_id)
+        else:
+            Favorites.prices_cache.clear()
 
     #add icon and id (used for the link) to the holdings tracked by the app
     def link_holdings(self, holdings):

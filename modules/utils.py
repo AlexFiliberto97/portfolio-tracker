@@ -149,6 +149,12 @@ def get_asset_info_from_cache(asset_id):
             save_cache(cache)
     return None
 
+# remove an asset from the cache
+def delete_asset_info_from_cache(asset_id):
+    cache = load_cache()
+    if cache.pop(asset_id, None):
+        save_cache(cache)
+
 # write an asset_info into the cache
 def put_asset_info_to_cache(asset_id, asset_info):
     cache = load_cache()
