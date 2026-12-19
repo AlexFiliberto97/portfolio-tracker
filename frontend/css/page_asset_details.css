@@ -694,6 +694,11 @@ body {
     right: 0;
 }
 
+#etf-allocation-empty {
+    position: absolute;
+    inset: 0;
+}
+
 .allocation-legend {
     position: absolute;
     top: 58px;

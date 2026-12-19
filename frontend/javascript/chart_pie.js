@@ -35,6 +35,7 @@ function draw_allocation(title, allocation) {
     if (allocation_chart) allocation_chart.destroy();
     document.getElementById('etf-allocation-title').textContent = title;
     draw_legend(allocation);
+    document.getElementById('etf-allocation-empty').classList.toggle('invisible', allocation.length > 0);
 
     allocation_chart = new Chart(document.getElementById('etfAllocationChart'), {
         type: 'doughnut',
@@ -82,5 +83,7 @@ export function generate_etf_pie_chart(container_id, etf_data) {
         });
     });
 
-    views.country();
+    //the countries are not available for the etfs about a single country (e.g. S&P 500)
+    const first_view = etf_data.countries.length === 0 && etf_data.sectors.length > 0 ? 'sector' : 'country';
+    container.querySelector(`.pill-btn[data-view="${first_view}"]`).click();
 }

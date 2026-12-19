@@ -93,6 +93,10 @@ def get_asset_price_from_yahoo(asset, price_timeframe="YTD", reference_currency=
     # retrieving asset price history
     asset_df = asset.history(period=timeframes_dict[price_timeframe]['period'],
                              interval=timeframes_dict[price_timeframe]['interval'])
+    # the less traded etfs can have no intraday prices: the ones of the last week are used, or else the daily ones
+    for interval in ("15m", "1d"):
+        if asset_df.empty:
+            asset_df = asset.history(period="5d", interval=interval)
     # yahoo sometimes returns days without a price (NaN), which would break the whole page:
     # the last one gets the current market price, the others are removed
     market_price = asset.history_metadata.get("regularMarketPrice")
@@ -132,19 +136,21 @@ def get_asset_price_from_yahoo(asset, price_timeframe="YTD", reference_currency=
 #
 def get_asset_information(asset_id, asset_ticker):
 
-    asset_overview = justetf_scraping.get_etf_overview(asset_id, include_gettex=False)
     asset_info = {
-        "countries": asset_overview["countries"],
-        "sectors": asset_overview["sectors"],
-        "top_holdings": asset_overview["top_holdings"],
+        "countries": [],
+        "sectors": [],
+        "top_holdings": [],
+        "etf_details": None
     }
 
-    #general info (the page is shown anyway if they are not available)
+    #allocation and general info (the page is shown anyway if justETF is not reachable)
     try:
+        asset_overview = justetf_scraping.get_etf_overview(asset_id, include_gettex=False)
+        for name in ("countries", "sectors", "top_holdings"):
+            asset_info[name] = asset_overview[name]
         asset_info["etf_details"] = get_etf_details(asset_id)
     except Exception as e:
         print(f"Error retrieving the justETF info of {asset_id}: {e}")
-        asset_info["etf_details"] = None
         asset_info["has_errors"] = True
 
     #news about the biggest holdings
@@ -155,13 +161,8 @@ def get_asset_information(asset_id, asset_ticker):
         asset_info["news"] = []
         asset_info["has_errors"] = True
 
-    #get reference currency
+    #get asset price and its currency (it depends on the exchange)
     asset = yf.Ticker(asset_ticker)
-    if asset_ticker.lower().endswith(('.mi', '.de', '.pa', '.ams', '.mc')):
-        asset_info["currency"] = "EUR"
-    else:
-        asset_info["currency"] = asset["currency"]
-
-    #get asset price
     asset_info["price"] = get_asset_price_from_yahoo(asset)
+    asset_info["currency"] = asset.history_metadata["currency"]
     return asset_info
