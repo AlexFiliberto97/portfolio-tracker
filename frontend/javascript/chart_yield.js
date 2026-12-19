@@ -19,6 +19,16 @@ export function generate_yield_card(containerId, yieldData) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
+    if (yieldData.length === 0) {
+        container.innerHTML = `
+            <div class="yield-card">
+                <div class="card-title">Yield & staking providers</div>
+                <div class="card-empty">No providers available</div>
+            </div>
+        `;
+        return;
+    }
+
     container.innerHTML = `
         <div class="yield-card">
             <div class="card-title">Yield & staking providers</div>

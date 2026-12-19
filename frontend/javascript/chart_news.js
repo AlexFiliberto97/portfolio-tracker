@@ -45,5 +45,8 @@ function create_news_item(news) {
 }
 
 export function generate_news_chart(news_data) {
-    document.getElementById('news-list').replaceChildren(...news_data.map(create_news_item));
+    const items = news_data.length > 0
+        ? news_data.map(create_news_item)
+        : [create_element('div', 'card-empty', 'No news available')];
+    document.getElementById('news-list').replaceChildren(...items);
 }

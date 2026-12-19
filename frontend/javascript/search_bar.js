@@ -9,6 +9,21 @@ window.addEventListener('pywebviewready', async () => {
     full_asset_list = await window.pywebview.api.get_full_asset_list();
 });
 
+const NO_MATCH = -1;
+
+//0: same ticker or name, 1: the ticker or the name starts with the query, 2: it contains the query
+function get_match_rank(asset, query) {
+    //the id of the cryptos is skipped because it always ends with USDT (e.g. BTCUSDT), unless it's typed in full
+    const texts = [asset.asset_name, asset.asset_ticker].map(text => text.toLowerCase());
+    const id = asset.asset_id.toLowerCase();
+    if (asset.asset_type !== 'crypto' || query === id) texts.push(id);
+
+    if (texts.includes(query)) return 0;
+    if (texts.some(text => text.startsWith(query))) return 1;
+    if (texts.some(text => text.includes(query))) return 2;
+    return NO_MATCH;
+}
+
 //event listener (typing on searchbar)
 searchInput.addEventListener('input', async (e) => {
 
@@ -19,11 +34,12 @@ searchInput.addEventListener('input', async (e) => {
         return;
     }
 
-    //search filter
-    const filtered = full_asset_list.filter(asset =>
-        asset.asset_name.toLowerCase().includes(query) ||
-        asset.asset_id.toLowerCase().includes(query)
-    );
+    //search filter: the best matches first, in the original order when they are equal
+    const filtered = full_asset_list
+        .map(asset => ({ asset, rank: get_match_rank(asset, query) }))
+        .filter(match => match.rank !== NO_MATCH)
+        .sort((a, b) => a.rank - b.rank)
+        .map(match => match.asset);
     renderResults(filtered);
 });
 

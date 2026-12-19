@@ -39,7 +39,7 @@ class PortfolioAPI:
             if get_price_only:
                 res = CryptoPrices.get_asset_price_from_binance(asset_id, price_timeframe)
                 return {"price": res}
-            res = CryptoPrices.get_asset_information(asset_id, asset_info["asset_name"], asset_info["asset_ticker"])
+            res = CryptoPrices.get_asset_information(asset_id, asset_info["cmc_id"])
 
         # etf asset handling
         elif asset_info["asset_type"] == "etf":

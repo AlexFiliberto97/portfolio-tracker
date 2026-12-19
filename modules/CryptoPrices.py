@@ -68,6 +68,14 @@ def generate_bitcoin_rainbow_chart():
 ####################################################################################################################
 
 #get crypto asset price from Binance
+#Binance trades some very cheap cryptos in packs (e.g. 1000SATS): number of units of each pack
+BINANCE_PACKS = {
+    "1000SATSUSDT": 1000,
+    "1000CATUSDT": 1000,
+    "1000CHEEMSUSDT": 1000,
+    "1MBABYDOGEUSDT": 1000000
+}
+
 def get_asset_price_from_binance(symbol, price_timeframe="YTD", reference_currency="USD"):
     timeframes_dict = {
         "1D": {'interval': '5m', 'limit': 288},
@@ -105,7 +113,7 @@ def get_asset_price_from_binance(symbol, price_timeframe="YTD", reference_curren
         'taker_buy_base', 'taker_buy_quote', 'ignore'
     ])
 
-    df['Close'] = df['Close'].astype(float)
+    df['Close'] = df['Close'].astype(float) / BINANCE_PACKS.get(symbol.upper(), 1)
     df['Volume'] = df['Volume'].astype(float)
     df.index = pd.to_datetime(df['open_time'], unit='ms', utc=True)
     df['timestamp'] = df.index.astype('int64') // 10 ** 9
@@ -133,43 +141,27 @@ def get_asset_price_from_binance(symbol, price_timeframe="YTD", reference_curren
         "price_change": round((historical_prices[-1] - historical_prices[0]) / historical_prices[0] * 100, 2)
     }
 
-#get supply info for a given crypto
-def get_supply_info_from_coinmarketcap(asset_name, symbol):
+#readable version of big numbers (e.g. 20110000 -> "20.11M")
+def format_supply(value):
+    if value is None:
+        return None
+    for divisor, unit in ((1e15, "Q"), (1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if value >= divisor:
+            return f"{value / divisor:.2f}".rstrip("0").rstrip(".") + unit
+    return f"{value:.2f}".rstrip("0").rstrip(".")
 
-    #find all occurrences of a give substring todo: maybe not needed
-    def find_all(html_source, string_to_find): return [m.start() for m in re.finditer(re.escape(string_to_find), html_source)]
-
-    #getting the page source code
-    asset_name = asset_name.replace(" ", "-")
-    headers = {"Accepts": "application/json", "X-CMC_PRO_API_KEY": CMC_API_KEY}
-    html_source = requests.get(f"https://coinmarketcap.com/currencies/{asset_name}/", headers=headers)
-    html_source =html_source.text
-
-    allowed_characters = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", " ", ".", "M", "B", "T"]
-    supply_denominations = ["Total supply", "Max. supply", "Circulating supply"]
-    res = {}
-
-    #find supply infos
-    for s in supply_denominations:
-        if s == "Max. supply" and "∞" in html_source:
-            res[s] = "∞"
-            continue
-
-        r = ""
-        for ind in find_all(html_source, s):
-            end_string_index = html_source[ind:].find(symbol.upper())
-            if end_string_index != -1:
-                for c in html_source[ind:ind + end_string_index][::-1]:
-                    if c not in allowed_characters:
-                        break
-                    r += c
-                break
-        res[s] = r[::-1].strip()
-
+#get supply info for a given crypto (by CoinMarketCap id)
+def get_supply_info_from_coinmarketcap(cmc_id):
+    response = requests.get(
+        "https://pro-api.coinmarketcap.com/v2/cryptocurrency/quotes/latest",
+        params={"id": cmc_id},
+        headers={"Accepts": "application/json", "X-CMC_PRO_API_KEY": CMC_API_KEY}
+    )
+    data = response.json()["data"][str(cmc_id)]
     return {
-        "total_supply": res["Total supply"],
-        "max_supply": res["Max. supply"],
-        "circulating_supply": res["Circulating supply"]
+        "total_supply": format_supply(data["total_supply"]),
+        "max_supply": "∞" if data.get("infinite_supply") else format_supply(data["max_supply"]),
+        "circulating_supply": format_supply(data["circulating_supply"])
     }
 
 #get news for a given crypto
@@ -192,30 +184,25 @@ def get_asset_news(asset_id, max_news=8):
 
 
 #get general asset info from coinmarketcap
-def get_asset_info_from_coinmarketcap(symbol):
+#the CoinMarketCap id is used because different cryptos can have the same symbol
+def get_asset_info_from_coinmarketcap(cmc_id):
 
     #retrieving asset info
-    parameters = {'symbol': symbol.upper()}
-    headers = {'Accepts': 'application/json', 'X-CMC_PRO_API_KEY': CMC_API_KEY}
     response = requests.get(
         "https://pro-api.coinmarketcap.com/v2/cryptocurrency/info",
-        params=parameters,
-        headers=headers
+        params={"id": cmc_id},
+        headers={"Accepts": "application/json", "X-CMC_PRO_API_KEY": CMC_API_KEY}
     )
-
-    data = response.json()
-    date_launched = None
-    if "date_launched" in data["data"][symbol][0]:
-        date_launched = data["data"][symbol][0]["date_launched"]
+    data = response.json()["data"][str(cmc_id)]
 
     #readable tags, without the investment funds holding the crypto (e.g. "Pantera Capital Portfolio")
-    tags = [tag.strip() for tag in data["data"][symbol][0]["tag-names"] or []]
+    tags = [tag.strip() for tag in data["tag-names"] or []]
     tags = [tag for tag in tags if not tag.endswith("Portfolio")]
 
+    websites = data["urls"]["website"]
     return {
-        "id": data["data"][symbol][0]["id"],
-        "website": data["data"][symbol][0]["urls"]["website"][0],
-        "date_launched": date_launched,
+        "website": websites[0] if websites else None,
+        "date_launched": data.get("date_launched"),
         "tags": tags
     }
 
@@ -310,7 +297,7 @@ def get_social_insights(asset_id, max_influencers=3):
         )
         data = res.json()["data"]
         detail = next((d for d in data.get("detail") or [] if d["range"] == "24h"), None)
-        if detail is None or detail.get("mindshareDisplay") is None or detail.get("sentiment") is None:
+        if detail is None or detail.get("mindshareDisplay") is None:
             return {}
 
         influencers = []
@@ -328,7 +315,7 @@ def get_social_insights(asset_id, max_influencers=3):
             "mindshare": float(detail["mindshareDisplay"]),
             "mindshare_change": float(detail.get("mindshareDisplayChange") or 0),
             "top_percent": round(float(top_percent)) if top_percent is not None else None,
-            "sentiment": float(detail["sentiment"]),
+            "sentiment": float(detail["sentiment"]) if detail.get("sentiment") is not None else None,     #missing for the less discussed cryptos
             "influencers": influencers
         }
     except Exception as e:
@@ -336,13 +323,13 @@ def get_social_insights(asset_id, max_influencers=3):
         return None
 
 # retrieving asset info from CoinMarketCap
-def get_asset_information(asset_id, asset_name, asset_symbol):
+def get_asset_information(asset_id, cmc_id):
 
     # generic asset info
     asset_info = {"currency": "USD", "price": {}}
 
     #getting extra asset info
-    extra_info = get_asset_info_from_coinmarketcap(asset_symbol)
+    extra_info = get_asset_info_from_coinmarketcap(cmc_id)
     asset_info["website"] = extra_info["website"]
     asset_info["date_launched"] = extra_info["date_launched"]
     asset_info["tags"] = extra_info["tags"]
@@ -351,13 +338,13 @@ def get_asset_information(asset_id, asset_name, asset_symbol):
     asset_info["price"] = get_asset_price_from_binance(asset_id)
 
     #getting asset supply info
-    asset_info["supply"] = get_supply_info_from_coinmarketcap(asset_name, asset_symbol)
+    asset_info["supply"] = get_supply_info_from_coinmarketcap(cmc_id)
 
     # getting asset news
-    asset_info["news"] = get_asset_news(extra_info["id"])
+    asset_info["news"] = get_asset_news(cmc_id)
 
     #getting asset yield
-    asset_info["yield"] = get_asset_yield(extra_info["id"])
+    asset_info["yield"] = get_asset_yield(cmc_id)
 
     #extra charts: rainbow (bitcoin only), ETH/BTC (ethereum only), dominance (both)
     #and social insights (all the other cryptos)
@@ -375,7 +362,7 @@ def get_asset_information(asset_id, asset_name, asset_symbol):
         asset_info["dominance"] = get_dominance(asset_id)
         asset_info["has_errors"] = asset_info["eth_btc"] is None or asset_info["dominance"] is None
     else:
-        asset_info["social"] = get_social_insights(extra_info["id"])
+        asset_info["social"] = get_social_insights(cmc_id)
         asset_info["has_errors"] = asset_info["social"] is None
 
     return asset_info

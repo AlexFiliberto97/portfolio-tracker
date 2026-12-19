@@ -7,7 +7,8 @@
       "crypto_tag"
     ],
     "asset_name": "Bitcoin",
-    "asset_ticker": "BTC"
+    "asset_ticker": "BTC",
+    "cmc_id": 1
   },
   {
     "asset_id": "ETHUSDT",
@@ -17,7 +18,239 @@
       "crypto_tag"
     ],
     "asset_name": "Ethereum",
-    "asset_ticker": "ETH"
+    "asset_ticker": "ETH",
+    "cmc_id": 1027
+  },
+  {
+    "asset_id": "BNBUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BNB.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "BNB",
+    "asset_ticker": "BNB",
+    "cmc_id": 1839
+  },
+  {
+    "asset_id": "XRPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XRP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "XRP",
+    "asset_ticker": "XRP",
+    "cmc_id": 52
+  },
+  {
+    "asset_id": "SOLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SOL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Solana",
+    "asset_ticker": "SOL",
+    "cmc_id": 5426
+  },
+  {
+    "asset_id": "TRXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TRX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "TRON",
+    "asset_ticker": "TRX",
+    "cmc_id": 1958
+  },
+  {
+    "asset_id": "HYPEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HYPE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Hyperliquid",
+    "asset_ticker": "HYPE",
+    "cmc_id": 32196
+  },
+  {
+    "asset_id": "ZECUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZEC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Zcash",
+    "asset_ticker": "ZEC",
+    "cmc_id": 1437
+  },
+  {
+    "asset_id": "DOGEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DOGE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Dogecoin",
+    "asset_ticker": "DOGE",
+    "cmc_id": 74
+  },
+  {
+    "asset_id": "LINKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LINK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Chainlink",
+    "asset_ticker": "LINK",
+    "cmc_id": 1975
+  },
+  {
+    "asset_id": "ADAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ADA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Cardano",
+    "asset_ticker": "ADA",
+    "cmc_id": 2010
+  },
+  {
+    "asset_id": "XLMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XLM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Stellar",
+    "asset_ticker": "XLM",
+    "cmc_id": 512
+  },
+  {
+    "asset_id": "BCHUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BCH.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Bitcoin Cash",
+    "asset_ticker": "BCH",
+    "cmc_id": 1831
+  },
+  {
+    "asset_id": "LTCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LTC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Litecoin",
+    "asset_ticker": "LTC",
+    "cmc_id": 2
+  },
+  {
+    "asset_id": "NEARUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NEAR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "NEAR Protocol",
+    "asset_ticker": "NEAR",
+    "cmc_id": 6535
+  },
+  {
+    "asset_id": "UNIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/UNI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Uniswap",
+    "asset_ticker": "UNI",
+    "cmc_id": 7083
+  },
+  {
+    "asset_id": "AVAXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AVAX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Avalanche",
+    "asset_ticker": "AVAX",
+    "cmc_id": 5805
+  },
+  {
+    "asset_id": "XAUTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XAUT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Tether Gold",
+    "asset_ticker": "XAUt",
+    "cmc_id": 5176
+  },
+  {
+    "asset_id": "SUIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SUI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sui",
+    "asset_ticker": "SUI",
+    "cmc_id": 20947
+  },
+  {
+    "asset_id": "GRAMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GRAM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Gram (prev. Toncoin)",
+    "asset_ticker": "GRAM",
+    "cmc_id": 11419
+  },
+  {
+    "asset_id": "HBARUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HBAR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Hedera",
+    "asset_ticker": "HBAR",
+    "cmc_id": 4642
+  },
+  {
+    "asset_id": "TAOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TAO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Bittensor",
+    "asset_ticker": "TAO",
+    "cmc_id": 22974
+  },
+  {
+    "asset_id": "SHIBUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SHIB.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Shiba Inu",
+    "asset_ticker": "SHIB",
+    "cmc_id": 5994
   },
   {
     "asset_id": "PEPEUSDT",
@@ -27,6 +260,4132 @@
       "crypto_tag"
     ],
     "asset_name": "Pepe",
-    "asset_ticker": "PEPE"
+    "asset_ticker": "PEPE",
+    "cmc_id": 24478
+  },
+  {
+    "asset_id": "ENAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ENA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ethena",
+    "asset_ticker": "ENA",
+    "cmc_id": 30171
+  },
+  {
+    "asset_id": "PAXGUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PAXG.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "PAX Gold",
+    "asset_ticker": "PAXG",
+    "cmc_id": 4705
+  },
+  {
+    "asset_id": "AAVEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AAVE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Aave",
+    "asset_ticker": "AAVE",
+    "cmc_id": 7278
+  },
+  {
+    "asset_id": "QNTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/QNT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Quant",
+    "asset_ticker": "QNT",
+    "cmc_id": 3155
+  },
+  {
+    "asset_id": "JSTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/JST.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "JUST",
+    "asset_ticker": "JST",
+    "cmc_id": 5488
+  },
+  {
+    "asset_id": "PUMPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PUMP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Pump.fun",
+    "asset_ticker": "PUMP",
+    "cmc_id": 36507
+  },
+  {
+    "asset_id": "MORPHOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MORPHO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Morpho",
+    "asset_ticker": "MORPHO",
+    "cmc_id": 34104
+  },
+  {
+    "asset_id": "SKYUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SKY.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sky",
+    "asset_ticker": "SKY",
+    "cmc_id": 33038
+  },
+  {
+    "asset_id": "ASTERUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ASTER.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Aster",
+    "asset_ticker": "ASTER",
+    "cmc_id": 36341
+  },
+  {
+    "asset_id": "ONDOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ONDO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ondo",
+    "asset_ticker": "ONDO",
+    "cmc_id": 21159
+  },
+  {
+    "asset_id": "DOTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DOT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Polkadot",
+    "asset_ticker": "DOT",
+    "cmc_id": 6636
+  },
+  {
+    "asset_id": "WLDUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WLD.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Worldcoin",
+    "asset_ticker": "WLD",
+    "cmc_id": 13502
+  },
+  {
+    "asset_id": "ALGOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ALGO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Algorand",
+    "asset_ticker": "ALGO",
+    "cmc_id": 4030
+  },
+  {
+    "asset_id": "ICPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ICP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Internet Computer",
+    "asset_ticker": "ICP",
+    "cmc_id": 8916
+  },
+  {
+    "asset_id": "ETCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ETC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ethereum Classic",
+    "asset_ticker": "ETC",
+    "cmc_id": 1321
+  },
+  {
+    "asset_id": "ARBUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ARB.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Arbitrum",
+    "asset_ticker": "ARB",
+    "cmc_id": 11841
+  },
+  {
+    "asset_id": "JUPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/JUP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Jupiter",
+    "asset_ticker": "JUP",
+    "cmc_id": 29210
+  },
+  {
+    "asset_id": "POLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/POL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Polygon (prev. MATIC)",
+    "asset_ticker": "POL",
+    "cmc_id": 28321
+  },
+  {
+    "asset_id": "NIGHTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NIGHT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Midnight",
+    "asset_ticker": "NIGHT",
+    "cmc_id": 39064
+  },
+  {
+    "asset_id": "RENDERUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RENDER.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Render",
+    "asset_ticker": "RENDER",
+    "cmc_id": 5690
+  },
+  {
+    "asset_id": "ZROUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZRO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "LayerZero",
+    "asset_ticker": "ZRO",
+    "cmc_id": 26997
+  },
+  {
+    "asset_id": "ATOMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ATOM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Cosmos",
+    "asset_ticker": "ATOM",
+    "cmc_id": 3794
+  },
+  {
+    "asset_id": "CAKEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CAKE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Pancake",
+    "asset_ticker": "CAKE",
+    "cmc_id": 7186
+  },
+  {
+    "asset_id": "INJUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/INJ.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Injective",
+    "asset_ticker": "INJ",
+    "cmc_id": 7226
+  },
+  {
+    "asset_id": "币安人生USDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/38590.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "币安人生",
+    "asset_ticker": "币安人生",
+    "cmc_id": 38590
+  },
+  {
+    "asset_id": "FILUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FIL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Filecoin",
+    "asset_ticker": "FIL",
+    "cmc_id": 2280
+  },
+  {
+    "asset_id": "STRKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/STRK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Starknet",
+    "asset_ticker": "STRK",
+    "cmc_id": 22691
+  },
+  {
+    "asset_id": "STXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/STX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Stacks",
+    "asset_ticker": "STX",
+    "cmc_id": 4847
+  },
+  {
+    "asset_id": "DASHUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DASH.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Dash",
+    "asset_ticker": "DASH",
+    "cmc_id": 131
+  },
+  {
+    "asset_id": "ETHFIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ETHFI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "ether.fi",
+    "asset_ticker": "ETHFI",
+    "cmc_id": 29814
+  },
+  {
+    "asset_id": "VETUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/VET.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "VeChain",
+    "asset_ticker": "VET",
+    "cmc_id": 3077
+  },
+  {
+    "asset_id": "BTTCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BTTC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "BitTorrent [New]",
+    "asset_ticker": "BTT",
+    "cmc_id": 16086
+  },
+  {
+    "asset_id": "RAYUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RAY.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Raydium",
+    "asset_ticker": "RAY",
+    "cmc_id": 8526
+  },
+  {
+    "asset_id": "PYTHUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PYTH.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Pyth Network",
+    "asset_ticker": "PYTH",
+    "cmc_id": 28177
+  },
+  {
+    "asset_id": "APTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/APT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Aptos",
+    "asset_ticker": "APT",
+    "cmc_id": 21794
+  },
+  {
+    "asset_id": "AEROUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AERO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Aero",
+    "asset_ticker": "AERO",
+    "cmc_id": 29270
+  },
+  {
+    "asset_id": "NEXOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NEXO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Nexo",
+    "asset_ticker": "NEXO",
+    "cmc_id": 2694
+  },
+  {
+    "asset_id": "TRUMPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TRUMP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "OFFICIAL TRUMP",
+    "asset_ticker": "TRUMP",
+    "cmc_id": 35336
+  },
+  {
+    "asset_id": "TIAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TIA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Celestia",
+    "asset_ticker": "TIA",
+    "cmc_id": 22861
+  },
+  {
+    "asset_id": "SUNUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SUN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sun [New]",
+    "asset_ticker": "SUN",
+    "cmc_id": 10529
+  },
+  {
+    "asset_id": "SEIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SEI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sei",
+    "asset_ticker": "SEI",
+    "cmc_id": 23149
+  },
+  {
+    "asset_id": "MONUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MON.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Monad",
+    "asset_ticker": "MON",
+    "cmc_id": 30495
+  },
+  {
+    "asset_id": "FETUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FET.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Artificial Superintelligence Alliance",
+    "asset_ticker": "FET",
+    "cmc_id": 3773
+  },
+  {
+    "asset_id": "CRVUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CRV.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Curve DAO Token",
+    "asset_ticker": "CRV",
+    "cmc_id": 6538
+  },
+  {
+    "asset_id": "PENGUUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PENGU.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Pudgy Penguins",
+    "asset_ticker": "PENGU",
+    "cmc_id": 34466
+  },
+  {
+    "asset_id": "XTZUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XTZ.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Tezos",
+    "asset_ticker": "XTZ",
+    "cmc_id": 2011
+  },
+  {
+    "asset_id": "LUNCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LUNC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Terra Classic",
+    "asset_ticker": "LUNC",
+    "cmc_id": 4172
+  },
+  {
+    "asset_id": "VIRTUALUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/VIRTUAL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Virtuals Protocol",
+    "asset_ticker": "VIRTUAL",
+    "cmc_id": 29420
+  },
+  {
+    "asset_id": "FFUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FF.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Falcon Finance",
+    "asset_ticker": "FF",
+    "cmc_id": 38482
+  },
+  {
+    "asset_id": "BEAMXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BEAMX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Beam",
+    "asset_ticker": "BEAM",
+    "cmc_id": 28298
+  },
+  {
+    "asset_id": "SENTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SENT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sentient",
+    "asset_ticker": "SENT",
+    "cmc_id": 38868
+  },
+  {
+    "asset_id": "KITEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/KITE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Kite",
+    "asset_ticker": "KITE",
+    "cmc_id": 38828
+  },
+  {
+    "asset_id": "WLFIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WLFI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "World Liberty Financial",
+    "asset_ticker": "WLFI",
+    "cmc_id": 33251
+  },
+  {
+    "asset_id": "LDOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LDO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Lido DAO",
+    "asset_ticker": "LDO",
+    "cmc_id": 8000
+  },
+  {
+    "asset_id": "BONKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BONK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Bonk",
+    "asset_ticker": "BONK",
+    "cmc_id": 23095
+  },
+  {
+    "asset_id": "KAIAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/KAIA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Kaia",
+    "asset_ticker": "KAIA",
+    "cmc_id": 32880
+  },
+  {
+    "asset_id": "GNOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GNO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Gnosis",
+    "asset_ticker": "GNO",
+    "cmc_id": 1659
+  },
+  {
+    "asset_id": "PENDLEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PENDLE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Pendle",
+    "asset_ticker": "PENDLE",
+    "cmc_id": 9481
+  },
+  {
+    "asset_id": "CFXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CFX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Conflux",
+    "asset_ticker": "CFX",
+    "cmc_id": 7334
+  },
+  {
+    "asset_id": "GRTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GRT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "The Graph",
+    "asset_ticker": "GRT",
+    "cmc_id": 6719
+  },
+  {
+    "asset_id": "FLOKIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FLOKI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "FLOKI",
+    "asset_ticker": "FLOKI",
+    "cmc_id": 10804
+  },
+  {
+    "asset_id": "IMXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/IMX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Immutable",
+    "asset_ticker": "IMX",
+    "cmc_id": 10603
+  },
+  {
+    "asset_id": "OPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/OP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Optimism",
+    "asset_ticker": "OP",
+    "cmc_id": 11840
+  },
+  {
+    "asset_id": "RUNEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RUNE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "THORChain",
+    "asset_ticker": "RUNE",
+    "cmc_id": 4157
+  },
+  {
+    "asset_id": "ARUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Arweave",
+    "asset_ticker": "AR",
+    "cmc_id": 5632
+  },
+  {
+    "asset_id": "JASMYUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/JASMY.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "JasmyCoin",
+    "asset_ticker": "JASMY",
+    "cmc_id": 8425
+  },
+  {
+    "asset_id": "DCRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DCR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Decred",
+    "asset_ticker": "DCR",
+    "cmc_id": 1168
+  },
+  {
+    "asset_id": "ENSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ENS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ethereum Name Service",
+    "asset_ticker": "ENS",
+    "cmc_id": 13855
+  },
+  {
+    "asset_id": "XPLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XPL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Plasma",
+    "asset_ticker": "XPL",
+    "cmc_id": 36645
+  },
+  {
+    "asset_id": "IOTAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/IOTA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "IOTA",
+    "asset_ticker": "IOTA",
+    "cmc_id": 1720
+  },
+  {
+    "asset_id": "PREDICTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PREDICT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Predict.fun",
+    "asset_ticker": "PREDICT",
+    "cmc_id": 42642
+  },
+  {
+    "asset_id": "WIFUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WIF.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "dogwifhat",
+    "asset_ticker": "WIF",
+    "cmc_id": 28752
+  },
+  {
+    "asset_id": "THETAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/THETA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Theta Network",
+    "asset_ticker": "THETA",
+    "cmc_id": 2416
+  },
+  {
+    "asset_id": "SUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/S.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sonic",
+    "asset_ticker": "S",
+    "cmc_id": 32684
+  },
+  {
+    "asset_id": "TWTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TWT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Trust Wallet Token",
+    "asset_ticker": "TWT",
+    "cmc_id": 5964
+  },
+  {
+    "asset_id": "KMNOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/KMNO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Kamino",
+    "asset_ticker": "KMNO",
+    "cmc_id": 30986
+  },
+  {
+    "asset_id": "COMPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/COMP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Compound",
+    "asset_ticker": "COMP",
+    "cmc_id": 5692
+  },
+  {
+    "asset_id": "BATUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BAT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Basic Attention Token",
+    "asset_ticker": "BAT",
+    "cmc_id": 1697
+  },
+  {
+    "asset_id": "MANAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MANA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Decentraland",
+    "asset_ticker": "MANA",
+    "cmc_id": 1966
+  },
+  {
+    "asset_id": "NEOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NEO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Neo",
+    "asset_ticker": "NEO",
+    "cmc_id": 1376
+  },
+  {
+    "asset_id": "METUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MET.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Meteora",
+    "asset_ticker": "MET",
+    "cmc_id": 38353
+  },
+  {
+    "asset_id": "AUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/A.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Vaulta",
+    "asset_ticker": "A",
+    "cmc_id": 36462
+  },
+  {
+    "asset_id": "AXSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AXS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Axie Infinity",
+    "asset_ticker": "AXS",
+    "cmc_id": 6783
+  },
+  {
+    "asset_id": "XECUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XEC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "eCash",
+    "asset_ticker": "XEC",
+    "cmc_id": 10791
+  },
+  {
+    "asset_id": "CVXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CVX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Convex Finance",
+    "asset_ticker": "CVX",
+    "cmc_id": 9903
+  },
+  {
+    "asset_id": "SANDUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SAND.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "The Sandbox",
+    "asset_ticker": "SAND",
+    "cmc_id": 6210
+  },
+  {
+    "asset_id": "JTOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/JTO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Jito",
+    "asset_ticker": "JTO",
+    "cmc_id": 28541
+  },
+  {
+    "asset_id": "ZAMAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZAMA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Zama",
+    "asset_ticker": "ZAMA",
+    "cmc_id": 39332
+  },
+  {
+    "asset_id": "EIGENUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/EIGEN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "EigenCloud",
+    "asset_ticker": "EIGEN",
+    "cmc_id": 30494
+  },
+  {
+    "asset_id": "GENIUSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GENIUS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Genius Terminal",
+    "asset_ticker": "GENIUS",
+    "cmc_id": 39841
+  },
+  {
+    "asset_id": "AWEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AWE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "AWE",
+    "asset_ticker": "AWE",
+    "cmc_id": 4006
+  },
+  {
+    "asset_id": "SFPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SFP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "SafePal",
+    "asset_ticker": "SFP",
+    "cmc_id": 8119
+  },
+  {
+    "asset_id": "SYRUPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SYRUP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Maple Finance",
+    "asset_ticker": "SYRUP",
+    "cmc_id": 33824
+  },
+  {
+    "asset_id": "EGLDUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/EGLD.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "MultiversX",
+    "asset_ticker": "EGLD",
+    "cmc_id": 6892
+  },
+  {
+    "asset_id": "GLMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GLM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Golem",
+    "asset_ticker": "GLM",
+    "cmc_id": 1455
+  },
+  {
+    "asset_id": "GMXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GMX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "GMX",
+    "asset_ticker": "GMX",
+    "cmc_id": 11857
+  },
+  {
+    "asset_id": "DEXEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DEXE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "DeXe",
+    "asset_ticker": "DEXE",
+    "cmc_id": 7326
+  },
+  {
+    "asset_id": "CHZUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CHZ.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Chiliz",
+    "asset_ticker": "CHZ",
+    "cmc_id": 4066
+  },
+  {
+    "asset_id": "ZKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "ZKsync",
+    "asset_ticker": "ZK",
+    "cmc_id": 24091
+  },
+  {
+    "asset_id": "1INCHUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/1INCH.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "1inch",
+    "asset_ticker": "1INCH",
+    "cmc_id": 8104
+  },
+  {
+    "asset_id": "NMRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NMR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Numeraire",
+    "asset_ticker": "NMR",
+    "cmc_id": 1732
+  },
+  {
+    "asset_id": "INITUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/INIT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Initia",
+    "asset_ticker": "INIT",
+    "cmc_id": 33120
+  },
+  {
+    "asset_id": "CKBUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CKB.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Nervos Network",
+    "asset_ticker": "CKB",
+    "cmc_id": 4948
+  },
+  {
+    "asset_id": "PROMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PROM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Prom",
+    "asset_ticker": "PROM",
+    "cmc_id": 4120
+  },
+  {
+    "asset_id": "WINUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WIN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "WINkLink",
+    "asset_ticker": "WIN",
+    "cmc_id": 4206
+  },
+  {
+    "asset_id": "RSRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RSR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Reserve Rights",
+    "asset_ticker": "RSR",
+    "cmc_id": 3964
+  },
+  {
+    "asset_id": "QTUMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/QTUM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Qtum",
+    "asset_ticker": "QTUM",
+    "cmc_id": 1684
+  },
+  {
+    "asset_id": "SUPERUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SUPER.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "SuperVerse",
+    "asset_ticker": "SUPER",
+    "cmc_id": 8290
+  },
+  {
+    "asset_id": "ORCAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ORCA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Orca",
+    "asset_ticker": "ORCA",
+    "cmc_id": 11165
+  },
+  {
+    "asset_id": "ZENUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZEN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Horizen",
+    "asset_ticker": "ZEN",
+    "cmc_id": 1698
+  },
+  {
+    "asset_id": "PLUMEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PLUME.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Plume",
+    "asset_ticker": "PLUME",
+    "cmc_id": 35364
+  },
+  {
+    "asset_id": "GASUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GAS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Gas",
+    "asset_ticker": "GAS",
+    "cmc_id": 1785
+  },
+  {
+    "asset_id": "WALUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WAL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Walrus",
+    "asset_ticker": "WAL",
+    "cmc_id": 36119
+  },
+  {
+    "asset_id": "ZRXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZRX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "0x Protocol",
+    "asset_ticker": "ZRX",
+    "cmc_id": 1896
+  },
+  {
+    "asset_id": "COWUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/COW.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "CoW Protocol",
+    "asset_ticker": "COW",
+    "cmc_id": 19269
+  },
+  {
+    "asset_id": "YFIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/YFI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Yearn",
+    "asset_ticker": "YFI",
+    "cmc_id": 5864
+  },
+  {
+    "asset_id": "HOTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HOT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Holo",
+    "asset_ticker": "HOT",
+    "cmc_id": 2682
+  },
+  {
+    "asset_id": "SPKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SPK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Spark",
+    "asset_ticker": "SPK",
+    "cmc_id": 36569
+  },
+  {
+    "asset_id": "GALAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GALA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Gala",
+    "asset_ticker": "GALA",
+    "cmc_id": 7080
+  },
+  {
+    "asset_id": "APEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/APE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "ApeCoin",
+    "asset_ticker": "APE",
+    "cmc_id": 18876
+  },
+  {
+    "asset_id": "LISTAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LISTA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Lista DAO",
+    "asset_ticker": "LISTA",
+    "cmc_id": 21533
+  },
+  {
+    "asset_id": "MINAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MINA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Mina",
+    "asset_ticker": "MINA",
+    "cmc_id": 8646
+  },
+  {
+    "asset_id": "BANANAS31USDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BANANAS31.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Banana For Scale",
+    "asset_ticker": "BANANAS31",
+    "cmc_id": 34118
+  },
+  {
+    "asset_id": "ORDIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ORDI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "ORDI",
+    "asset_ticker": "ORDI",
+    "cmc_id": 25028
+  },
+  {
+    "asset_id": "REDUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RED.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "RedStone",
+    "asset_ticker": "RED",
+    "cmc_id": 21707
+  },
+  {
+    "asset_id": "1000CHEEMSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/1000CHEEMS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Cheems (cheems.pet)",
+    "asset_ticker": "CHEEMS",
+    "cmc_id": 33280
+  },
+  {
+    "asset_id": "WUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/W.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Wormhole",
+    "asset_ticker": "W",
+    "cmc_id": 29587
+  },
+  {
+    "asset_id": "FORMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FORM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Four",
+    "asset_ticker": "FORM",
+    "cmc_id": 23635
+  },
+  {
+    "asset_id": "DYDXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DYDX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "dYdX",
+    "asset_ticker": "DYDX",
+    "cmc_id": 28324
+  },
+  {
+    "asset_id": "SOMIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SOMI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Somnia",
+    "asset_ticker": "SOMI",
+    "cmc_id": 37637
+  },
+  {
+    "asset_id": "LPTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LPT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Livepeer",
+    "asset_ticker": "LPT",
+    "cmc_id": 3640
+  },
+  {
+    "asset_id": "2ZUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/2Z.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "DoubleZero",
+    "asset_ticker": "2Z",
+    "cmc_id": 38515
+  },
+  {
+    "asset_id": "FTTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FTT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "FTX Token",
+    "asset_ticker": "FTT",
+    "cmc_id": 4195
+  },
+  {
+    "asset_id": "TFUELUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TFUEL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Theta Fuel",
+    "asset_ticker": "TFUEL",
+    "cmc_id": 3822
+  },
+  {
+    "asset_id": "MEGAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MEGA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "MegaETH",
+    "asset_ticker": "MEGA",
+    "cmc_id": 38770
+  },
+  {
+    "asset_id": "0GUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/0G.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "0G",
+    "asset_ticker": "0G",
+    "cmc_id": 38337
+  },
+  {
+    "asset_id": "ESPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ESP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Espresso",
+    "asset_ticker": "ESP",
+    "cmc_id": 39548
+  },
+  {
+    "asset_id": "GPSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GPS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "GoPlus Security",
+    "asset_ticker": "GPS",
+    "cmc_id": 35268
+  },
+  {
+    "asset_id": "DODOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DODO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "DODO",
+    "asset_ticker": "DODO",
+    "cmc_id": 7224
+  },
+  {
+    "asset_id": "MARSCOINUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MARSCOIN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "MarsCoin",
+    "asset_ticker": "MARSCOIN",
+    "cmc_id": 40944
+  },
+  {
+    "asset_id": "DGBUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DGB.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "DigiByte",
+    "asset_ticker": "DGB",
+    "cmc_id": 109
+  },
+  {
+    "asset_id": "KSMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/KSM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Kusama",
+    "asset_ticker": "KSM",
+    "cmc_id": 5034
+  },
+  {
+    "asset_id": "AMPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AMP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Amp",
+    "asset_ticker": "AMP",
+    "cmc_id": 6945
+  },
+  {
+    "asset_id": "1MBABYDOGEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/1MBABYDOGE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Baby Doge Coin",
+    "asset_ticker": "BabyDoge",
+    "cmc_id": 10407
+  },
+  {
+    "asset_id": "MMTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MMT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Momentum",
+    "asset_ticker": "MMT",
+    "cmc_id": 38231
+  },
+  {
+    "asset_id": "SNXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SNX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Synthetix",
+    "asset_ticker": "SNX",
+    "cmc_id": 2586
+  },
+  {
+    "asset_id": "VTHOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/VTHO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "VeThor Token",
+    "asset_ticker": "VTHO",
+    "cmc_id": 3012
+  },
+  {
+    "asset_id": "LINEAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LINEA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Linea",
+    "asset_ticker": "LINEA",
+    "cmc_id": 27657
+  },
+  {
+    "asset_id": "TUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/T.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Threshold",
+    "asset_ticker": "T",
+    "cmc_id": 17751
+  },
+  {
+    "asset_id": "RIFUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RIF.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Rootstock Infrastructure Framework",
+    "asset_ticker": "RIF",
+    "cmc_id": 3701
+  },
+  {
+    "asset_id": "XVSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XVS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Venus",
+    "asset_ticker": "XVS",
+    "cmc_id": 7288
+  },
+  {
+    "asset_id": "OPGUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/OPG.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "OpenGradient",
+    "asset_ticker": "OPG",
+    "cmc_id": 39800
+  },
+  {
+    "asset_id": "SUSHIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SUSHI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "SushiSwap",
+    "asset_ticker": "SUSHI",
+    "cmc_id": 6758
+  },
+  {
+    "asset_id": "CHIPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CHIP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "USD.AI",
+    "asset_ticker": "CHIP",
+    "cmc_id": 39870
+  },
+  {
+    "asset_id": "BARDUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BARD.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Lombard",
+    "asset_ticker": "BARD",
+    "cmc_id": 38408
+  },
+  {
+    "asset_id": "DUSKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DUSK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Dusk",
+    "asset_ticker": "DUSK",
+    "cmc_id": 4092
+  },
+  {
+    "asset_id": "ALLOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ALLO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Allora",
+    "asset_ticker": "ALLO",
+    "cmc_id": 38908
+  },
+  {
+    "asset_id": "TRBUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TRB.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Tellor",
+    "asset_ticker": "TRB",
+    "cmc_id": 4944
+  },
+  {
+    "asset_id": "牛来USDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/41861.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "牛来 (Niu Lai)",
+    "asset_ticker": "牛来",
+    "cmc_id": 41861
+  },
+  {
+    "asset_id": "BIOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BIO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Bio Protocol",
+    "asset_ticker": "BIO",
+    "cmc_id": 34812
+  },
+  {
+    "asset_id": "IOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/IO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "io.net",
+    "asset_ticker": "IO",
+    "cmc_id": 29835
+  },
+  {
+    "asset_id": "AXLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AXL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Axelar",
+    "asset_ticker": "AXL",
+    "cmc_id": 17799
+  },
+  {
+    "asset_id": "ONTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ONT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ontology",
+    "asset_ticker": "ONT",
+    "cmc_id": 2566
+  },
+  {
+    "asset_id": "FRAXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FRAX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Frax (prev. FXS)",
+    "asset_ticker": "FRAX",
+    "cmc_id": 6953
+  },
+  {
+    "asset_id": "TURBOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TURBO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Turbo",
+    "asset_ticker": "TURBO",
+    "cmc_id": 24911
+  },
+  {
+    "asset_id": "ENJUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ENJ.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Enjin Coin",
+    "asset_ticker": "ENJ",
+    "cmc_id": 2130
+  },
+  {
+    "asset_id": "EDENUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/EDEN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "OpenEden",
+    "asset_ticker": "EDEN",
+    "cmc_id": 38513
+  },
+  {
+    "asset_id": "CFGUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CFG.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Centrifuge",
+    "asset_ticker": "CFG",
+    "cmc_id": 6748
+  },
+  {
+    "asset_id": "ACHUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ACH.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Alchemy Pay",
+    "asset_ticker": "ACH",
+    "cmc_id": 6958
+  },
+  {
+    "asset_id": "ASTRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ASTR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Astar",
+    "asset_ticker": "ASTR",
+    "cmc_id": 12885
+  },
+  {
+    "asset_id": "HOLOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HOLO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Holoworld AI",
+    "asset_ticker": "HOLO",
+    "cmc_id": 38309
+  },
+  {
+    "asset_id": "POLYXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/POLYX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Polymesh",
+    "asset_ticker": "POLYX",
+    "cmc_id": 20362
+  },
+  {
+    "asset_id": "SCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Siacoin",
+    "asset_ticker": "SC",
+    "cmc_id": 1042
+  },
+  {
+    "asset_id": "BOMEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BOME.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "BOOK OF MEME",
+    "asset_ticker": "BOME",
+    "cmc_id": 29870
+  },
+  {
+    "asset_id": "ALTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ALT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Altlayer",
+    "asset_ticker": "ALT",
+    "cmc_id": 29073
+  },
+  {
+    "asset_id": "EDUUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/EDU.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Open Campus",
+    "asset_ticker": "EDU",
+    "cmc_id": 24613
+  },
+  {
+    "asset_id": "SSVUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SSV.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "ssv.network",
+    "asset_ticker": "SSV",
+    "cmc_id": 12999
+  },
+  {
+    "asset_id": "CELOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CELO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Celo",
+    "asset_ticker": "CELO",
+    "cmc_id": 5567
+  },
+  {
+    "asset_id": "ROSEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ROSE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Oasis",
+    "asset_ticker": "ROSE",
+    "cmc_id": 7653
+  },
+  {
+    "asset_id": "IOTXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/IOTX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "IoTeX",
+    "asset_ticker": "IOTX",
+    "cmc_id": 2777
+  },
+  {
+    "asset_id": "XNOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XNO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Nano",
+    "asset_ticker": "XNO",
+    "cmc_id": 1567
+  },
+  {
+    "asset_id": "MUBARAKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MUBARAK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Mubarak",
+    "asset_ticker": "MUBARAK",
+    "cmc_id": 36041
+  },
+  {
+    "asset_id": "KAVAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/KAVA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Kava",
+    "asset_ticker": "KAVA",
+    "cmc_id": 4846
+  },
+  {
+    "asset_id": "NOTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NOT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Notcoin",
+    "asset_ticker": "NOT",
+    "cmc_id": 28850
+  },
+  {
+    "asset_id": "IDUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ID.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "SPACE ID",
+    "asset_ticker": "ID",
+    "cmc_id": 21846
+  },
+  {
+    "asset_id": "OPENUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/OPEN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "OpenLedger",
+    "asset_ticker": "OPEN",
+    "cmc_id": 37456
+  },
+  {
+    "asset_id": "MAGICUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MAGIC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Treasure",
+    "asset_ticker": "MAGIC",
+    "cmc_id": 14783
+  },
+  {
+    "asset_id": "KAITOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/KAITO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "KAITO",
+    "asset_ticker": "KAITO",
+    "cmc_id": 35763
+  },
+  {
+    "asset_id": "REQUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/REQ.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Request",
+    "asset_ticker": "REQ",
+    "cmc_id": 2071
+  },
+  {
+    "asset_id": "RLCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RLC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "iExec RLC",
+    "asset_ticker": "RLC",
+    "cmc_id": 1637
+  },
+  {
+    "asset_id": "BABYUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BABY.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Babylon",
+    "asset_ticker": "BABY",
+    "cmc_id": 32198
+  },
+  {
+    "asset_id": "ARKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ARK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ark",
+    "asset_ticker": "ARK",
+    "cmc_id": 1586
+  },
+  {
+    "asset_id": "ANKRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ANKR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ankr",
+    "asset_ticker": "ANKR",
+    "cmc_id": 3783
+  },
+  {
+    "asset_id": "GUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/G.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Gravity",
+    "asset_ticker": "G",
+    "cmc_id": 32120
+  },
+  {
+    "asset_id": "REUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Re",
+    "asset_ticker": "RE",
+    "cmc_id": 40224
+  },
+  {
+    "asset_id": "BERAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BERA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Berachain",
+    "asset_ticker": "BERA",
+    "cmc_id": 24647
+  },
+  {
+    "asset_id": "XVGUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XVG.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Verge",
+    "asset_ticker": "XVG",
+    "cmc_id": 693
+  },
+  {
+    "asset_id": "RPLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RPL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Rocket Pool",
+    "asset_ticker": "RPL",
+    "cmc_id": 2943
+  },
+  {
+    "asset_id": "ONGUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ONG.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ontology Gas",
+    "asset_ticker": "ONG",
+    "cmc_id": 3217
+  },
+  {
+    "asset_id": "POWRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/POWR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Powerledger",
+    "asset_ticker": "POWR",
+    "cmc_id": 2132
+  },
+  {
+    "asset_id": "LSKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LSK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Lisk",
+    "asset_ticker": "LSK",
+    "cmc_id": 1214
+  },
+  {
+    "asset_id": "RONINUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RONIN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ronin",
+    "asset_ticker": "RON",
+    "cmc_id": 14101
+  },
+  {
+    "asset_id": "MASKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MASK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Mask Network",
+    "asset_ticker": "MASK",
+    "cmc_id": 8536
+  },
+  {
+    "asset_id": "CUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/C.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Chainbase",
+    "asset_ticker": "C",
+    "cmc_id": 37340
+  },
+  {
+    "asset_id": "NXPCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NXPC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "NEXPACE",
+    "asset_ticker": "NXPC",
+    "cmc_id": 36044
+  },
+  {
+    "asset_id": "REZUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/REZ.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Renzo",
+    "asset_ticker": "REZ",
+    "cmc_id": 30843
+  },
+  {
+    "asset_id": "MEMEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MEME.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Memecoin",
+    "asset_ticker": "MEME",
+    "cmc_id": 28301
+  },
+  {
+    "asset_id": "BANDUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BAND.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Band",
+    "asset_ticker": "BAND",
+    "cmc_id": 4679
+  },
+  {
+    "asset_id": "USUALUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/USUAL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Usual",
+    "asset_ticker": "USUAL",
+    "cmc_id": 33979
+  },
+  {
+    "asset_id": "SIGNUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SIGN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sign",
+    "asset_ticker": "SIGN",
+    "cmc_id": 35600
+  },
+  {
+    "asset_id": "SOLVUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SOLV.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Solv Protocol",
+    "asset_ticker": "SOLV",
+    "cmc_id": 12165
+  },
+  {
+    "asset_id": "STEEMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/STEEM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Steem",
+    "asset_ticker": "STEEM",
+    "cmc_id": 1230
+  },
+  {
+    "asset_id": "AVNTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AVNT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Veranta",
+    "asset_ticker": "AVNT",
+    "cmc_id": 38299
+  },
+  {
+    "asset_id": "PEOPLEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PEOPLE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "ConstitutionDAO",
+    "asset_ticker": "PEOPLE",
+    "cmc_id": 14806
+  },
+  {
+    "asset_id": "SYNUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SYN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Synapse",
+    "asset_ticker": "SYN",
+    "cmc_id": 12147
+  },
+  {
+    "asset_id": "PHAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PHA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Phala Network",
+    "asset_ticker": "PHA",
+    "cmc_id": 6841
+  },
+  {
+    "asset_id": "PROVEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PROVE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Succinct",
+    "asset_ticker": "PROVE",
+    "cmc_id": 37593
+  },
+  {
+    "asset_id": "WOOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WOO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "WOO",
+    "asset_ticker": "WOO",
+    "cmc_id": 7501
+  },
+  {
+    "asset_id": "PARTIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PARTI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Particle Network",
+    "asset_ticker": "PARTI",
+    "cmc_id": 36102
+  },
+  {
+    "asset_id": "HUMAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HUMA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Huma Finance",
+    "asset_ticker": "HUMA",
+    "cmc_id": 36576
+  },
+  {
+    "asset_id": "MEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ME.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Magic Eden",
+    "asset_ticker": "ME",
+    "cmc_id": 32197
+  },
+  {
+    "asset_id": "NILUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NIL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Nillion",
+    "asset_ticker": "NIL",
+    "cmc_id": 35702
+  },
+  {
+    "asset_id": "IOSTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/IOST.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "IOST",
+    "asset_ticker": "IOST",
+    "cmc_id": 2405
+  },
+  {
+    "asset_id": "UMAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/UMA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "UMA",
+    "asset_ticker": "UMA",
+    "cmc_id": 5617
+  },
+  {
+    "asset_id": "EULUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/EUL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Euler",
+    "asset_ticker": "EUL",
+    "cmc_id": 14280
+  },
+  {
+    "asset_id": "FLOWUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FLOW.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Flow",
+    "asset_ticker": "FLOW",
+    "cmc_id": 4558
+  },
+  {
+    "asset_id": "CATIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CATI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Catizen",
+    "asset_ticker": "CATI",
+    "cmc_id": 32966
+  },
+  {
+    "asset_id": "LUNAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LUNA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Terra",
+    "asset_ticker": "LUNA",
+    "cmc_id": 20314
+  },
+  {
+    "asset_id": "BNTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BNT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Bancor",
+    "asset_ticker": "BNT",
+    "cmc_id": 1727
+  },
+  {
+    "asset_id": "VANAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/VANA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Vana",
+    "asset_ticker": "VANA",
+    "cmc_id": 34619
+  },
+  {
+    "asset_id": "COTIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/COTI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "COTI",
+    "asset_ticker": "COTI",
+    "cmc_id": 3992
+  },
+  {
+    "asset_id": "HIVEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HIVE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Hive",
+    "asset_ticker": "HIVE",
+    "cmc_id": 5370
+  },
+  {
+    "asset_id": "MOVEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MOVE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Movement",
+    "asset_ticker": "MOVE",
+    "cmc_id": 32452
+  },
+  {
+    "asset_id": "ZILUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZIL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Zilliqa",
+    "asset_ticker": "ZIL",
+    "cmc_id": 2469
+  },
+  {
+    "asset_id": "IQUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/IQ.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "IQ",
+    "asset_ticker": "IQ",
+    "cmc_id": 2930
+  },
+  {
+    "asset_id": "LAYERUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LAYER.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Solayer",
+    "asset_ticker": "LAYER",
+    "cmc_id": 35429
+  },
+  {
+    "asset_id": "GIGGLEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GIGGLE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Giggle Fund",
+    "asset_ticker": "GIGGLE",
+    "cmc_id": 38470
+  },
+  {
+    "asset_id": "YGGUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/YGG.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Yield Guild Games",
+    "asset_ticker": "YGG",
+    "cmc_id": 10688
+  },
+  {
+    "asset_id": "MTLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MTL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Metal DAO",
+    "asset_ticker": "MTL",
+    "cmc_id": 1788
+  },
+  {
+    "asset_id": "KNCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/KNC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Kyber Network Crystal v2",
+    "asset_ticker": "KNC",
+    "cmc_id": 9444
+  },
+  {
+    "asset_id": "PUNDIXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PUNDIX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Pundi X (New)",
+    "asset_ticker": "PUNDIX",
+    "cmc_id": 9040
+  },
+  {
+    "asset_id": "SAHARAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SAHARA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sahara AI",
+    "asset_ticker": "SAHARA",
+    "cmc_id": 36671
+  },
+  {
+    "asset_id": "CTSIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CTSI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Cartesi",
+    "asset_ticker": "CTSI",
+    "cmc_id": 5444
+  },
+  {
+    "asset_id": "FLUXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FLUX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Flux",
+    "asset_ticker": "FLUX",
+    "cmc_id": 3029
+  },
+  {
+    "asset_id": "ZBTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZBT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "ZEROBASE",
+    "asset_ticker": "ZBT",
+    "cmc_id": 38427
+  },
+  {
+    "asset_id": "NEIROUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NEIRO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Neiro",
+    "asset_ticker": "NEIRO",
+    "cmc_id": 32521
+  },
+  {
+    "asset_id": "OSMOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/OSMO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Osmosis",
+    "asset_ticker": "OSMO",
+    "cmc_id": 12220
+  },
+  {
+    "asset_id": "ATUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "APRO",
+    "asset_ticker": "AT",
+    "cmc_id": 38757
+  },
+  {
+    "asset_id": "MANTAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MANTA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Manta Network",
+    "asset_ticker": "MANTA",
+    "cmc_id": 13631
+  },
+  {
+    "asset_id": "HYPERUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HYPER.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Hyperlane",
+    "asset_ticker": "HYPER",
+    "cmc_id": 36281
+  },
+  {
+    "asset_id": "ONEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ONE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Harmony",
+    "asset_ticker": "ONE",
+    "cmc_id": 3945
+  },
+  {
+    "asset_id": "SKLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SKL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "SKALE",
+    "asset_ticker": "SKL",
+    "cmc_id": 5691
+  },
+  {
+    "asset_id": "SXTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SXT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Space and Time",
+    "asset_ticker": "SXT",
+    "cmc_id": 36405
+  },
+  {
+    "asset_id": "ILVUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ILV.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Illuvium",
+    "asset_ticker": "ILV",
+    "cmc_id": 8719
+  },
+  {
+    "asset_id": "WAXPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WAXP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "WAX",
+    "asset_ticker": "WAXP",
+    "cmc_id": 2300
+  },
+  {
+    "asset_id": "YBUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/YB.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "YieldBasis",
+    "asset_ticker": "YB",
+    "cmc_id": 38651
+  },
+  {
+    "asset_id": "SHELLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SHELL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "MyShell",
+    "asset_ticker": "SHELL",
+    "cmc_id": 35710
+  },
+  {
+    "asset_id": "METISUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/METIS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Metis",
+    "asset_ticker": "METIS",
+    "cmc_id": 9640
+  },
+  {
+    "asset_id": "AIGENSYNUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AIGENSYN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Gensyn",
+    "asset_ticker": "AI",
+    "cmc_id": 39883
+  },
+  {
+    "asset_id": "BREVUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BREV.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Brevis",
+    "asset_ticker": "BREV",
+    "cmc_id": 39159
+  },
+  {
+    "asset_id": "HOMEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HOME.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Defi App",
+    "asset_ticker": "HOME",
+    "cmc_id": 36133
+  },
+  {
+    "asset_id": "PORTALUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PORTAL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Portal",
+    "asset_ticker": "PORTAL",
+    "cmc_id": 29555
+  },
+  {
+    "asset_id": "AUCTIONUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AUCTION.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Bounce Token",
+    "asset_ticker": "AUCTION",
+    "cmc_id": 8602
+  },
+  {
+    "asset_id": "GMTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GMT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "GMT",
+    "asset_ticker": "GMT",
+    "cmc_id": 18069
+  },
+  {
+    "asset_id": "ARKMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ARKM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Arkham",
+    "asset_ticker": "ARKM",
+    "cmc_id": 27565
+  },
+  {
+    "asset_id": "CYBERUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CYBER.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Cyber",
+    "asset_ticker": "CYBER",
+    "cmc_id": 24781
+  },
+  {
+    "asset_id": "KERNELUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/KERNEL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "KernelDAO",
+    "asset_ticker": "KERNEL",
+    "cmc_id": 36180
+  },
+  {
+    "asset_id": "AEVOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AEVO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Aevo",
+    "asset_ticker": "AEVO",
+    "cmc_id": 29676
+  },
+  {
+    "asset_id": "SLPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SLP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Smooth Love Potion",
+    "asset_ticker": "SLP",
+    "cmc_id": 5824
+  },
+  {
+    "asset_id": "AVAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AVA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "AVA (Travala)",
+    "asset_ticker": "AVA",
+    "cmc_id": 2776
+  },
+  {
+    "asset_id": "STRAXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/STRAX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Xertra",
+    "asset_ticker": "STRAX",
+    "cmc_id": 30168
+  },
+  {
+    "asset_id": "API3USDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/API3.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Api3",
+    "asset_ticker": "API3",
+    "cmc_id": 7737
+  },
+  {
+    "asset_id": "CETUSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CETUS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Cetus Protocol",
+    "asset_ticker": "CETUS",
+    "cmc_id": 25114
+  },
+  {
+    "asset_id": "1000SATSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/1000SATS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "SATS (Ordinals)",
+    "asset_ticker": "SATS",
+    "cmc_id": 28194
+  },
+  {
+    "asset_id": "DIAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DIA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "DIA",
+    "asset_ticker": "DIA",
+    "cmc_id": 6138
+  },
+  {
+    "asset_id": "OGNUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/OGN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Origin Protocol",
+    "asset_ticker": "OGN",
+    "cmc_id": 5117
+  },
+  {
+    "asset_id": "BIGTIMEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BIGTIME.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Big Time",
+    "asset_ticker": "BIGTIME",
+    "cmc_id": 28230
+  },
+  {
+    "asset_id": "QKCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/QKC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "QuarkChain",
+    "asset_ticker": "QKC",
+    "cmc_id": 2840
+  },
+  {
+    "asset_id": "CELRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CELR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Celer Network",
+    "asset_ticker": "CELR",
+    "cmc_id": 3814
+  },
+  {
+    "asset_id": "AUDIOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AUDIO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Audius",
+    "asset_ticker": "AUDIO",
+    "cmc_id": 7455
+  },
+  {
+    "asset_id": "WCTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WCT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "WalletConnect Token",
+    "asset_ticker": "WCT",
+    "cmc_id": 33152
+  },
+  {
+    "asset_id": "CHRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CHR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Chromia",
+    "asset_ticker": "CHR",
+    "cmc_id": 3978
+  },
+  {
+    "asset_id": "DOGSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DOGS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "DOGS",
+    "asset_ticker": "DOGS",
+    "cmc_id": 32698
+  },
+  {
+    "asset_id": "ANIMEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ANIME.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Animecoin",
+    "asset_ticker": "ANIME",
+    "cmc_id": 35319
+  },
+  {
+    "asset_id": "LQTYUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LQTY.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Liquity",
+    "asset_ticker": "LQTY",
+    "cmc_id": 7429
+  },
+  {
+    "asset_id": "ARPAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ARPA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "ARPA",
+    "asset_ticker": "ARPA",
+    "cmc_id": 4039
+  },
+  {
+    "asset_id": "FIDAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FIDA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Bonfida",
+    "asset_ticker": "FIDA",
+    "cmc_id": 7978
+  },
+  {
+    "asset_id": "JOEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/JOE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "JOE",
+    "asset_ticker": "JOE",
+    "cmc_id": 11396
+  },
+  {
+    "asset_id": "AIXBTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AIXBT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "aixbt",
+    "asset_ticker": "AIXBT",
+    "cmc_id": 34103
+  },
+  {
+    "asset_id": "BMTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BMT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Bubblemaps",
+    "asset_ticker": "BMT",
+    "cmc_id": 35214
+  },
+  {
+    "asset_id": "SAPIENUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SAPIEN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sapien",
+    "asset_ticker": "SAPIEN",
+    "cmc_id": 38117
+  },
+  {
+    "asset_id": "CVCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CVC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Civic",
+    "asset_ticker": "CVC",
+    "cmc_id": 1816
+  },
+  {
+    "asset_id": "BROCCOLI714USDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BROCCOLI714.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "CZ's Dog",
+    "asset_ticker": "BROCCOLI",
+    "cmc_id": 35749
+  },
+  {
+    "asset_id": "MBLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MBL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "MovieBloc",
+    "asset_ticker": "MBL",
+    "cmc_id": 4038
+  },
+  {
+    "asset_id": "ZKCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZKC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Boundless",
+    "asset_ticker": "ZKC",
+    "cmc_id": 38371
+  },
+  {
+    "asset_id": "CTKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CTK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Shentu",
+    "asset_ticker": "CTK",
+    "cmc_id": 4807
+  },
+  {
+    "asset_id": "LAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Lagrange",
+    "asset_ticker": "LA",
+    "cmc_id": 36510
+  },
+  {
+    "asset_id": "FUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/F.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "SynFutures",
+    "asset_ticker": "F",
+    "cmc_id": 34297
+  },
+  {
+    "asset_id": "QIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/QI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "BENQI",
+    "asset_ticker": "QI",
+    "cmc_id": 9288
+  },
+  {
+    "asset_id": "NEWTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NEWT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Newton Protocol",
+    "asset_ticker": "NEWT",
+    "cmc_id": 36861
+  },
+  {
+    "asset_id": "CGPTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CGPT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "ChainGPT",
+    "asset_ticker": "CGPT",
+    "cmc_id": 23756
+  },
+  {
+    "asset_id": "MIRAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MIRA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Mira",
+    "asset_ticker": "MIRA",
+    "cmc_id": 38495
+  },
+  {
+    "asset_id": "BANANAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BANANA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Banana Gun",
+    "asset_ticker": "BANANA",
+    "cmc_id": 28066
+  },
+  {
+    "asset_id": "SPELLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SPELL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Spell Token",
+    "asset_ticker": "SPELL",
+    "cmc_id": 11289
+  },
+  {
+    "asset_id": "RVNUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RVN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Ravencoin",
+    "asset_ticker": "RVN",
+    "cmc_id": 2577
+  },
+  {
+    "asset_id": "AGLDUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AGLD.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Adventure Gold",
+    "asset_ticker": "AGLD",
+    "cmc_id": 11568
+  },
+  {
+    "asset_id": "XAIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/XAI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Xai",
+    "asset_ticker": "XAI",
+    "cmc_id": 28933
+  },
+  {
+    "asset_id": "1000CATUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/1000CAT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Simon's Cat",
+    "asset_ticker": "CAT",
+    "cmc_id": 32724
+  },
+  {
+    "asset_id": "BANKUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BANK.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Lorenzo Protocol",
+    "asset_ticker": "BANK",
+    "cmc_id": 36296
+  },
+  {
+    "asset_id": "TSTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TST.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Test",
+    "asset_ticker": "TST",
+    "cmc_id": 35647
+  },
+  {
+    "asset_id": "MANTRAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MANTRA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "MANTRA",
+    "asset_ticker": "MANTRA",
+    "cmc_id": 39611
+  },
+  {
+    "asset_id": "HAEDALUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HAEDAL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Haedal Protocol",
+    "asset_ticker": "HAEDAL",
+    "cmc_id": 36369
+  },
+  {
+    "asset_id": "PIXELUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PIXEL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Pixels",
+    "asset_ticker": "PIXEL",
+    "cmc_id": 29335
+  },
+  {
+    "asset_id": "TUTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TUT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Tutorial",
+    "asset_ticker": "TUT",
+    "cmc_id": 35892
+  },
+  {
+    "asset_id": "BLURUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BLUR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Blur",
+    "asset_ticker": "BLUR",
+    "cmc_id": 23121
+  },
+  {
+    "asset_id": "ALICEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ALICE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "MyNeighborAlice",
+    "asset_ticker": "ALICE",
+    "cmc_id": 8766
+  },
+  {
+    "asset_id": "ACEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ACE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Fusionist",
+    "asset_ticker": "ACE",
+    "cmc_id": 28674
+  },
+  {
+    "asset_id": "GTCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GTC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Gitcoin",
+    "asset_ticker": "GTC",
+    "cmc_id": 10052
+  },
+  {
+    "asset_id": "OGUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/OG.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "OG Fan Token",
+    "asset_ticker": "OG",
+    "cmc_id": 5309
+  },
+  {
+    "asset_id": "RADUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RAD.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Radworks",
+    "asset_ticker": "RAD",
+    "cmc_id": 6843
+  },
+  {
+    "asset_id": "TNSRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TNSR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Tensor",
+    "asset_ticker": "TNSR",
+    "cmc_id": 30449
+  },
+  {
+    "asset_id": "RAREUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RARE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "SuperRare",
+    "asset_ticker": "RARE",
+    "cmc_id": 11294
+  },
+  {
+    "asset_id": "HEMIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HEMI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Hemi",
+    "asset_ticker": "HEMI",
+    "cmc_id": 38159
+  },
+  {
+    "asset_id": "KATUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/KAT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Katana",
+    "asset_ticker": "KAT",
+    "cmc_id": 38769
+  },
+  {
+    "asset_id": "BICOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BICO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Biconomy",
+    "asset_ticker": "BICO",
+    "cmc_id": 9543
+  },
+  {
+    "asset_id": "ZKPUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ZKP.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "zkPass",
+    "asset_ticker": "ZKP",
+    "cmc_id": 39035
+  },
+  {
+    "asset_id": "ACTUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ACT.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Act I : The AI Prophecy",
+    "asset_ticker": "ACT",
+    "cmc_id": 33566
+  },
+  {
+    "asset_id": "ERAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ERA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Caldera",
+    "asset_ticker": "ERA",
+    "cmc_id": 37374
+  },
+  {
+    "asset_id": "C98USDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/C98.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Coin98",
+    "asset_ticker": "C98",
+    "cmc_id": 10903
+  },
+  {
+    "asset_id": "MAVUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MAV.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Maverick Protocol",
+    "asset_ticker": "MAV",
+    "cmc_id": 18037
+  },
+  {
+    "asset_id": "AIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/AI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sleepless AI",
+    "asset_ticker": "AI",
+    "cmc_id": 28846
+  },
+  {
+    "asset_id": "ENSOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ENSO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Enso",
+    "asset_ticker": "ENSO",
+    "cmc_id": 38668
+  },
+  {
+    "asset_id": "FOGOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/FOGO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Fogo",
+    "asset_ticker": "FOGO",
+    "cmc_id": 38356
+  },
+  {
+    "asset_id": "ATMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ATM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Atletico De Madrid Fan Token",
+    "asset_ticker": "ATM",
+    "cmc_id": 5227
+  },
+  {
+    "asset_id": "DOLOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DOLO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Dolomite",
+    "asset_ticker": "DOLO",
+    "cmc_id": 35929
+  },
+  {
+    "asset_id": "LUMIAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LUMIA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Lumia",
+    "asset_ticker": "LUMIA",
+    "cmc_id": 33439
+  },
+  {
+    "asset_id": "DYMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/DYM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Dymension",
+    "asset_ticker": "DYM",
+    "cmc_id": 28932
+  },
+  {
+    "asset_id": "HMSTRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HMSTR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Hamster Kombat",
+    "asset_ticker": "HMSTR",
+    "cmc_id": 32195
+  },
+  {
+    "asset_id": "BELUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BEL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Bella Protocol",
+    "asset_ticker": "BEL",
+    "cmc_id": 6928
+  },
+  {
+    "asset_id": "SAGAUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SAGA.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Saga",
+    "asset_ticker": "SAGA",
+    "cmc_id": 30372
+  },
+  {
+    "asset_id": "TKOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TKO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Toko Token",
+    "asset_ticker": "TKO",
+    "cmc_id": 9020
+  },
+  {
+    "asset_id": "NOMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/NOM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Nomina",
+    "asset_ticker": "NOM",
+    "cmc_id": 38464
+  },
+  {
+    "asset_id": "ROBOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ROBO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Fabric Protocol",
+    "asset_ticker": "ROBO",
+    "cmc_id": 39595
+  },
+  {
+    "asset_id": "ASRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ASR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "AS Roma Fan Token",
+    "asset_ticker": "ASR",
+    "cmc_id": 5229
+  },
+  {
+    "asset_id": "COOKIEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/COOKIE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Cookie DAO",
+    "asset_ticker": "COOKIE",
+    "cmc_id": 31838
+  },
+  {
+    "asset_id": "BARUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BAR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "FC Barcelona Fan Token",
+    "asset_ticker": "BAR",
+    "cmc_id": 5225
+  },
+  {
+    "asset_id": "TLMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TLM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Alien Worlds",
+    "asset_ticker": "TLM",
+    "cmc_id": 9119
+  },
+  {
+    "asset_id": "BBUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BB.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "BounceBit",
+    "asset_ticker": "BB",
+    "cmc_id": 30746
+  },
+  {
+    "asset_id": "RESOLVUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/RESOLV.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Resolv",
+    "asset_ticker": "RESOLV",
+    "cmc_id": 36713
+  },
+  {
+    "asset_id": "OPNUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/OPN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Opinion",
+    "asset_ticker": "OPN",
+    "cmc_id": 39564
+  },
+  {
+    "asset_id": "PSGUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PSG.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Paris Saint-Germain Fan Token",
+    "asset_ticker": "PSG",
+    "cmc_id": 5226
+  },
+  {
+    "asset_id": "GUNUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GUN.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "GUNZ",
+    "asset_ticker": "GUN",
+    "cmc_id": 36156
+  },
+  {
+    "asset_id": "ALPINEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ALPINE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Alpine F1 Team Fan Token",
+    "asset_ticker": "ALPINE",
+    "cmc_id": 18112
+  },
+  {
+    "asset_id": "SANTOSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SANTOS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Santos FC Fan Token",
+    "asset_ticker": "SANTOS",
+    "cmc_id": 15248
+  },
+  {
+    "asset_id": "ADXUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ADX.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "heyAura",
+    "asset_ticker": "ADX",
+    "cmc_id": 1768
+  },
+  {
+    "asset_id": "PORTOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/PORTO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "FC Porto Fan Token",
+    "asset_ticker": "PORTO",
+    "cmc_id": 14052
+  },
+  {
+    "asset_id": "SOPHUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SOPH.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Sophon",
+    "asset_ticker": "SOPH",
+    "cmc_id": 32087
+  },
+  {
+    "asset_id": "GNSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GNS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Gains Network",
+    "asset_ticker": "GNS",
+    "cmc_id": 13663
+  },
+  {
+    "asset_id": "THEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/THE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "THENA",
+    "asset_ticker": "THE",
+    "cmc_id": 23335
+  },
+  {
+    "asset_id": "TURTLEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TURTLE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Turtle",
+    "asset_ticker": "TURTLE",
+    "cmc_id": 38671
+  },
+  {
+    "asset_id": "STOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/STO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "StakeStone",
+    "asset_ticker": "STO",
+    "cmc_id": 32194
+  },
+  {
+    "asset_id": "TREEUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TREE.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Treehouse",
+    "asset_ticker": "TREE",
+    "cmc_id": 37495
+  },
+  {
+    "asset_id": "LAZIOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/LAZIO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "S.S. Lazio Fan Token",
+    "asset_ticker": "LAZIO",
+    "cmc_id": 12687
+  },
+  {
+    "asset_id": "JUVUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/JUV.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Juventus Fan Token",
+    "asset_ticker": "JUV",
+    "cmc_id": 5224
+  },
+  {
+    "asset_id": "SCRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/SCR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Scroll",
+    "asset_ticker": "SCR",
+    "cmc_id": 26998
+  },
+  {
+    "asset_id": "TOWNSUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/TOWNS.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Towns",
+    "asset_ticker": "TOWNS",
+    "cmc_id": 37571
+  },
+  {
+    "asset_id": "CITYUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/CITY.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Manchester City Fan Token",
+    "asset_ticker": "CITY",
+    "cmc_id": 10049
+  },
+  {
+    "asset_id": "GLMRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/GLMR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Moonbeam",
+    "asset_ticker": "GLMR",
+    "cmc_id": 6836
+  },
+  {
+    "asset_id": "ACMUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/ACM.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "AC Milan Fan Token",
+    "asset_ticker": "ACM",
+    "cmc_id": 8538
+  },
+  {
+    "asset_id": "MOVRUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MOVR.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Moonriver",
+    "asset_ticker": "MOVR",
+    "cmc_id": 9285
+  },
+  {
+    "asset_id": "HEIUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/HEI.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Heima",
+    "asset_ticker": "HEI",
+    "cmc_id": 35724
+  },
+  {
+    "asset_id": "MITOUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/MITO.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Mitosis",
+    "asset_ticker": "MITO",
+    "cmc_id": 38204
+  },
+  {
+    "asset_id": "BNSOLUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/BNSOL.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Binance Staked SOL",
+    "asset_ticker": "BNSOL",
+    "cmc_id": 32882
+  },
+  {
+    "asset_id": "WBETHUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WBETH.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Wrapped Beacon ETH",
+    "asset_ticker": "WBETH",
+    "cmc_id": 24760
+  },
+  {
+    "asset_id": "WBTCUSDT",
+    "asset_type": "crypto",
+    "asset_thumbnail": "images/crypto/WBTC.png",
+    "asset_tags": [
+      "crypto_tag"
+    ],
+    "asset_name": "Wrapped Bitcoin",
+    "asset_ticker": "WBTC",
+    "cmc_id": 3717
   }
 ]

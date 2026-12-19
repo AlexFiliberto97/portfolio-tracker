@@ -348,7 +348,7 @@ window.addEventListener('pywebviewready', async () => {
         }
 
         //social insights (all the cryptos except BTC and ETH)
-        if (asset_info.social?.mindshare != null){
+        if (asset_id !== "BTCUSDT" && asset_id !== "ETHUSDT"){
             document.getElementById("social-card").classList.remove("invisible");
             generate_social_card(asset_info.social);
         }

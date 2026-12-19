@@ -38,7 +38,12 @@ function set_mindshare({ mindshare, mindshare_change, top_percent }) {
 }
 
 function set_sentiment(sentiment) {
-    document.getElementById('social-sentiment').replaceChildren(
+    const container = document.getElementById('social-sentiment');
+    if (sentiment == null) {
+        container.replaceChildren(create_element('span', 'social-value social-neutral', '-'));
+        return;
+    }
+    container.replaceChildren(
         create_score('social-sentiment-score', sentiment),
         create_element('span', `social-change ${get_sign_class(sentiment)}`, get_sentiment_name(sentiment))
     );
@@ -65,7 +70,15 @@ function create_influencer(influencer) {
     return item;
 }
 
+//social is null or empty if CoinMarketCap doesn't have this data
 export function generate_social_card(social) {
+    const card = document.getElementById('social-card');
+    const is_empty = social?.mindshare == null;
+    card.classList.toggle('social-empty', is_empty);
+    if (is_empty) {
+        card.append(create_element('div', 'card-empty', 'No social data available'));
+        return;
+    }
     set_mindshare(social);
     set_sentiment(social.sentiment);
     document.getElementById('social-influencers').replaceChildren(...social.influencers.map(create_influencer));

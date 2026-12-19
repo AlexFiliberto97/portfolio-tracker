@@ -513,6 +513,19 @@ body {
     padding: 0;
 }
 
+/* message shown in the middle of a card without data */
+.card-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: none;
+    color: var(--text-muted);
+}
+
 /* --------------------------------------------------------------------------
    News card
    -------------------------------------------------------------------------- */
@@ -680,6 +693,10 @@ body {
     font-family: 'Space Grotesk', sans-serif;
     text-align: left;
     text-transform: none;
+}
+
+#social-card.social-empty > :not(.card-title, .card-empty) {
+    display: none;
 }
 
 /* 24h mindshare and 24h sentiment, each centered in its half of the card */
