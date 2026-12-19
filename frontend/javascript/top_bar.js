@@ -24,18 +24,29 @@ reload_btn.addEventListener('click', async () => {
     window.location.reload();
 });
 
-//name and picture of the account (the default picture is left if there isn't one)
-window.addEventListener('pywebviewready', async () => {
-    const account = await window.pywebview.api.get_account();
+//the first page opened is replaced by the one chosen in the preferences: true if the page is being replaced
+async function open_start_page() {
+    const start_url = await window.pywebview.api.get_start_url();
+    if (!start_url || new URL(start_url, window.location.href).href === window.location.href) return false;
+    window.location.replace(start_url);
+    return true;
+}
+
+//name and picture of the account (also called by the profile window when they change)
+function show_account(account) {
     document.getElementById('account-name').textContent = account.name;
-    if (account.picture) {
-        const image = document.createElement('img');
-        image.src = account.picture;
-        image.alt = '';
-        document.getElementById('account-picture').replaceChildren(image);
-    }
+    show_account_picture(document.getElementById('account-picture'), account.picture);
     document.getElementById('account-btn').classList.add('loaded');
+}
+
+window.addEventListener('pywebviewready', async () => {
+    show_account(await window.pywebview.api.get_account());
 });
+
+//the profile settings are in a separate window
+for (const id of ['account-btn', 'profile-btn']) {
+    document.getElementById(id).addEventListener('click', () => window.pywebview.api.open_profile());
+}
 
 //a page restored by the browser as it was left could be outdated (e.g. the favorites)
 window.addEventListener('pageshow', (event) => {

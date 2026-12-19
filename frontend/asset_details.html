@@ -41,8 +41,8 @@
             <div id="searchResults" class="search-results"></div>
         </div>
 
-        <!-- account (it doesn't open anything for now) -->
-        <button type="button" class="account-btn" id="account-btn">
+        <!-- account (it opens the profile window) -->
+        <button type="button" class="account-btn" id="account-btn" title="Profile">
             <span class="account-picture" id="account-picture">
                 <!-- default picture (empty profile) -->
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
@@ -61,6 +61,12 @@
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
             </svg>
         </a>
+        <button type="button" class="sidebar-btn" id="profile-btn" title="Profile">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </button>
     </div>
 
     <!-- page content (flows below the top bar, right of the sidebar) -->
@@ -261,6 +267,7 @@
         </div>
     </div>
 
+    <script src="javascript/account_picture.js"></script>
     <script src="javascript/top_bar.js"></script>
     <script src="javascript/search_bar.js"></script>
     <script type="module" src="javascript/page_asset_details.js"></script>

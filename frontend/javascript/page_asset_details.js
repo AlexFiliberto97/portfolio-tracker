@@ -243,13 +243,28 @@ function show_empty_card(card_id, title, message){
 //financials of the asset shown in the page, used by the quarterly/annually buttons
 let loaded_financials = {};
 
+//the asset comes with the YTD prices: they are replaced if another period is chosen in the preferences
+async function load_preferred_period(asset_id, asset_info){
+    const period = await window.pywebview.api.get_chart_period();
+    if (period === "YTD") return;
+    try {
+        asset_info.price = (await window.pywebview.api.get_asset_information(asset_id, true, period)).price;
+    } catch (error) {
+        console.warn(`${period} prices not available`, error);
+        return;
+    }
+    tfButtons.forEach(button => button.classList.toggle("active", button.textContent.trim() === period));
+}
+
 //wait for page listener to be ready
 window.addEventListener('pywebviewready', async () => {
+    if (await open_start_page()) return;
 
     //retrieving asset id from url param and asset info
     const asset_id = new URLSearchParams(window.location.search).get('asset_id');
     setup_favorite_button(asset_id);
     const asset_info = await window.pywebview.api.get_asset_information(asset_id);
+    await load_preferred_period(asset_id, asset_info);
     loaded_financials = {
         quarterly_financials: asset_info.quarterly_financials,
         annual_financials: asset_info.annual_financials

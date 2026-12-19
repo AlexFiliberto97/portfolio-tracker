@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Profile window: picture, name, preferences and accounts, in a small square window
+   ========================================================================== */
+
+.profile-view {
+    height: 100vh;
+    padding: 22px 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Space Grotesk', sans-serif;
+    overflow: hidden;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Picture: on hover it's split into two halves, upload and delete
+   -------------------------------------------------------------------------- */
+
+.profile-picture-box {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.profile-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.picture-btn {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.picture-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.picture-upload {
+    left: 0;
+    background: rgba(59, 130, 246, 0.6);
+}
+
+/* the border is the line between the two halves */
+.picture-delete {
+    right: 0;
+    background: rgba(244, 63, 94, 0.6);
+    border-left: 2px solid var(--bg);
+}
+
+.profile-picture-box:hover .picture-btn,
+.profile-picture-box:focus-within .picture-btn:focus-visible {
+    opacity: 1;
+}
+
+.picture-upload:hover { background: rgba(59, 130, 246, 0.9); }
+.picture-delete:hover { background: rgba(244, 63, 94, 0.9); }
+
+.without-picture .picture-upload { width: 100%; }
+.without-picture .picture-delete { display: none; }
+
+/* --------------------------------------------------------------------------
+   Name and preferences
+   -------------------------------------------------------------------------- */
+
+.profile-name {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-caption {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.profile-field {
+    height: 32px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+    color: var(--text-strong);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    transition: border-color 0.15s ease;
+}
+
+.profile-field:hover { border-color: #3a3a42; }
+.profile-field:focus { border-color: rgba(16, 185, 129, 0.5); }
+
+#name-input {
+    width: 100%;
+    height: 36px;
+    font-size: 14px;
+}
+
+.profile-error {
+    position: absolute;
+    top: 100%;
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--red);
+}
+
+.profile-preferences {
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.preference-row {
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-label);
+}
+
+.preference-row select {
+    width: 180px;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.preference-row option {
+    background: var(--surface);
+    color: var(--text-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons at the bottom
+   -------------------------------------------------------------------------- */
+
+.profile-footer {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.profile-btn {
+    flex: 1;
+    height: 34px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-label);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.profile-btn:hover {
+    color: #ffffff;
+    background: #1f1f24;
+    border-color: #3a3a42;
+}
+
+.profile-btn-delete {
+    color: var(--red);
+}
+
+.profile-btn-delete:hover {
+    color: var(--red);
+    background: rgba(244, 63, 94, 0.12);
+    border-color: rgba(244, 63, 94, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Accounts list and delete confirmation
+   -------------------------------------------------------------------------- */
+
+.accounts-list {
+    margin: 12px 0 14px;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+    overflow-y: auto;     /* only used with many accounts */
+    scrollbar-width: thin;
+    scrollbar-color: #3a3a42 transparent;
+}
+
+.account-row {
+    height: 48px;
+    flex-shrink: 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-label);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.account-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.account-row-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* account in use */
+.account-row.active {
+    color: var(--chart-green);
+}
+
+.account-row.active .account-picture {
+    border-color: var(--chart-green);
+}
+
+.delete-message {
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.delete-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
+}

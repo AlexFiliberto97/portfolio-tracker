@@ -127,6 +127,8 @@ function fill_prices(row, summary) {
 }
 
 window.addEventListener('pywebviewready', async () => {
+    if (await open_start_page()) return;
+
     const favorites = await window.pywebview.api.get_favorites();
     favorites_rows.replaceChildren(...favorites.map(create_row));
     update_visibility();
