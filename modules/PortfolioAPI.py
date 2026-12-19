@@ -2,6 +2,8 @@
 from modules import YahooFinance
 from modules import Commodities
 from modules import CryptoPrices
+from modules import Favorites
+from modules.Accounts import Account
 from modules import JustEtf
 from modules import utils
 
@@ -9,6 +11,8 @@ class PortfolioAPI:
 
     def __init__(self):
         self.asset_information_dict = utils.load_asset_information()
+        #private, otherwise pywebview would expose it to the pages
+        self._account = Account()
 
     #get asset information
     def get_asset_information(
@@ -67,11 +71,7 @@ class PortfolioAPI:
         res["asset_ticker"] = asset_info["asset_ticker"]
 
         #asset tags (in html format)
-        html_tags = []
-        for tag in self.asset_information_dict["tags"]:
-            if tag["tag_id"] in asset_info["asset_tags"]:
-                html_tags.append(f"<span class='tag'><img src='{tag["tag_icon"]}'>{tag["tag_text"]}</span>")
-        res["html_tags"] = html_tags
+        res["html_tags"] = self.get_html_tags(asset_info)
 
         #writing asset info to the cache (not if something failed, so it's retrieved again next time)
         if not res.pop("has_errors", False):
@@ -88,6 +88,31 @@ class PortfolioAPI:
             stock = stocks.get(holding["name"])
             holding["asset_id"] = stock["asset_id"] if stock else None
             holding["asset_thumbnail"] = stock["asset_thumbnail"] if stock else None
+
+    #tags of an asset in html format
+    def get_html_tags(self, asset_info):
+        return [
+            f"<span class='tag'><img src='{tag["tag_icon"]}'>{tag["tag_text"]}</span>"
+            for tag in self.asset_information_dict["tags"] if tag["tag_id"] in asset_info["asset_tags"]
+        ]
+
+    #base info of the favorite assets (the ones no longer in the app are skipped)
+    def get_favorite_assets(self):
+        assets = [utils.get_asset_info_from_dict(asset_id, self.asset_information_dict) for asset_id in self._account.data["favorites"]]
+        return [asset_info for asset_info in assets if asset_info]
+
+    def is_favorite(self, asset_id):
+        return self._account.is_favorite(asset_id)
+
+    def set_favorite(self, asset_id, is_favorite):
+        self._account.set_favorite(asset_id, is_favorite)
+
+    #assets shown in the favorites page (the prices are slower, so they are retrieved separately)
+    def get_favorites(self):
+        return [{**asset_info, "html_tags": self.get_html_tags(asset_info)} for asset_info in self.get_favorite_assets()]
+
+    def get_favorites_prices(self):
+        return Favorites.get_summaries(self.get_favorite_assets())
 
     #get full list of available assets
     def get_full_asset_list(self):

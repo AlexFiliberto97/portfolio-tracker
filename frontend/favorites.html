@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/page_favorites.css">
+    <link rel="stylesheet" href="css/top_bar.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="assetSearchInput" placeholder="Search for an asset" autocomplete="off">
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </div>
+
+    <!-- sidebar -->
+    <div class="sidebar">
+        <a href="favorites.html" class="sidebar-btn active" title="Favorites">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+        </a>
+    </div>
+
+    <!-- page content (flows below the top bar, right of the sidebar) -->
+    <div class="main-container">
+        <div class="favorites-content">
+
+            <!-- favorite assets, the rows are added by javascript/page_favorites.js -->
+            <table class="favorites-table invisible" id="favorites-table">
+                <thead>
+                    <tr>
+                        <th class="col-star"></th>
+                        <th class="col-asset">Asset</th>
+                        <th class="col-price">Price</th>
+                        <th class="col-change">1D</th>
+                        <th class="col-change">1W</th>
+                        <th class="col-change">1M</th>
+                        <th class="col-change">YTD</th>
+                        <th class="col-change">1Y</th>
+                        <th class="col-trend">Last month</th>
+                    </tr>
+                </thead>
+                <tbody id="favorites-rows"></tbody>
+            </table>
+
+            <!-- shown if there are no favorites -->
+            <div class="favorites-empty invisible" id="favorites-empty">
+                <span class="favorites-empty-title">No favorites yet</span>
+                <span>Search for an asset and click its star to add it here</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="javascript/search_bar.js"></script>
+    <script type="module" src="javascript/page_favorites.js"></script>
+
+</body>
+</html>

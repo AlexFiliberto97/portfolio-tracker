@@ -150,16 +150,23 @@ const SAFE_POSITIONS = [
 
 
 //favorite star toggle: visual only for now
-//todo: call the backend to add/remove the asset from favorites and load the initial state
-function setup_favorite_button(){
-    const favorite_btn = document.getElementById("favorite-btn");
-    favorite_btn.addEventListener("click", () => {
-        const is_favorite = favorite_btn.classList.toggle("active");
-        favorite_btn.setAttribute("aria-pressed", String(is_favorite));
-        favorite_btn.title = is_favorite ? "Remove from favorites" : "Add to favorites";
+const favorite_btn = document.getElementById("favorite-btn");
+
+function show_favorite_state(is_favorite){
+    favorite_btn.classList.toggle("active", is_favorite);
+    favorite_btn.setAttribute("aria-pressed", String(is_favorite));
+    favorite_btn.title = is_favorite ? "Remove from favorites" : "Add to favorites";
+}
+
+//loads the state of the favorite star and saves it when it's clicked
+async function setup_favorite_button(asset_id){
+    show_favorite_state(await window.pywebview.api.is_favorite(asset_id));
+    favorite_btn.addEventListener("click", async () => {
+        const is_favorite = !favorite_btn.classList.contains("active");
+        show_favorite_state(is_favorite);
+        await window.pywebview.api.set_favorite(asset_id, is_favorite);
     });
 }
-setup_favorite_button();
 
 //
 function hide_all_panels(){
@@ -241,6 +248,7 @@ window.addEventListener('pywebviewready', async () => {
 
     //retrieving asset id from url param and asset info
     const asset_id = new URLSearchParams(window.location.search).get('asset_id');
+    setup_favorite_button(asset_id);
     const asset_info = await window.pywebview.api.get_asset_information(asset_id);
     loaded_financials = {
         quarterly_financials: asset_info.quarterly_financials,

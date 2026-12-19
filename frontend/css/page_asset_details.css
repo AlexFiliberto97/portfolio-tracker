@@ -4,60 +4,6 @@
    Positions and sizes match the previous absolute layout in the 1280x720 window.
    ========================================================================== */
 
-:root {
-    --bg: #121214;
-    --surface: #16161a;
-    --border: #29292e;
-    --chart-green: #10b981;
-    --red: #f43f5e;
-    --text-strong: #f4f4f5;
-    --text-label: #c8c8c8;
-    --text-muted: #9ca3af;
-
-    --sidebar-width: 64px;
-    --topbar-height: 48px;
-    --main-height: calc(100vh - var(--topbar-height) - 1px);  /* visible page height below the top bar */
-    --card-height: 40vh;      /* height of the panels below the price chart */
-    --panel-gap: 15px;        /* horizontal space between cards */
-    --row-gap: 2vh;           /* vertical space between rows of cards */
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--bg);
-    margin: 0;
-}
-
-.sidebar {
-    position: fixed;
-    left: 0;
-    top: var(--topbar-height);
-    width: var(--sidebar-width);
-    height: calc(100vh - var(--topbar-height));
-    background-color: var(--surface);
-    border-right: 1px solid var(--border);
-    z-index: 900;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-}
-
-.invisible {
-    display: none !important;
-}
-
-/* --------------------------------------------------------------------------
-   Page container: right of the sidebar, below the top bar
-   -------------------------------------------------------------------------- */
-
-.main-container {
-    margin-left: calc(var(--sidebar-width) + 1px);
-    padding-top: calc(var(--topbar-height) + 1px);
-    padding-bottom: var(--panel-gap);
-}
-
 /* --------------------------------------------------------------------------
    Asset header: favorite box, thumbnail, tags / name / price
    -------------------------------------------------------------------------- */
@@ -82,51 +28,6 @@ body {
     border: 1px solid var(--border);
     border-radius: 4px;
     background: var(--surface);
-}
-
-.favorite-btn {
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    color: #6b6b75;
-    transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
-}
-
-.favorite-btn svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    transition: fill 0.15s ease;
-}
-
-.favorite-btn:hover {
-    color: var(--text-label);
-    background-color: #1f1f24;
-}
-
-.favorite-btn:active {
-    transform: scale(0.9);
-}
-
-.favorite-btn:focus-visible {
-    outline: 1px solid #f5b301;
-    outline-offset: 1px;
-}
-
-.favorite-btn.active {
-    color: #f5b301;
-}
-
-.favorite-btn.active svg {
-    fill: currentColor;
 }
 
 #asset-thumbnail {
@@ -168,40 +69,6 @@ body {
     display: flex;
     gap: 6px;
     align-items: center;
-}
-
-.tag {
-    display: inline-flex;
-    align-items: center;
-    height: 18px;
-    padding: 0 7px;
-    gap: 6px;
-    box-sizing: border-box;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    line-height: 1;
-    background-color: var(--surface);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.tag:has(img) {
-    padding-left: 0;
-}
-
-.tag img {
-    height: 100%;
-    width: 18px;
-    padding: 2px;
-    box-sizing: border-box;
-    object-fit: contain;
-    background-color: #1e1e24;
-    border-right: 1px solid var(--border);
 }
 
 .asset-long-name {

@@ -13,3 +13,6 @@ __pycache__/
 
 # Local cache
 data/cache.json
+
+# Accounts (personal data)
+data/accounts/
