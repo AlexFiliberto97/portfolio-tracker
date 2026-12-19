@@ -44,9 +44,17 @@ class PortfolioAPI:
         # etf asset handling
         elif asset_info["asset_type"] == "etf":
             if get_price_only:
-                res = JustEtf.get_asset_price_from_yahoo(asset_info["asset_ticker"])
+                res = JustEtf.get_asset_price_from_yahoo(asset_info["asset_ticker"], price_timeframe)
                 return {"price": res}
             res = JustEtf.get_asset_information(asset_id, asset_info["asset_ticker"])
+
+            #icon and id (used for the link) of the holdings tracked by the app
+            names = [holding["name"] for holding in res["top_holdings"]]
+            stocks = utils.find_stocks_by_company_name(names, self.asset_information_dict)
+            for holding in res["top_holdings"]:
+                stock = stocks.get(holding["name"])
+                holding["asset_id"] = stock["asset_id"] if stock else None
+                holding["asset_thumbnail"] = stock["asset_thumbnail"] if stock else None
 
         # add asset basic info
         res["asset_id"] = asset_info["asset_id"]

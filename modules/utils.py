@@ -54,6 +54,30 @@ def get_asset_info_from_dict(asset_id, asset_info_dict):
             return asset_info
     return None
 
+# words ignored when comparing the names of two companies
+COMPANY_SUFFIXES = {
+    "the", "and", "inc", "incorporated", "corp", "corporation", "co", "company", "companies", "ltd", "limited", "plc",
+    "nv", "sa", "ag", "se", "holding", "holdings", "group", "technologies", "international"
+}
+
+# e.g. "Alphabet, Inc. A" and "Alphabet Inc." -> "alphabet"
+def normalize_company_name(name):
+    name = re.sub(r"\s+[ABC]$", "", name.strip()).lower()     #share class
+    name = name.replace(".com", " ").replace("'", "").replace(".", "")
+    words = re.sub(r"[^a-z0-9]+", " ", name).split()
+    return " ".join(word for word in words if word not in COMPANY_SUFFIXES)
+
+# find the tracked stock of each company: {company name: asset info}, the companies that are not tracked are missing
+# (the names must be the same, so a company is never confused with a similar one)
+def find_stocks_by_company_name(company_names, asset_info_dict):
+    stocks = {}
+    for asset_info in asset_info_dict["assets"]:
+        if asset_info["asset_type"] == "stock":
+            stocks[normalize_company_name(asset_info["asset_name"])] = asset_info
+            stocks[asset_info["asset_ticker"]] = asset_info     #sometimes the ticker is used as name (e.g. AMD)
+    matches = {name: stocks.get(name) or stocks.get(normalize_company_name(name)) for name in company_names}
+    return {name: stock for name, stock in matches.items() if stock}
+
 #sanitize data removing
 def sanitize_data(data):
     if isinstance(data, dict):

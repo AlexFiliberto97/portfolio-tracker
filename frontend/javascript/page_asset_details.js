@@ -12,6 +12,8 @@ import { generate_token_info_card } from "./chart_token_info.js";
 import { generate_yield_card } from './chart_yield.js';
 import { generate_news_chart } from "./chart_news.js";
 import { generate_etf_pie_chart } from "./chart_pie.js"
+import { generate_etf_info_card } from "./chart_etf_info.js";
+import { generate_top_holdings_card } from "./chart_top_holdings.js";
 
 /*
 import { renderEtfAllocation } from './etf_pie_chart.js';
@@ -168,6 +170,8 @@ function hide_all_panels(){
     document.getElementById("social-card").classList.add("invisible");
     document.getElementById("dominance-chart").classList.add("invisible");
     document.getElementById("supply-card").classList.add("invisible");
+    document.getElementById("etf-info-card").classList.add("invisible");
+    document.getElementById("holdings-card").classList.add("invisible");
     document.getElementById("yield-panel").classList.add("invisible");
     document.getElementById("pie-chart_container").classList.add("invisible");
 }
@@ -369,6 +373,17 @@ window.addEventListener('pywebviewready', async () => {
         }
 
     }else if(asset_info.asset_type === "etf"){
+
+        //general info
+        document.getElementById("etf-info-card").classList.remove("invisible");
+        generate_etf_info_card(asset_info.etf_details);
+
+        //top holdings
+        document.getElementById("holdings-card").classList.remove("invisible");
+        generate_top_holdings_card(asset_info.top_holdings);
+
+        //news about the biggest holdings
+        show_news_card(asset_info.news, false);
 
         document.getElementById("pie-chart_container").classList.remove("invisible");
         generate_etf_pie_chart(

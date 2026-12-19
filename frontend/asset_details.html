@@ -115,6 +115,12 @@
                     <div class="supply-tags" id="val-tags"></div>
                 </div>
 
+                <!-- fund info card (etf), filled by javascript/chart_etf_info.js -->
+                <div class="range-card" id="etf-info-card">
+                    <div class="card-title">ETF info</div>
+                    <div class="etf-info-list" id="etf-info-list"></div>
+                </div>
+
                 <!-- revenue/financials chart (stock) -->
                 <div class="revenue-chart chart-card" id="revenue-chart">
                     <div class="bloomberg-pill-switch" id="earningsPeriodSwitch">
@@ -130,8 +136,14 @@
                 </div>
 
                 <!-- ETF allocation (etf) -->
-                <div class="revenue-chart" id="pie-chart_container">
+                <div class="revenue-chart chart-card" id="pie-chart_container">
+                    <div class="bloomberg-pill-switch">
+                        <button class="pill-btn active" data-view="country">Country</button>
+                        <button class="pill-btn" data-view="sector">Sector</button>
+                    </div>
+                    <div class="card-title" id="etf-allocation-title"></div>
                     <canvas id="etfAllocationChart"></canvas>
+                    <div class="allocation-legend" id="etf-allocation-legend"></div>
                 </div>
             </div>
 
@@ -146,6 +158,12 @@
                 <!-- BTC rainbow chart (crypto, BTC only) -->
                 <div class="eps-card chart-card" id="rainbow-chart">
                     <canvas id="rainbowChartCanvas"></canvas>
+                </div>
+
+                <!-- top holdings (etf), filled by javascript/chart_top_holdings.js -->
+                <div class="range-card" id="holdings-card">
+                    <div class="card-title">Top holdings</div>
+                    <div class="holdings-list" id="holdings-list"></div>
                 </div>
 
                 <!-- ETH/BTC chart (crypto, ETH only) -->
