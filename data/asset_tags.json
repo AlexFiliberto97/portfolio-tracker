@@ -1,0 +1,17 @@
+[
+  {
+    "tag_id": "stock_tag",
+    "tag_text": "stock",
+    "tag_icon": "tags/trending-up.png"
+  },
+  {
+    "tag_id": "etf_tag",
+    "tag_text": "ETF",
+    "tag_icon": "tags/layers.png"
+  },
+  {
+    "tag_id": "crypto_tag",
+    "tag_text": "Crypto",
+    "tag_icon": "tags/crypto.svg"
+  }
+]

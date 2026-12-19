@@ -32,6 +32,21 @@ def get_quarter_label(date_obj):
 def get_next_quarter_label():
     return get_quarter_label(datetime.now() +relativedelta(months=1))
 
+# asset classes, each one with its own file (data/asset_information_<class>.json)
+# the order is the one used in the search results
+ASSET_CLASSES = ["etf", "crypto", "stock"]
+
+def load_json(path):
+    with open(path, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+# load the assets of every class and the tags (shared by all the classes)
+def load_asset_information():
+    assets = []
+    for asset_class in ASSET_CLASSES:
+        assets += load_json(f"data/asset_information_{asset_class}.json")
+    return {"assets": assets, "tags": load_json("data/asset_tags.json")}
+
 # get asset info by asset_id from asset_info_dict
 def get_asset_info_from_dict(asset_id, asset_info_dict):
     for asset_info in asset_info_dict["assets"]:

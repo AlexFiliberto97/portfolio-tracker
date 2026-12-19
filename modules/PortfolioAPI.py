@@ -3,12 +3,11 @@ from modules import YahooFinance
 from modules import CryptoPrices
 from modules import JustEtf
 from modules import utils
-import json
 
 class PortfolioAPI:
 
     def __init__(self):
-        self.asset_information_dict = json.load(open("data/asset_information.json", "r"))
+        self.asset_information_dict = utils.load_asset_information()
 
     #get asset information
     def get_asset_information(
