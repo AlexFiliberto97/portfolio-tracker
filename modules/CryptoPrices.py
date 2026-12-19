@@ -260,21 +260,43 @@ def get_asset_yield(asset_id):
         })
     return res
 
-#get the bitcoin dominance (% of the total crypto market cap), one value per week since 2013
+#position of each asset in the dominance data of CoinMarketCap
+DOMINANCE_INDEX = {"BTCUSDT": 0, "ETHUSDT": 1}
+
+#get the dominance of bitcoin or ethereum (% of the total crypto market cap), one value per week
 #returns None if it's not available, so only its chart is hidden
-def get_bitcoin_dominance():
+def get_dominance(asset_id):
     try:
         res = requests.get(
             "https://api.coinmarketcap.com/data-api/v3/global-metrics/dominance/chart",
             params={"range": "all"}
         )
-        points = res.json()["data"]["points"]
+        index = DOMINANCE_INDEX[asset_id]
+        points = [(int(p["timestamp"]), round(float(p["dominance"][index]), 2)) for p in res.json()["data"]["points"]]
+        points = [p for p in points if p[1] > 0]     #ethereum is 0 until its launch
         return {
-            "dates": [pd.Timestamp(int(p["timestamp"]), unit="s").strftime("%Y-%m-%d") for p in points],
-            "values": [round(float(p["dominance"][0]), 2) for p in points]     #order: bitcoin, ethereum, others
+            "dates": [pd.Timestamp(timestamp, unit="s").strftime("%Y-%m-%d") for timestamp, _ in points],
+            "values": [value for _, value in points]
         }
     except Exception as e:
-        print(f"[CryptoPrices] bitcoin dominance not available: {e!r}")
+        print(f"[CryptoPrices] {asset_id} dominance not available: {e!r}")
+        return None
+
+#get the price of ethereum in bitcoin, one value per week since 2017
+#returns None if it's not available, so only its chart is hidden
+def get_eth_btc_ratio():
+    try:
+        res = requests.get(
+            "https://api.binance.com/api/v3/klines",
+            params={"symbol": "ETHBTC", "interval": "1w", "limit": 1000}
+        )
+        weeks = res.json()
+        return {
+            "dates": [pd.Timestamp(week[0], unit="ms").strftime("%Y-%m-%d") for week in weeks],     #opening day
+            "values": [float(week[4]) for week in weeks]                                            #closing price
+        }
+    except Exception as e:
+        print(f"[CryptoPrices] ETH/BTC not available: {e!r}")
         return None
 
 # retrieving asset info from CoinMarketCap
@@ -301,13 +323,18 @@ def get_asset_information(asset_id, asset_name, asset_symbol):
     #getting asset yield
     asset_info["yield"] = get_asset_yield(extra_info["id"])
 
-    #generating rainbow chart and dominance (bitcoin only)
+    #extra charts: rainbow (bitcoin only), ETH/BTC (ethereum only) and dominance (both)
+    #has_errors is used to avoid caching incomplete data
     asset_info["rainbow"] = None
+    asset_info["eth_btc"] = None
     asset_info["dominance"] = None
     if asset_id == "BTCUSDT":
         asset_info["rainbow"] = generate_bitcoin_rainbow_chart()
-        asset_info["dominance"] = get_bitcoin_dominance()
-        # used to avoid caching incomplete data
+        asset_info["dominance"] = get_dominance(asset_id)
         asset_info["has_errors"] = asset_info["dominance"] is None
+    elif asset_id == "ETHUSDT":
+        asset_info["eth_btc"] = get_eth_btc_ratio()
+        asset_info["dominance"] = get_dominance(asset_id)
+        asset_info["has_errors"] = asset_info["eth_btc"] is None or asset_info["dominance"] is None
 
     return asset_info

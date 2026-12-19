@@ -353,7 +353,8 @@ body {
 #recommendations-chart,
 #supply-card,
 #esp-chart,
-#rainbow-chart {
+#rainbow-chart,
+#eth-btc-chart {
     grid-column: 1;
     grid-row: 1;
 }
@@ -519,7 +520,7 @@ body {
     overflow: hidden;
 }
 
-/* long version: ends together with the card below on its left (dividends or bitcoin dominance) */
+/* long version: ends together with the card below on its left (dividends or dominance) */
 #news-card.news-card-long {
     grid-row: 1 / span 2;
     height: auto;

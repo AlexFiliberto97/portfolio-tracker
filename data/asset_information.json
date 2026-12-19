@@ -1045,7 +1045,7 @@
     {
       "tag_id": "crypto_tag",
       "tag_text": "Crypto",
-      "tag_icon": "tags/bitcoin.png"
+      "tag_icon": "tags/crypto.svg"
     }
   ]
 }

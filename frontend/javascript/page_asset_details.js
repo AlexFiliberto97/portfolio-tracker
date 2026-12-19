@@ -4,7 +4,7 @@ import { generate_earnings_per_share_chart } from './chart_earnings_per_share.js
 import { generate_price_chart } from './chart_historical_price.js';
 import { generate_dividends_chart } from "./chart_dividends.js";
 import { generate_rainbow_chart } from "./chart_rainbow.js";
-import { generate_dominance_chart } from "./chart_dominance.js";
+import { generate_history_chart } from "./chart_history.js";
 import { generate_revenue_chart } from './chart_revenue.js';
 import { generate_token_info_card } from "./chart_token_info.js";
 import { generate_yield_card } from './chart_yield.js';
@@ -162,6 +162,7 @@ function hide_all_panels(){
     document.getElementById("news-card").classList.add("invisible");
     document.getElementById("dividends-chart").classList.add("invisible");
     document.getElementById("rainbow-chart").classList.add("invisible");
+    document.getElementById("eth-btc-chart").classList.add("invisible");
     document.getElementById("dominance-chart").classList.add("invisible");
     document.getElementById("supply-card").classList.add("invisible");
     document.getElementById("yield-panel").classList.add("invisible");
@@ -186,6 +187,11 @@ async function draw_revenue_chart(financials){
         financials.unit
     );
 }
+
+//colors of the bitcoin and ethereum charts
+const BITCOIN_RGB = "247, 147, 26";
+const ETHEREUM_RGB = "98, 126, 234";
+const ETH_BTC_RGB = "16, 185, 129";
 
 //number of news in the normal card and in the long one (as tall as two cards)
 const SHORT_NEWS_COUNT = 4;
@@ -320,7 +326,7 @@ window.addEventListener('pywebviewready', async () => {
         document.getElementById("yield-panel").classList.remove("invisible");
         generate_yield_card('yield-panel', asset_info.yield);
 
-        //news (long version next to the bitcoin dominance chart)
+        //news (long version next to the dominance chart)
         show_news_card(asset_info.news, asset_info.dominance != null);
 
         //rainbow chart (BTC only)
@@ -329,10 +335,32 @@ window.addEventListener('pywebviewready', async () => {
             await generate_rainbow_chart(asset_info.rainbow.bands, asset_info.rainbow.actual_price, asset_info.rainbow.dates)
         }
 
-        //bitcoin dominance chart (BTC only)
+        //ETH/BTC chart (ETH only)
+        if (asset_info.eth_btc != null){
+            document.getElementById("eth-btc-chart").classList.remove("invisible");
+            generate_history_chart({
+                canvas_id: "ethBtcChartCanvas",
+                title: "Ethereum vs Bitcoin",
+                history: asset_info.eth_btc,
+                rgb: ETH_BTC_RGB,
+                format_label: (value) => value.toFixed(2),
+                format_value: (value) => value.toFixed(5)
+            });
+        }
+
+        //dominance chart (BTC and ETH only)
         if (asset_info.dominance != null){
             document.getElementById("dominance-chart").classList.remove("invisible");
-            generate_dominance_chart(asset_info.dominance.dates, asset_info.dominance.values);
+            const is_bitcoin = asset_id === "BTCUSDT";
+            generate_history_chart({
+                canvas_id: "dominanceChartCanvas",
+                title: `${asset_info.asset_name} dominance`,
+                history: asset_info.dominance,
+                rgb: is_bitcoin ? BITCOIN_RGB : ETHEREUM_RGB,
+                format_label: (value) => `${value}%`,
+                format_value: (value) => `${value.toFixed(2)}%`,
+                y_options: is_bitcoin ? { max: 100 } : {}
+            });
         }
 
     }else if(asset_info.asset_type === "etf"){
