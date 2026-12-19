@@ -1,4 +1,4 @@
-//back and reload buttons of the top bar
+//back and reload buttons and account of the top bar
 const back_btn = document.getElementById('back-btn');
 const reload_btn = document.getElementById('reload-btn');
 
@@ -22,6 +22,19 @@ reload_btn.addEventListener('click', async () => {
         console.warn('Saved data not deleted', error);
     }
     window.location.reload();
+});
+
+//name and picture of the account (the default picture is left if there isn't one)
+window.addEventListener('pywebviewready', async () => {
+    const account = await window.pywebview.api.get_account();
+    document.getElementById('account-name').textContent = account.name;
+    if (account.picture) {
+        const image = document.createElement('img');
+        image.src = account.picture;
+        image.alt = '';
+        document.getElementById('account-picture').replaceChildren(image);
+    }
+    document.getElementById('account-btn').classList.add('loaded');
 });
 
 //a page restored by the browser as it was left could be outdated (e.g. the favorites)

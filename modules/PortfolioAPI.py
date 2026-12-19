@@ -110,6 +110,10 @@ class PortfolioAPI:
         assets = [utils.get_asset_info_from_dict(asset_id, self.asset_information_dict) for asset_id in self._account.data["favorites"]]
         return [asset_info for asset_info in assets if asset_info]
 
+    #account info shown in the top bar
+    def get_account(self):
+        return {"name": self._account.data["name"], "picture": self._account.get_picture()}
+
     def is_favorite(self, asset_id):
         return self._account.is_favorite(asset_id)
 

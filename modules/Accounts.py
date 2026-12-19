@@ -1,5 +1,7 @@
 from modules import utils
+import mimetypes
 import threading
+import base64
 import json
 import os
 
@@ -14,6 +16,8 @@ DEFAULT_ACCOUNT_ID = "default"
 def get_empty_account(account_id):
     return {
         "account_id": account_id,
+        "name": "Account",     #full name, shown in the top bar
+        "picture": None,    #file name of the profile picture, in the accounts folder
         "favorites": []     #ids of the favorite assets, in the order in which they were added
     }
 
@@ -36,6 +40,19 @@ class Account:
             json.dump(data, file, indent=2, ensure_ascii=False)
         os.replace(temporary_path, self.path)
         self.data = data
+
+    # profile picture as a data url (the pages can't read the accounts folder), None if there isn't one
+    def get_picture(self):
+        if not self.data["picture"]:
+            return None
+        path = f"{ACCOUNTS_FOLDER}/{self.data['picture']}"
+        try:
+            with open(path, "rb") as file:
+                picture = base64.b64encode(file.read()).decode()
+        except OSError as e:
+            print(f"[Accounts] profile picture not available: {e!r}")
+            return None
+        return f"data:{mimetypes.guess_type(path)[0] or 'image/png'};base64,{picture}"
 
     def is_favorite(self, asset_id):
         return asset_id in self.data["favorites"]
