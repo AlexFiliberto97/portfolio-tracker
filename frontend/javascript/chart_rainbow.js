@@ -1,3 +1,5 @@
+import { CHART_LAYOUT, chart_title, chart_x_axis, chart_y_axis, axis_arrows_plugin } from './chart_common.js';
+
 export async function generate_rainbow_chart(bands, actual_price, dates) {
     const canvas = document.getElementById('rainbowChartCanvas');
     if (!canvas) return;
@@ -5,16 +7,22 @@ export async function generate_rainbow_chart(bands, actual_price, dates) {
 
     // Nomi e colori delle 9 fasce (devono corrispondere all'array usato nei datasets)
     const bandInfo = [
-        { name: 'Massima Accumulazione', color: 'rgba(33, 150, 243, 0.35)' },   // Blu
-        { name: 'Fascia di Acquisto (Bassa)', color: 'rgba(3, 169, 244, 0.35)' }, // Azzurro
-        { name: 'Fascia di Acquisto', color: 'rgba(0, 188, 212, 0.35)' },         // Ciano
-        { name: 'HODL (Zona di Accumulo)', color: 'rgba(76, 175, 80, 0.35)' },    // Verde
-        { name: 'Fair Value (Basso)', color: 'rgba(139, 195, 74, 0.35)' },        // Verde chiaro
-        { name: 'Fair Value (Medio)', color: 'rgba(255, 235, 59, 0.35)' },        // Giallo
-        { name: 'Fair Value (Alto)', color: 'rgba(255, 152, 0, 0.35)' },          // Arancione
-        { name: 'Zona di Vendita (Leggera)', color: 'rgba(255, 87, 34, 0.35)' },  // Arancione scuro
-        { name: 'Territorio di Bolla', color: 'rgba(244, 67, 54, 0.35)' }         // Rosso
+        { name: 'Maximum accumulation', color: 'rgba(37, 99, 235, 0.85)' },   // Blu
+        { name: 'Buy zone (low)', color: 'rgba(14, 165, 233, 0.85)' },        // Azzurro
+        { name: 'Buy zone', color: 'rgba(20, 184, 166, 0.85)' },              // Ciano
+        { name: 'HODL (accumulation)', color: 'rgba(34, 197, 94, 0.85)' },    // Verde
+        { name: 'Fair value (low)', color: 'rgba(163, 230, 53, 0.85)' },      // Verde chiaro
+        { name: 'Fair value (mid)', color: 'rgba(250, 204, 21, 0.85)' },      // Giallo
+        { name: 'Fair value (high)', color: 'rgba(251, 146, 60, 0.85)' },     // Arancione
+        { name: 'Light sell zone', color: 'rgba(249, 88, 22, 0.85)' },        // Arancione scuro
+        { name: 'Bubble territory', color: 'rgba(220, 38, 38, 0.85)' }        // Rosso
     ];
+
+    // Fascia in cui si trova il prezzo in un dato giorno (sotto l'arcobaleno vale la prima, sopra l'ultima)
+    function get_price_band(index) {
+        const bands_below = bandInfo.filter((_, i) => bands[`band_${i + 1}`][index] < actual_price[index]).length;
+        return bandInfo[Math.min(bands_below, bandInfo.length - 1)];
+    }
 
     const datasets = [];
 
@@ -27,47 +35,41 @@ export async function generate_rainbow_chart(bands, actual_price, dates) {
             backgroundColor: bandInfo[i-1].color,
             fill: i === 1 ? false : '-1',
             pointRadius: 0,
+            pointHoverRadius: 0,
             tension: 0.1
         });
     }
 
     // 2. Linea principale del prezzo reale di BTC
     datasets.push({
-        label: 'Prezzo Reale',
+        label: 'Price',
         data: actual_price,
         borderColor: '#ffffff',
         borderWidth: 2,
+        order: -1,     // sopra alle fasce
         fill: false,
         pointRadius: 0,
         tension: 0.1
     });
 
-    // Plugin per le freccette
-    const axisArrowsPlugin = {
-        id: 'axisArrows',
-        afterDraw(chart) {
-            const ctx = chart.ctx;
-            const area = chart.chartArea;
-            ctx.save();
-            ctx.fillStyle = '#ffffff';
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 1.5;
-            // Freccia Y
-            ctx.beginPath();
-            ctx.moveTo(area.left, area.top);
-            ctx.lineTo(area.left - 4, area.top + 8);
-            ctx.lineTo(area.left + 4, area.top + 8);
-            ctx.closePath();
-            ctx.fill();
-            // Freccia X
-            ctx.beginPath();
-            ctx.moveTo(area.right, area.bottom);
-            ctx.lineTo(area.right - 8, area.bottom - 4);
-            ctx.lineTo(area.right - 8, area.bottom + 4);
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
+    // Ombra scura dietro alla linea del prezzo, per staccarla dai colori chiari
+    const price_shadow_plugin = {
+        id: 'priceShadow',
+        beforeDatasetDraw(chart, args) {
+            if (args.index !== datasets.length - 1) return;
+            chart.ctx.save();
+            chart.ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+            chart.ctx.shadowBlur = 5;
+        },
+        afterDatasetDraw(chart, args) {
+            if (args.index === datasets.length - 1) chart.ctx.restore();
         }
+    };
+
+    const x_axis = chart_x_axis();
+    x_axis.ticks.maxTicksLimit = 12;
+    x_axis.ticks.callback = function(value, index) {
+        return index === 0 ? '' : this.getLabelForValue(value);
     };
 
     if (window.myRainbowChart instanceof Chart) {
@@ -81,83 +83,44 @@ export async function generate_rainbow_chart(bands, actual_price, dates) {
             labels: dates,
             datasets: datasets
         },
-        plugins: [axisArrowsPlugin],
+        plugins: [axis_arrows_plugin(), price_shadow_plugin],
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: CHART_LAYOUT,
             scales: {
-                x: {
-                    grid: { display: false },
-                    border: { color: '#ffffff', width: 1.5 },
-                    ticks: {
-                        color: '#ffffff',
-                        maxTicksLimit: 12,
-                        callback: function(value, index) {
-                            if (index === 0) return '';
-                            return this.getLabelForValue(value);
-                        }
-                    }
-                },
-                y: {
-                    type: 'logarithmic',
-                    grid: { display: false },
-                    border: { color: '#ffffff', width: 1.5 },
-                    ticks: {
-                        color: '#ffffff',
-                        callback: function(value) {
-                            return value.toLocaleString();
-                        }
-                    }
-                }
+                x: x_axis,
+                y: chart_y_axis((value) => value.toLocaleString('en-US'), { type: 'logarithmic' })
             },
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    enabled: true,
                     mode: 'index',
                     intersect: false,
-                    position: 'average', // Migliore posizionamento con molti dati
-                    backgroundColor: 'rgba(0, 0, 0, 0.9)',
-                    titleColor: '#ffffff',
+                    filter: (item) => item.datasetIndex === datasets.length - 1,   // solo il prezzo, non le fasce
+                    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                    titleColor: '#9ca3af',
                     bodyColor: '#ffffff',
-                    borderColor: 'rgba(255, 255, 255, 0.2)',
+                    borderColor: 'rgba(255, 255, 255, 0.15)',
                     borderWidth: 1,
-                    // Abilita l'HTML nel tooltip per personalizzare la visualizzazione
-                    usePointStyle: true, // Usa pallini colorati davanti al testo
+                    padding: 10,
+                    titleFont: { family: 'Space Grotesk' },
+                    bodyFont: { family: 'Space Grotesk', weight: 'bold' },
+                    boxWidth: 8,
+                    boxHeight: 8,
+                    boxPadding: 4,
                     callbacks: {
-                        title: function(context) {
-                            return `Anno: ${context[0].label}`;
-                        },
-                        label: function(context) {
-                            // Formattazione personalizzata per ogni riga del tooltip
-                            const label = context.dataset.label || '';
-                            const value = context.parsed.y.toLocaleString();
-
-                            // Se è il prezzo reale, mettiamolo in evidenza (grassetto)
-                            if (label === 'Prezzo Reale') {
-                                return `\u25cf Prezzo Reale: ${value}`; // \u25cf è un pallino pieno Unicode
-                            }
-
-                            // Per le fasce, mostriamo solo nome e valore
-                            return `\u25cf ${label}: ${value}`;
-                        },
-                        // Ordiniamo il tooltip: prima il prezzo reale, poi le fasce dalla 9 alla 1
-                        itemSort: function(a, b) {
-                            // Mette 'Prezzo Reale' sempre in cima
-                            if (a.dataset.label === 'Prezzo Reale') return -1;
-                            if (b.dataset.label === 'Prezzo Reale') return 1;
-                            // Ordina le fasce in modo decrescente (9, 8, 7...)
-                            return b.datasetIndex - a.datasetIndex;
+                        beforeBody: (items) => items.length
+                            ? items[0].parsed.y.toLocaleString('en-US', { maximumFractionDigits: 0 })
+                            : '',
+                        label: (item) => get_price_band(item.dataIndex).name,
+                        labelColor: (item) => {
+                            const color = get_price_band(item.dataIndex).color;
+                            return { backgroundColor: color, borderColor: color };
                         }
                     }
                 },
-                title: {
-                    display: true,
-                    text: 'BITCOIN RAINBOW CHART',
-                    color: '#ffffff',
-                    font: { size: 14, weight: 'bold' },
-                    padding: { top: 10, bottom: 20 }
-                }
+                title: chart_title('Rainbow chart')
             }
         }
     });

@@ -358,7 +358,8 @@ body {
     grid-row: 1;
 }
 
-#dividends-chart {
+#dividends-chart,
+#dominance-chart {
     grid-column: 1;
     grid-row: 2;
 }
@@ -490,6 +491,19 @@ body {
     padding: 10px;
 }
 
+/* title of the cards without a chart: same look and position of the chart titles
+   (see javascript/chart_common.js) when the card has 18px of padding on the top */
+.card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    text-align: center;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
 /* cards containing only a chart: the canvas fills the card,
    margins, title and x axis position are set in javascript/chart_common.js */
 .chart-card {
@@ -505,7 +519,7 @@ body {
     overflow: hidden;
 }
 
-/* long version: ends together with the dividends card */
+/* long version: ends together with the card below on its left (dividends or bitcoin dominance) */
 #news-card.news-card-long {
     grid-row: 1 / span 2;
     height: auto;
@@ -584,88 +598,72 @@ body {
    -------------------------------------------------------------------------- */
 
 #supply-card {
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    gap: 6px;
+    padding: 18px 20px 14px;
+    gap: 0;
 }
 
-#supply-card .supply-title {
-    font-size: 11px;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 2px;
-    text-align: center;
+#supply-card .card-title {
+    margin-bottom: 7px;
 }
 
-#supply-card .supply-row {
+.supply-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 4px 0;
-}
-
-#supply-card .supply-label {
+    height: 28px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Space Grotesk', sans-serif;
     font-size: 12px;
-    color: #94a3b8;
 }
 
-#supply-card .supply-value {
-    font-size: 13px;
-    font-weight: 600;
-    color: #cbd5e1;
+.supply-label {
+    color: var(--text-muted);
+    font-weight: 500;
 }
 
-#supply-card .supply-highlight {
-    color: #ffffff;
+.supply-value {
+    color: var(--text-strong);
+    font-weight: 700;
 }
 
-#supply-card .supply-link {
-    font-size: 12px;
-    color: #38bdf8;
+/* the infinity symbol is much smaller than the digits */
+.supply-infinite {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.supply-link {
+    color: var(--chart-green);
     text-decoration: none;
-    font-weight: 600;
-    transition: color 0.2s;
 }
 
-#supply-card .supply-link:hover {
-    color: #7dd3fc;
+.supply-link[href]:hover {
     text-decoration: underline;
 }
 
-#supply-card .supply-divider {
-    height: 1px;
-    background-color: #1e2638;
-    width: 100%;
-}
-
-#supply-card .supply-tags-container {
-    margin-top: 2px;
-}
-
-#supply-card .supply-tags-list {
+/* the tags that don't fit here are not shown (see javascript/chart_token_info.js) */
+.supply-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
+    align-content: flex-start;
+    gap: 6px;
+    flex: 1;
+    min-height: 0;
+    margin-top: 12px;
+    overflow: hidden;
 }
 
-#supply-card .crypto-tag {
-    font-size: 10px;
-    font-weight: 600;
-    color: #cbd5e1;
-    background: rgba(255, 255, 255, 0.04);
-    padding: 3px 8px;
-    border-radius: 5px;
-    border: 1px solid #2a3447;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    transition: all 0.2s ease;
-}
-
-#supply-card .crypto-tag:hover {
-    border-color: #475569;
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
+.crypto-tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    color: #a9c5fb;
+    background: rgba(59, 130, 246, 0.16);
+    padding: 5px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------
@@ -673,35 +671,15 @@ body {
    -------------------------------------------------------------------------- */
 
 .yield-card {
-    padding: 14px 16px;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 18px 16px 10px;
+    color: var(--text-strong);
+    font-family: 'Space Grotesk', sans-serif;
     display: flex;
     flex-direction: column;
+    gap: 10px;
     height: 100%;
     box-sizing: border-box;
     overflow: hidden;
-}
-
-.yield-card .yield-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-shrink: 0;
-    margin-bottom: 10px;
-}
-
-.yield-card .yield-title {
-    font-size: 11px;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.yield-card .yield-table-wrapper {
-    overflow-y: auto;
-    flex-grow: 1;
 }
 
 .yield-card .yield-data-table {
@@ -712,20 +690,27 @@ body {
 }
 
 .yield-card .yield-data-table th {
-    color: #64748b;
-    font-weight: 600;
-    font-size: 10px;
-    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 11px;
     padding-bottom: 6px;
-    border-bottom: 1px solid #1e2638;
-    position: sticky;
-    top: 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .yield-card .yield-data-table td {
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(30, 38, 56, 0.4);
+    height: 31px;
+    padding: 0;
+    border-bottom: 1px solid var(--border);
     vertical-align: middle;
+}
+
+.yield-card .yield-data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.yield-card .yield-tags {
+    display: flex;
+    gap: 6px;
 }
 
 .yield-card .yield-provider {
@@ -744,39 +729,40 @@ body {
 
 .yield-card .yield-name {
     font-weight: 600;
-    color: #f8fafc;
+    color: var(--text-strong);
 }
 
-.yield-card .yield-type-tag {
-    font-size: 10px;
-    color: #94a3b8;
-    background: rgba(30, 41, 59, 0.5);
-    padding: 2px 5px;
-    border-radius: 4px;
-    border: 1px solid #1e2638;
+/* clickable providers: the link is stretched over the whole row */
+.yield-card .yield-data-table tbody tr {
+    position: relative;
+}
+
+.yield-card .yield-data-table tbody tr:has(.yield-link):hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.yield-card .yield-link {
+    text-decoration: none;
+}
+
+.yield-card .yield-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.yield-card .yield-link::after {
+    content: "\2197";
+    margin-left: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.yield-card tr:hover .yield-link::after {
+    color: var(--chart-green);
 }
 
 .yield-card .yield-apy-val {
     font-weight: 700;
-    color: #34d399;
-}
-
-.yield-card .yield-market {
-    font-size: 9px;
-    font-weight: 700;
-    padding: 1px 4px;
-    border-radius: 3px;
-    text-transform: uppercase;
-}
-
-.yield-card .yield-market.cefi {
-    background: rgba(56, 189, 248, 0.1);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.2);
-}
-
-.yield-card .yield-market.defi {
-    background: rgba(168, 85, 247, 0.1);
-    color: #c084fc;
-    border: 1px solid rgba(168, 85, 247, 0.2);
+    color: var(--chart-green);
 }

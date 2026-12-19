@@ -4,7 +4,9 @@ import { generate_earnings_per_share_chart } from './chart_earnings_per_share.js
 import { generate_price_chart } from './chart_historical_price.js';
 import { generate_dividends_chart } from "./chart_dividends.js";
 import { generate_rainbow_chart } from "./chart_rainbow.js";
+import { generate_dominance_chart } from "./chart_dominance.js";
 import { generate_revenue_chart } from './chart_revenue.js';
+import { generate_token_info_card } from "./chart_token_info.js";
 import { generate_yield_card } from './chart_yield.js';
 import { generate_news_chart } from "./chart_news.js";
 import { generate_etf_pie_chart } from "./chart_pie.js"
@@ -160,6 +162,7 @@ function hide_all_panels(){
     document.getElementById("news-card").classList.add("invisible");
     document.getElementById("dividends-chart").classList.add("invisible");
     document.getElementById("rainbow-chart").classList.add("invisible");
+    document.getElementById("dominance-chart").classList.add("invisible");
     document.getElementById("supply-card").classList.add("invisible");
     document.getElementById("yield-panel").classList.add("invisible");
     document.getElementById("pie-chart_container").classList.add("invisible");
@@ -187,6 +190,15 @@ async function draw_revenue_chart(financials){
 //number of news in the normal card and in the long one (as tall as two cards)
 const SHORT_NEWS_COUNT = 4;
 const LONG_NEWS_COUNT = 8;
+
+//shows the news card: the long version is used if there are enough news and another chart below on its left
+function show_news_card(news, has_chart_below){
+    const is_long = has_chart_below && news.length >= LONG_NEWS_COUNT;
+    const news_card = document.getElementById("news-card");
+    news_card.classList.remove("invisible");
+    news_card.classList.toggle("news-card-long", is_long);
+    generate_news_chart(news.slice(0, is_long ? LONG_NEWS_COUNT : SHORT_NEWS_COUNT));
+}
 
 //financials of the asset shown in the page, used by the quarterly/annually buttons
 let loaded_financials = {};
@@ -284,10 +296,7 @@ window.addEventListener('pywebviewready', async () => {
 
         //generate news chart (long version with more news if there is the dividends chart on its left)
         if (asset_info.news && asset_info.news.length > 0){
-            document.getElementById("news-card").classList.remove("invisible");
-            const is_long = asset_info.dividends != null && asset_info.news.length >= LONG_NEWS_COUNT;
-            document.getElementById("news-card").classList.toggle("news-card-long", is_long);
-            generate_news_chart(asset_info.news.slice(0, is_long ? LONG_NEWS_COUNT : SHORT_NEWS_COUNT));
+            show_news_card(asset_info.news, asset_info.dividends != null);
         }
 
         //generate dividends chart
@@ -300,25 +309,30 @@ window.addEventListener('pywebviewready', async () => {
 
         //token info
         document.getElementById("supply-card").classList.remove("invisible");
-        document.getElementById("val-circulating").innerText = asset_info.supply.circulating_supply;
-        document.getElementById("val-total").innerText = asset_info.supply.total_supply;
-        document.getElementById("val-max").innerText = asset_info.supply.max_supply;
-        document.getElementById("val-website").innerText = asset_info.website;
-        document.getElementById("val-launch").innerText = asset_info.date_launched;
+        await generate_token_info_card(
+            asset_info.supply,
+            asset_info.website,
+            asset_info.date_launched,
+            asset_info.tags
+        );
 
         //token yield
         document.getElementById("yield-panel").classList.remove("invisible");
         generate_yield_card('yield-panel', asset_info.yield);
 
-        //news
-        document.getElementById("news-card").classList.remove("invisible");
-        generate_news_chart(asset_info.news.slice(0, SHORT_NEWS_COUNT));
+        //news (long version next to the bitcoin dominance chart)
+        show_news_card(asset_info.news, asset_info.dominance != null);
 
         //rainbow chart (BTC only)
         if (asset_info.rainbow != null){
             document.getElementById("rainbow-chart").classList.remove("invisible");
-            console.log(asset_info.rainbow)
             await generate_rainbow_chart(asset_info.rainbow.bands, asset_info.rainbow.actual_price, asset_info.rainbow.dates)
+        }
+
+        //bitcoin dominance chart (BTC only)
+        if (asset_info.dominance != null){
+            document.getElementById("dominance-chart").classList.remove("invisible");
+            generate_dominance_chart(asset_info.dominance.dates, asset_info.dominance.values);
         }
 
     }else if(asset_info.asset_type === "etf"){

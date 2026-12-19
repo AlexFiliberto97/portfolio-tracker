@@ -91,43 +91,28 @@
 
                 <!-- crypto supply info card (crypto) -->
                 <div class="range-card" id="supply-card">
-
-                    <div class="supply-title">Token Info</div>
+                    <div class="card-title">Token info</div>
                     <div class="supply-row">
-                        <span class="supply-label">Circulating Supply</span>
-                        <span class="supply-value supply-highlight" id="val-circulating"></span>
+                        <span class="supply-label">Circulating supply</span>
+                        <span class="supply-value" id="val-circulating"></span>
                     </div>
-
-                    <div class="supply-divider"></div>
                     <div class="supply-row">
-                        <span class="supply-label">Total Supply</span>
+                        <span class="supply-label">Total supply</span>
                         <span class="supply-value" id="val-total"></span>
                     </div>
-
-                    <div class="supply-divider"></div>
                     <div class="supply-row">
-                        <span class="supply-label">Max Supply</span>
+                        <span class="supply-label">Max supply</span>
                         <span class="supply-value" id="val-max"></span>
                     </div>
-
-                    <div class="supply-divider"></div>
                     <div class="supply-row">
                         <span class="supply-label">Website</span>
-                        <a href="#" id="val-website" class="supply-link" target="_blank" rel="noopener"></a>
+                        <a id="val-website" class="supply-value supply-link" target="_blank" rel="noopener"></a>
                     </div>
-
-                    <div class="supply-divider"></div>
                     <div class="supply-row">
-                        <span class="supply-label">Launch Date</span>
+                        <span class="supply-label">Launch date</span>
                         <span class="supply-value" id="val-launch"></span>
                     </div>
-
-                    <div class="supply-divider"></div>
-                    <div class="supply-tags-container">
-                        <div class="supply-tags-list" id="val-tags">
-                            <span class="crypto-tag">DIO</span>
-                        </div>
-                    </div>
+                    <div class="supply-tags" id="val-tags"></div>
                 </div>
 
                 <!-- revenue/financials chart (stock) -->
@@ -159,13 +144,18 @@
                 </div>
 
                 <!-- BTC rainbow chart (crypto, BTC only) -->
-                <div class="eps-card" id="rainbow-chart">
+                <div class="eps-card chart-card" id="rainbow-chart">
                     <canvas id="rainbowChartCanvas"></canvas>
                 </div>
 
                 <!-- list of news related to the asset (stock, crypto) -->
                 <div class="news-card" id="news-card">
                     <div class="news-list" id="news-list"></div>
+                </div>
+
+                <!-- bitcoin dominance chart (crypto, BTC only) -->
+                <div class="dividends-card chart-card" id="dominance-chart">
+                    <canvas id="dominanceChartCanvas"></canvas>
                 </div>
 
                 <!-- dividends chart (stock) -->

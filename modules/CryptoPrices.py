@@ -172,16 +172,19 @@ def get_supply_info_from_coinmarketcap(asset_name, symbol):
     }
 
 #get news for a given crypto
-def get_asset_news(asset_id):
-    news_data = requests.get(f"https://api.coinmarketcap.com/aggr/v3/news/cdp?mode=latest&cryptoId={str(asset_id)}&language=en")
+def get_asset_news(asset_id, max_news=8):
+    news_data = requests.get(
+        "https://api.coinmarketcap.com/content/v3/news",
+        params={"coins": asset_id, "page": 1, "size": max_news, "language": "en"}
+    )
     news_json = news_data.json()
     res = []
-    for news in news_json["data"]["news"]:
+    for news in news_json["data"]:
         res.append({
             "title": news["meta"]["title"],
             "publisher": news["meta"]["sourceName"],
             "link": news["meta"]["sourceUrl"],
-            "thumbnail": news["cover"],
+            "thumbnail": news.get("cover"),
             "timestamp": news["createdAt"]
         })
     return res
@@ -200,28 +203,48 @@ def get_asset_info_from_coinmarketcap(symbol):
     )
 
     data = response.json()
-    date_launched = "-"
+    date_launched = None
     if "date_launched" in data["data"][symbol][0]:
         date_launched = data["data"][symbol][0]["date_launched"]
+
+    #readable tags, without the investment funds holding the crypto (e.g. "Pantera Capital Portfolio")
+    tags = [tag.strip() for tag in data["data"][symbol][0]["tag-names"] or []]
+    tags = [tag for tag in tags if not tag.endswith("Portfolio")]
 
     return {
         "id": data["data"][symbol][0]["id"],
         "website": data["data"][symbol][0]["urls"]["website"][0],
         "date_launched": date_launched,
-        "tags": data["data"][symbol][0]["tags"]
+        "tags": tags
     }
+
+#get the website of each yield provider (by provider id), without the CoinMarketCap referral parameters
+def get_yield_provider_links(asset_id):
+    try:
+        res = requests.get(
+            "https://api.coinmarketcap.com/data-api/v3/earn/w/list",
+            params={"cryptoId": asset_id, "page": 1, "size": 100}
+        )
+        return {
+            e["provider"]["id"]: e["provider"]["link"].split("?")[0]
+            for e in res.json()["data"]["earnList"] if e["provider"].get("link")
+        }
+    except Exception as e:
+        print(f"[CryptoPrices] yield provider links not available: {e!r}")
+        return {}
 
 #get asset yield providers
 def get_asset_yield(asset_id):
     res = requests.get(f"https://api.coinmarketcap.com/data-api/v3.1/earn/query?crypto={str(asset_id)}&ecosystem=all&page=1&size=10&type=all")
     yield_providers = res.json()
+    provider_links = get_yield_provider_links(asset_id)
     res = []
     for yld in yield_providers["data"]["providerList"]:
         provider_name = yld["provider"]["name"]
         net_apy = yld["netApy"]
         provider_icon = f"https://s2.coinmarketcap.com/static/img/earn-provider/64x64/{yld["provider"]["id"]}.png"
-        ecosystem = ", ".join(list(set([n["ecosystem"].split("(")[0] for n in yld["items"]])))
-        type_name = ", ".join(list(set([n["typeName"].split("(")[0] for n in yld["items"]])))
+        ecosystem = ", ".join(sorted(set([n["ecosystem"].split("(")[0].strip() for n in yld["items"]])))
+        type_name = ", ".join(sorted(set([n["typeName"].split("(")[0].strip() for n in yld["items"]])))
         if len(net_apy) == 1:
             net_apy = f"{str(round(net_apy[0], 2))}%"
         else:
@@ -230,11 +253,29 @@ def get_asset_yield(asset_id):
         res.append({
             "name": provider_name,
             "icon": provider_icon,
+            "link": provider_links.get(yld["provider"]["id"]),
             "type": type_name,
             "market": ecosystem,
             "apy": net_apy
         })
     return res
+
+#get the bitcoin dominance (% of the total crypto market cap), one value per week since 2013
+#returns None if it's not available, so only its chart is hidden
+def get_bitcoin_dominance():
+    try:
+        res = requests.get(
+            "https://api.coinmarketcap.com/data-api/v3/global-metrics/dominance/chart",
+            params={"range": "all"}
+        )
+        points = res.json()["data"]["points"]
+        return {
+            "dates": [pd.Timestamp(int(p["timestamp"]), unit="s").strftime("%Y-%m-%d") for p in points],
+            "values": [round(float(p["dominance"][0]), 2) for p in points]     #order: bitcoin, ethereum, others
+        }
+    except Exception as e:
+        print(f"[CryptoPrices] bitcoin dominance not available: {e!r}")
+        return None
 
 # retrieving asset info from CoinMarketCap
 def get_asset_information(asset_id, asset_name, asset_symbol):
@@ -260,9 +301,13 @@ def get_asset_information(asset_id, asset_name, asset_symbol):
     #getting asset yield
     asset_info["yield"] = get_asset_yield(extra_info["id"])
 
-    #generating rainbow chart (bitcoin only)
+    #generating rainbow chart and dominance (bitcoin only)
     asset_info["rainbow"] = None
+    asset_info["dominance"] = None
     if asset_id == "BTCUSDT":
         asset_info["rainbow"] = generate_bitcoin_rainbow_chart()
+        asset_info["dominance"] = get_bitcoin_dominance()
+        # used to avoid caching incomplete data
+        asset_info["has_errors"] = asset_info["dominance"] is None
 
     return asset_info
