@@ -1,0 +1,8 @@
+beautifulsoup4==4.15.0
+justetf-scraping==0.1.0
+numpy==2.5.3
+pandas==3.0.6
+python-dateutil==2.9.0.post0
+pywebview==6.2.1
+requests==2.34.2
+yfinance==1.7.0
