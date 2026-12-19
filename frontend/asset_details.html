@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="eng">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title></title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Syne:wght@800&family=Unbounded:wght@900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/page_asset_details.css">
     <link rel="stylesheet" href="css/top_bar.css">
 </head>
@@ -28,141 +27,158 @@
         </div>
     </div>
 
-    <!-- sidebar --->
+    <!-- sidebar -->
     <div class="sidebar"></div>
 
-    <!--- contains asset header information and historical price chart --->
+    <!-- page content (flows below the top bar, right of the sidebar) -->
     <div class="main-container">
 
-        <!--- favorite toggle (frontend only for now) --->
-        <div class="favorite-box">
-            <button type="button" class="favorite-btn" id="favorite-btn" aria-pressed="false" title="Add to favorites">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-            </button>
-        </div>
+        <!-- asset header: favorite toggle, thumbnail, tags, name and price -->
+        <div class="asset-header">
 
-        <div class="asset-thumbnail" id="asset-thumbnail"></div>
-        <div class="tags-area" id="tags-area"></div>
-        <div class="asset-long-name">
-            <span id="asset-long-name"></span>
-            <span id="ticker-badge" class="ticker-badge"></span>
-        </div>
+            <!-- favorite toggle (frontend only for now) -->
+            <div class="favorite-box">
+                <button type="button" class="favorite-btn" id="favorite-btn" aria-pressed="false" title="Add to favorites">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                </button>
+            </div>
 
-        <span class="price-area">
-            <span id="price-value"></span>
-            <span id="currency-area"></span>
-            <span id="price-change-badge" class="change-badge"></span>
-        </span>
+            <div class="asset-thumbnail" id="asset-thumbnail"></div>
 
-        <div class="chart-container">
-            <div class="chart-header">
-                <div class="timeframe-selector">
-                    <button class="tf-btn">1D</button>
-                    <button class="tf-btn">1W</button>
-                    <button class="tf-btn">1M</button>
-                    <button class="tf-btn">6M</button>
-                    <button class="tf-btn">1Y</button>
-                    <button class="tf-btn active">YTD</button>
-                    <button class="tf-btn">MAX</button>
+            <div class="asset-heading">
+                <div class="tags-area" id="tags-area"></div>
+                <div class="asset-long-name">
+                    <span id="asset-long-name"></span>
+                    <span id="ticker-badge" class="ticker-badge"></span>
+                </div>
+                <div class="price-area">
+                    <span id="price-value"></span>
+                    <span id="currency-area"></span>
+                    <span id="price-change-badge" class="change-badge"></span>
                 </div>
             </div>
-            <div id="price-chart-tooltip" class="chart-tooltip"></div>
-            <canvas id="financialChart"></canvas>
-        </div>
-    </div>
-
-    <!--- contains revenue/financials chart --->
-    <div class="revenue-chart" id="revenue-chart">
-           <div class="bloomberg-pill-switch" id="earningsPeriodSwitch">
-            <button class="pill-btn active" data-period="quarterly">Quarterly</button>
-            <button class="pill-btn" data-period="annually">Annually</button>
-        </div>
-        <canvas id="revenueChart"></canvas>
-    </div>
-
-    <!--- contains analyst recommendations chart --->
-    <div class="range-card" id="recommendations-chart">
-        <canvas id="analystRecChart"></canvas>
-    </div>
-
-    <!--- contains earnings per share chart --->
-    <div class="eps-card" id="esp-chart">
-        <canvas id="epsSurpriseChart"></canvas>
-    </div>
-
-    <!--- contains list of news related to asset --->
-    <div class="news-card" id="news-card">
-        <div class="news-list" id="news-list"></div>
-    </div>
-
-    <!--- contains the dividends chart --->
-    <div class="dividends-card" id="dividends-chart">
-        <canvas id="dividendsChartCanvas"></canvas>
-    </div>
-
-    <!--- contains the BTC rainbow chart --->
-    <div class="eps-card" id="rainbow-chart">
-        <canvas id="rainbowChartCanvas"></canvas>
-    </div>
-
-    <!--- crypto supply info card --->
-    <div class="range-card" id="supply-card">
-
-        <div class="supply-title">Token Info</div>
-        <div class="supply-row">
-            <span class="supply-label">Circulating Supply</span>
-            <span class="supply-value supply-highlight" id="val-circulating"></span>
         </div>
 
-        <div class="supply-divider"></div>
-        <div class="supply-row">
-            <span class="supply-label">Total Supply</span>
-            <span class="supply-value" id="val-total"></span>
-        </div>
+        <!-- content column: price chart and panels -->
+        <div class="content-column">
 
-        <div class="supply-divider"></div>
-        <div class="supply-row">
-            <span class="supply-label">Max Supply</span>
-            <span class="supply-value" id="val-max"></span>
-        </div>
+            <!-- historical price chart -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <div class="timeframe-selector">
+                        <button class="tf-btn">1D</button>
+                        <button class="tf-btn">1W</button>
+                        <button class="tf-btn">1M</button>
+                        <button class="tf-btn">6M</button>
+                        <button class="tf-btn">1Y</button>
+                        <button class="tf-btn active">YTD</button>
+                        <button class="tf-btn">MAX</button>
+                    </div>
+                </div>
+                <div id="price-chart-tooltip" class="chart-tooltip"></div>
+                <canvas id="financialChart"></canvas>
+            </div>
 
-        <div class="supply-divider"></div>
-        <div class="supply-row">
-            <span class="supply-label">Website</span>
-            <a href="#" id="val-website" class="supply-link" target="_blank" rel="noopener"></a>
-        </div>
+            <!-- row 1: narrow card on the left, wide card on the right -->
+            <div class="panel-row panel-row-narrow-wide">
 
-        <div class="supply-divider"></div>
-        <div class="supply-row">
-            <span class="supply-label">Launch Date</span>
-            <span class="supply-value" id="val-launch"></span>
-        </div>
+                <!-- analyst recommendations chart (stock) -->
+                <div class="range-card" id="recommendations-chart">
+                    <canvas id="analystRecChart"></canvas>
+                </div>
 
-        <div class="supply-divider"></div>
-        <div class="supply-tags-container">
-            <!---<span class="supply-label" style="display: block; margin-bottom: 4px;">Tags</span>--->
-            <div class="supply-tags-list" id="val-tags">
-                <span class="crypto-tag">DIO</span>
+                <!-- crypto supply info card (crypto) -->
+                <div class="range-card" id="supply-card">
+
+                    <div class="supply-title">Token Info</div>
+                    <div class="supply-row">
+                        <span class="supply-label">Circulating Supply</span>
+                        <span class="supply-value supply-highlight" id="val-circulating"></span>
+                    </div>
+
+                    <div class="supply-divider"></div>
+                    <div class="supply-row">
+                        <span class="supply-label">Total Supply</span>
+                        <span class="supply-value" id="val-total"></span>
+                    </div>
+
+                    <div class="supply-divider"></div>
+                    <div class="supply-row">
+                        <span class="supply-label">Max Supply</span>
+                        <span class="supply-value" id="val-max"></span>
+                    </div>
+
+                    <div class="supply-divider"></div>
+                    <div class="supply-row">
+                        <span class="supply-label">Website</span>
+                        <a href="#" id="val-website" class="supply-link" target="_blank" rel="noopener"></a>
+                    </div>
+
+                    <div class="supply-divider"></div>
+                    <div class="supply-row">
+                        <span class="supply-label">Launch Date</span>
+                        <span class="supply-value" id="val-launch"></span>
+                    </div>
+
+                    <div class="supply-divider"></div>
+                    <div class="supply-tags-container">
+                        <div class="supply-tags-list" id="val-tags">
+                            <span class="crypto-tag">DIO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- revenue/financials chart (stock) -->
+                <div class="revenue-chart" id="revenue-chart">
+                    <div class="bloomberg-pill-switch" id="earningsPeriodSwitch">
+                        <button class="pill-btn active" data-period="quarterly">Quarterly</button>
+                        <button class="pill-btn" data-period="annually">Annually</button>
+                    </div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+
+                <!-- yield providers (crypto) -->
+                <div class="revenue-chart" id="yield-panel">
+                    <canvas id="yieldHorizontalChart"></canvas>
+                </div>
+
+                <!-- ETF allocation (etf) -->
+                <div class="revenue-chart" id="pie-chart_container">
+                    <canvas id="etfAllocationChart"></canvas>
+                </div>
+            </div>
+
+            <!-- row 2: wide card on the left, narrow card on the right -->
+            <div class="panel-row panel-row-wide-narrow">
+
+                <!-- earnings per share chart (stock) -->
+                <div class="eps-card" id="esp-chart">
+                    <canvas id="epsSurpriseChart"></canvas>
+                </div>
+
+                <!-- BTC rainbow chart (crypto, BTC only) -->
+                <div class="eps-card" id="rainbow-chart">
+                    <canvas id="rainbowChartCanvas"></canvas>
+                </div>
+
+                <!-- list of news related to the asset (stock, crypto) -->
+                <div class="news-card" id="news-card">
+                    <div class="news-list" id="news-list"></div>
+                </div>
+            </div>
+
+            <!-- row 3: wide card on the left -->
+            <div class="panel-row panel-row-wide-narrow">
+
+                <!-- dividends chart (stock) -->
+                <div class="dividends-card" id="dividends-chart">
+                    <canvas id="dividendsChartCanvas"></canvas>
+                </div>
             </div>
         </div>
     </div>
-
-    <!---->
-    <div class="revenue-chart" id="yield-panel">
-        <!----<canvas id="revenueChart"></canvas>--->
-        <canvas id="yieldHorizontalChart"></canvas>
-    </div>
-
-    <!----->
-    <div class="revenue-chart" id="pie-chart_container">
-        <canvas id="etfAllocationChart"></canvas>
-         <!---<div class="pie-chart-container">
-         </div>
-        <div id="etfLegend" class="legend-test"></div>---->
-    </div>
-
 
     <script src="javascript/search_bar.js"></script>
     <script type="module" src="javascript/page_asset_details.js"></script>

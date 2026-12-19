@@ -165,6 +165,11 @@ function hide_all_panels(){
     document.getElementById("pie-chart_container").classList.add("invisible");
 }
 
+//price with thousands separators (keeps the extra decimals of very cheap coins)
+function format_price(price){
+    return Number(price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 10 });
+}
+
 //quarterly or annual financials (null if not available)
 function get_financials(asset_info, period){
     return period === "annually" ? asset_info.annual_financials : asset_info.quarterly_financials;
@@ -197,7 +202,7 @@ window.addEventListener('pywebviewready', async () => {
     document.getElementById("asset-long-name").innerText = asset_info.asset_name;
     document.getElementById("ticker-badge").innerText = asset_info.asset_ticker;
     document.getElementById("currency-area").innerText = asset_info.currency;
-    document.getElementById("tags-area").innerHTML = asset_info.html_tags.join();
+    document.getElementById("tags-area").innerHTML = asset_info.html_tags.join("");
 
     let price_change_text = ""
     if (asset_info.price.price_change === 0){
@@ -218,7 +223,7 @@ window.addEventListener('pywebviewready', async () => {
          price_change_text = `${asset_info.price.price_change}%`;
     }
 
-    document.getElementById("price-value").innerText = asset_info.price.last_price;
+    document.getElementById("price-value").innerText = format_price(asset_info.price.last_price);
     document.getElementById("price-change-badge").innerText = price_change_text;
 
     //generating price chart
@@ -360,7 +365,7 @@ tfButtons.forEach(button => {
              price_change_text = `${asset_info.price.price_change}%`;
         }
 
-        document.getElementById("price-value").innerText = asset_info.price.last_price;
+        document.getElementById("price-value").innerText = format_price(asset_info.price.last_price);
         document.getElementById("price-change-badge").innerText = price_change_text;
     });
 });
