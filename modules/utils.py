@@ -4,8 +4,10 @@ from datetime import datetime
 import pandas as pd
 import requests
 import unicodedata
+import threading
 import calendar
 import math
+import os
 import time
 import json
 import re
@@ -35,7 +37,7 @@ def get_next_quarter_label():
 
 # asset classes, each one with its own file (data/asset_information_<class>.json)
 # the order is the one used in the search results
-ASSET_CLASSES = ["etf", "crypto", "stock"]
+ASSET_CLASSES = ["commodity", "etf", "crypto", "stock"]
 
 def load_json(path):
     with open(path, "r", encoding="utf-8") as file:
@@ -114,9 +116,28 @@ def sanitize_data(data):
         return None
     return data
 
+CACHE_PATH = "data/cache.json"
+
+# the cache is only a copy of the data, so if it's missing or not readable it starts again from scratch
+def load_cache():
+    try:
+        return load_json(CACHE_PATH)
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+# the cache is written to another file that then replaces it, so it's never read while it's incomplete
+def save_cache(cache):
+    temporary_path = f"{CACHE_PATH}.{os.getpid()}-{threading.get_ident()}.tmp"
+    with open(temporary_path, "w", encoding="utf-8") as file:
+        json.dump(cache, file)
+    try:
+        os.replace(temporary_path, CACHE_PATH)
+    except PermissionError:     #someone else is using it: this data will be cached next time
+        os.remove(temporary_path)
+
 # retrieve asset info from cache
 def get_asset_info_from_cache(asset_id):
-    cache = json.load(open("data/cache.json", "r"))
+    cache = load_cache()
     if asset_id in cache.keys():
         asset_info = cache[asset_id]
         current_timestamp = int(time.time())
@@ -125,16 +146,16 @@ def get_asset_info_from_cache(asset_id):
         else:
             # remove element from the cache
             del cache[asset_id]
-            json.dump(cache, open("data/cache.json", "w"))
+            save_cache(cache)
     return None
 
 # write an asset_info into the cache
 def put_asset_info_to_cache(asset_id, asset_info):
-    cache = json.load(open("data/cache.json", "r"))
+    cache = load_cache()
     expiration_timestamp = int(time.time() + 7200)
     cache[asset_id] = asset_info
     cache[asset_id]["expiration_timestamp"] = expiration_timestamp
-    json.dump(cache, open("data/cache.json", "w"))
+    save_cache(cache)
 
 #get the currency conversion rates dict
 #def get_currency_conversion_rates():

@@ -352,9 +352,11 @@ body {
 /* each card keeps its column even when its neighbour is hidden */
 #recommendations-chart,
 #supply-card,
+#commodity-info-card,
 #esp-chart,
 #rainbow-chart,
 #eth-btc-chart,
+#futures-curve-chart,
 #holdings-card,
 #social-card {
     grid-column: 1;
@@ -362,12 +364,14 @@ body {
 }
 
 #dividends-chart,
+#gold-silver-chart,
 #dominance-chart {
     grid-column: 1;
     grid-row: 2;
 }
 
 #revenue-chart,
+#seasonality-chart,
 #yield-panel,
 #pie-chart_container,
 #news-card {
@@ -619,12 +623,14 @@ body {
    -------------------------------------------------------------------------- */
 
 #supply-card,
+#commodity-info-card,
 #etf-info-card {
     padding: 18px 20px 14px;
     gap: 0;
 }
 
 #supply-card .card-title,
+#commodity-info-card .card-title,
 #etf-info-card .card-title {
     margin-bottom: 7px;
 }

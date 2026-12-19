@@ -121,6 +121,17 @@
                     <div class="etf-info-list" id="etf-info-list"></div>
                 </div>
 
+                <!-- futures contract info (commodity), filled by javascript/chart_commodity_info.js -->
+                <div class="range-card" id="commodity-info-card">
+                    <div class="card-title">Contract info</div>
+                    <div class="etf-info-list" id="commodity-info-list"></div>
+                </div>
+
+                <!-- average return of each month (commodity) -->
+                <div class="revenue-chart chart-card" id="seasonality-chart">
+                    <canvas id="seasonalityChartCanvas"></canvas>
+                </div>
+
                 <!-- revenue/financials chart (stock) -->
                 <div class="revenue-chart chart-card" id="revenue-chart">
                     <div class="bloomberg-pill-switch" id="earningsPeriodSwitch">
@@ -172,6 +183,11 @@
                     <canvas id="ethBtcChartCanvas"></canvas>
                 </div>
 
+                <!-- price of the next futures contracts (commodity) -->
+                <div class="eps-card chart-card" id="futures-curve-chart">
+                    <canvas id="futuresCurveCanvas"></canvas>
+                </div>
+
                 <!-- social insights (crypto, except BTC and ETH) -->
                 <div class="range-card" id="social-card">
                     <div class="card-title">Social insights</div>
@@ -189,7 +205,7 @@
                     <div id="social-influencers"></div>
                 </div>
 
-                <!-- list of news related to the asset (stock, crypto) -->
+                <!-- list of news related to the asset -->
                 <div class="news-card" id="news-card">
                     <div class="news-list" id="news-list"></div>
                 </div>
@@ -197,6 +213,11 @@
                 <!-- dominance chart (crypto, BTC and ETH only) -->
                 <div class="dividends-card chart-card" id="dominance-chart">
                     <canvas id="dominanceChartCanvas"></canvas>
+                </div>
+
+                <!-- gold/silver ratio (commodity, gold and silver only) -->
+                <div class="dividends-card chart-card" id="gold-silver-chart">
+                    <canvas id="goldSilverChartCanvas"></canvas>
                 </div>
 
                 <!-- dividends chart (stock) -->

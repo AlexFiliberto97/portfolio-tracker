@@ -40,7 +40,7 @@ function create_element(tag, class_name, text) {
     return element;
 }
 
-function create_row([label, value]) {
+export function create_info_row([label, value]) {
     const row = create_element('div', 'supply-row');
     const value_element = create_element('span', 'supply-value', value);
     value_element.title = value;
@@ -51,7 +51,7 @@ function create_row([label, value]) {
 //details is null if justETF is not reachable, the single missing info are not shown
 export function generate_etf_info_card(details) {
     const rows = details
-        ? get_rows(details).filter(([, value]) => value).slice(0, MAX_ROWS).map(create_row)
+        ? get_rows(details).filter(([, value]) => value).slice(0, MAX_ROWS).map(create_info_row)
         : [create_element('div', 'card-empty', 'No info available')];
     document.getElementById('etf-info-list').replaceChildren(...rows);
 }

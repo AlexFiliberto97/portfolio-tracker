@@ -1,0 +1,527 @@
+[
+  {
+    "asset_id": "GC=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/gold.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Gold",
+    "asset_ticker": "GC=F",
+    "price_unit": "USD / troy ounce",
+    "contract_size": "100 troy ounces",
+    "news_keywords": [
+      "gold"
+    ],
+    "news_ticker": "GC=F"
+  },
+  {
+    "asset_id": "SI=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/silver.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Silver",
+    "asset_ticker": "SI=F",
+    "price_unit": "USD / troy ounce",
+    "contract_size": "5,000 troy ounces",
+    "news_keywords": [
+      "silver"
+    ],
+    "news_ticker": "SI=F"
+  },
+  {
+    "asset_id": "PL=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/platinum.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Platinum",
+    "asset_ticker": "PL=F",
+    "price_unit": "USD / troy ounce",
+    "contract_size": "50 troy ounces",
+    "news_keywords": [
+      "platinum"
+    ],
+    "news_ticker": "PL=F"
+  },
+  {
+    "asset_id": "PA=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/palladium.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Palladium",
+    "asset_ticker": "PA=F",
+    "price_unit": "USD / troy ounce",
+    "contract_size": "100 troy ounces",
+    "news_keywords": [
+      "palladium"
+    ],
+    "news_ticker": "PA=F"
+  },
+  {
+    "asset_id": "HG=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/copper.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Copper",
+    "asset_ticker": "HG=F",
+    "price_unit": "USD / pound",
+    "contract_size": "25,000 pounds",
+    "news_keywords": [
+      "copper"
+    ],
+    "news_ticker": "HG=F"
+  },
+  {
+    "asset_id": "ALI=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/aluminum.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Aluminum",
+    "asset_ticker": "ALI=F",
+    "price_unit": "USD / metric ton",
+    "contract_size": "25 metric tons",
+    "news_keywords": [
+      "aluminum",
+      "aluminium"
+    ],
+    "news_ticker": "ALI=F"
+  },
+  {
+    "asset_id": "TIO=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/iron.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Iron Ore",
+    "asset_ticker": "TIO=F",
+    "price_unit": "USD / metric ton",
+    "contract_size": "500 metric tons",
+    "news_keywords": [
+      "iron ore"
+    ],
+    "news_ticker": "TIO=F"
+  },
+  {
+    "asset_id": "HRC=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/steel.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Steel",
+    "asset_ticker": "HRC=F",
+    "price_unit": "USD / short ton",
+    "contract_size": "20 short tons",
+    "news_keywords": [
+      "steel"
+    ],
+    "news_ticker": "HRC=F"
+  },
+  {
+    "asset_id": "CL=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/crude-oil.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Crude Oil WTI",
+    "asset_ticker": "CL=F",
+    "price_unit": "USD / barrel",
+    "contract_size": "1,000 barrels",
+    "news_keywords": [
+      "oil",
+      "crude",
+      "wti"
+    ],
+    "news_ticker": "CL=F"
+  },
+  {
+    "asset_id": "BZ=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/crude-oil.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Crude Oil Brent",
+    "asset_ticker": "BZ=F",
+    "price_unit": "USD / barrel",
+    "contract_size": "1,000 barrels",
+    "news_keywords": [
+      "brent",
+      "oil",
+      "crude"
+    ],
+    "news_ticker": "BZ=F"
+  },
+  {
+    "asset_id": "NG=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/natural-gas.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Natural Gas",
+    "asset_ticker": "NG=F",
+    "price_unit": "USD / MMBtu",
+    "contract_size": "10,000 MMBtu",
+    "news_keywords": [
+      "natural gas"
+    ],
+    "news_ticker": "NG=F"
+  },
+  {
+    "asset_id": "TTF=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/natural-gas.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Natural Gas TTF (Europe)",
+    "asset_ticker": "TTF=F",
+    "price_unit": "EUR / MWh",
+    "contract_size": "1 MW for the whole month",
+    "news_keywords": [
+      "european natural gas",
+      "ttf"
+    ],
+    "news_ticker": "TTF=F"
+  },
+  {
+    "asset_id": "RB=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/gasoline.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Gasoline",
+    "asset_ticker": "RB=F",
+    "price_unit": "USD / gallon",
+    "contract_size": "42,000 gallons",
+    "news_keywords": [
+      "gasoline",
+      "gas prices"
+    ],
+    "news_ticker": "RB=F"
+  },
+  {
+    "asset_id": "HO=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/diesel.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Heating Oil",
+    "asset_ticker": "HO=F",
+    "price_unit": "USD / gallon",
+    "contract_size": "42,000 gallons",
+    "news_keywords": [
+      "heating oil",
+      "diesel"
+    ],
+    "news_ticker": "HO=F"
+  },
+  {
+    "asset_id": "ZC=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/corn.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Corn",
+    "asset_ticker": "ZC=F",
+    "price_unit": "US cents / bushel",
+    "contract_size": "5,000 bushels",
+    "news_keywords": [
+      "corn"
+    ],
+    "news_ticker": "ZC=F"
+  },
+  {
+    "asset_id": "ZW=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/wheat.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Wheat",
+    "asset_ticker": "ZW=F",
+    "price_unit": "US cents / bushel",
+    "contract_size": "5,000 bushels",
+    "news_keywords": [
+      "wheat"
+    ],
+    "news_ticker": "ZW=F"
+  },
+  {
+    "asset_id": "KE=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/wheat.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Wheat KC HRW",
+    "asset_ticker": "KE=F",
+    "price_unit": "US cents / bushel",
+    "contract_size": "5,000 bushels",
+    "news_keywords": [
+      "wheat"
+    ],
+    "news_ticker": "ZW=F"
+  },
+  {
+    "asset_id": "ZS=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/soybean.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Soybeans",
+    "asset_ticker": "ZS=F",
+    "price_unit": "US cents / bushel",
+    "contract_size": "5,000 bushels",
+    "news_keywords": [
+      "soybean"
+    ],
+    "news_ticker": "ZS=F"
+  },
+  {
+    "asset_id": "ZM=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/soybean-meal.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Soybean Meal",
+    "asset_ticker": "ZM=F",
+    "price_unit": "USD / short ton",
+    "contract_size": "100 short tons",
+    "news_keywords": [
+      "soybean meal",
+      "soybean",
+      "soymeal"
+    ],
+    "news_ticker": "ZS=F"
+  },
+  {
+    "asset_id": "ZL=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/soybean-oil.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Soybean Oil",
+    "asset_ticker": "ZL=F",
+    "price_unit": "US cents / pound",
+    "contract_size": "60,000 pounds",
+    "news_keywords": [
+      "soybean oil",
+      "soybean",
+      "soyoil"
+    ],
+    "news_ticker": "ZL=F"
+  },
+  {
+    "asset_id": "ZO=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/oats.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Oats",
+    "asset_ticker": "ZO=F",
+    "price_unit": "US cents / bushel",
+    "contract_size": "5,000 bushels",
+    "news_keywords": [
+      "oat"
+    ],
+    "news_ticker": "ZO=F"
+  },
+  {
+    "asset_id": "ZR=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/rice.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Rough Rice",
+    "asset_ticker": "ZR=F",
+    "price_unit": "USD / hundredweight",
+    "contract_size": "2,000 hundredweight",
+    "news_keywords": [
+      "rice"
+    ],
+    "news_ticker": "ZR=F"
+  },
+  {
+    "asset_id": "KC=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/coffee.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Coffee",
+    "asset_ticker": "KC=F",
+    "price_unit": "US cents / pound",
+    "contract_size": "37,500 pounds",
+    "news_keywords": [
+      "coffee"
+    ],
+    "news_ticker": "KC=F"
+  },
+  {
+    "asset_id": "CC=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/cocoa.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Cocoa",
+    "asset_ticker": "CC=F",
+    "price_unit": "USD / metric ton",
+    "contract_size": "10 metric tons",
+    "news_keywords": [
+      "cocoa"
+    ],
+    "news_ticker": "CC=F"
+  },
+  {
+    "asset_id": "SB=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/sugar.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Sugar",
+    "asset_ticker": "SB=F",
+    "price_unit": "US cents / pound",
+    "contract_size": "112,000 pounds",
+    "news_keywords": [
+      "sugar"
+    ],
+    "news_ticker": "SB=F"
+  },
+  {
+    "asset_id": "CT=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/cotton.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Cotton",
+    "asset_ticker": "CT=F",
+    "price_unit": "US cents / pound",
+    "contract_size": "50,000 pounds",
+    "news_keywords": [
+      "cotton"
+    ],
+    "news_ticker": "CT=F"
+  },
+  {
+    "asset_id": "OJ=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/orange-juice.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Orange Juice",
+    "asset_ticker": "OJ=F",
+    "price_unit": "US cents / pound",
+    "contract_size": "15,000 pounds",
+    "news_keywords": [
+      "orange juice"
+    ],
+    "news_ticker": "OJ=F"
+  },
+  {
+    "asset_id": "LBR=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/lumber.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Lumber",
+    "asset_ticker": "LBR=F",
+    "price_unit": "USD / 1,000 board feet",
+    "contract_size": "27,500 board feet",
+    "news_keywords": [
+      "lumber"
+    ],
+    "news_ticker": "LBR=F"
+  },
+  {
+    "asset_id": "LE=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/cattle.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Live Cattle",
+    "asset_ticker": "LE=F",
+    "price_unit": "US cents / pound",
+    "contract_size": "40,000 pounds",
+    "news_keywords": [
+      "cattle"
+    ],
+    "news_ticker": "LE=F"
+  },
+  {
+    "asset_id": "GF=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/cattle.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Feeder Cattle",
+    "asset_ticker": "GF=F",
+    "price_unit": "US cents / pound",
+    "contract_size": "50,000 pounds",
+    "news_keywords": [
+      "cattle"
+    ],
+    "news_ticker": "LE=F"
+  },
+  {
+    "asset_id": "HE=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/hog.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Lean Hogs",
+    "asset_ticker": "HE=F",
+    "price_unit": "US cents / pound",
+    "contract_size": "40,000 pounds",
+    "news_keywords": [
+      "hog"
+    ],
+    "news_ticker": "HE=F"
+  },
+  {
+    "asset_id": "DC=F",
+    "asset_type": "commodity",
+    "asset_thumbnail": "images/commodities/milk.svg",
+    "asset_tags": [
+      "commodity_tag"
+    ],
+    "asset_name": "Milk",
+    "asset_ticker": "DC=F",
+    "price_unit": "USD / hundredweight",
+    "contract_size": "200,000 pounds",
+    "news_keywords": [
+      "milk",
+      "dairy"
+    ],
+    "news_ticker": "DC=F"
+  }
+]

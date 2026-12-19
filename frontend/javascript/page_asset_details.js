@@ -14,6 +14,9 @@ import { generate_news_chart } from "./chart_news.js";
 import { generate_etf_pie_chart } from "./chart_pie.js"
 import { generate_etf_info_card } from "./chart_etf_info.js";
 import { generate_top_holdings_card } from "./chart_top_holdings.js";
+import { generate_commodity_info_card } from "./chart_commodity_info.js";
+import { generate_seasonality_chart } from "./chart_seasonality.js";
+import { generate_futures_curve_chart } from "./chart_futures_curve.js";
 
 /*
 import { renderEtfAllocation } from './etf_pie_chart.js';
@@ -174,6 +177,10 @@ function hide_all_panels(){
     document.getElementById("holdings-card").classList.add("invisible");
     document.getElementById("yield-panel").classList.add("invisible");
     document.getElementById("pie-chart_container").classList.add("invisible");
+    document.getElementById("commodity-info-card").classList.add("invisible");
+    document.getElementById("seasonality-chart").classList.add("invisible");
+    document.getElementById("futures-curve-chart").classList.add("invisible");
+    document.getElementById("gold-silver-chart").classList.add("invisible");
 }
 
 
@@ -195,6 +202,9 @@ async function draw_revenue_chart(financials){
 const BITCOIN_RGB = "247, 147, 26";
 const ETHEREUM_RGB = "98, 126, 234";
 const ETH_BTC_RGB = "16, 185, 129";
+
+//color of the gold/silver ratio chart
+const GOLD_RGB = "234, 179, 8";
 
 //number of news in the normal card and in the long one (as tall as two cards)
 const SHORT_NEWS_COUNT = 4;
@@ -408,6 +418,44 @@ window.addEventListener('pywebviewready', async () => {
             asset_info
         );
 
+    }else if(asset_info.asset_type === "commodity"){
+
+        //info about the futures contract
+        document.getElementById("commodity-info-card").classList.remove("invisible");
+        generate_commodity_info_card(asset_info.contract_details);
+
+        //average return of each month (not available if the history is too short)
+        if (asset_info.seasonality){
+            document.getElementById("seasonality-chart").classList.remove("invisible");
+            generate_seasonality_chart(asset_info.seasonality);
+        }else{
+            show_empty_card("seasonality-chart", "Seasonality", "Not enough price history");
+        }
+
+        //price of the next contracts
+        if (asset_info.futures_curve){
+            document.getElementById("futures-curve-chart").classList.remove("invisible");
+            generate_futures_curve_chart(asset_info.futures_curve);
+        }else{
+            show_empty_card("futures-curve-chart", "Futures curve", "No contracts available");
+        }
+
+        //news (long version next to the gold/silver ratio)
+        show_news_card(asset_info.news, asset_info.gold_silver_ratio != null);
+
+        //gold/silver ratio (gold and silver only)
+        if (asset_info.gold_silver_ratio != null){
+            document.getElementById("gold-silver-chart").classList.remove("invisible");
+            generate_history_chart({
+                canvas_id: "goldSilverChartCanvas",
+                title: "Gold/silver ratio",
+                history: asset_info.gold_silver_ratio,
+                rgb: GOLD_RGB,
+                format_label: (value) => value.toFixed(0),
+                format_value: (value) => value.toFixed(2),
+                y_options: { min: 40 }
+            });
+        }
     }
 })
 

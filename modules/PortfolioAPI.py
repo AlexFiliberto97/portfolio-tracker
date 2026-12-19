@@ -1,5 +1,6 @@
 
 from modules import YahooFinance
+from modules import Commodities
 from modules import CryptoPrices
 from modules import JustEtf
 from modules import utils
@@ -50,6 +51,13 @@ class PortfolioAPI:
                 return {"price": res}
             res = JustEtf.get_asset_information(asset_id, asset_info["asset_ticker"])
             self.link_holdings(res["top_holdings"])
+
+        # commodity asset handling
+        elif asset_info["asset_type"] == "commodity":
+            if get_price_only:
+                res = YahooFinance.get_asset_price_from_yahoo(asset_id, price_timeframe)
+                return {"price": res}
+            res = Commodities.get_commodity_information(asset_info)
 
         # add asset basic info
         res["asset_id"] = asset_info["asset_id"]

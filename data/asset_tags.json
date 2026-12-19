@@ -13,5 +13,10 @@
     "tag_id": "crypto_tag",
     "tag_text": "Crypto",
     "tag_icon": "images/tags/crypto.svg"
+  },
+  {
+    "tag_id": "commodity_tag",
+    "tag_text": "Commodity",
+    "tag_icon": "images/tags/commodity.svg"
   }
 ]

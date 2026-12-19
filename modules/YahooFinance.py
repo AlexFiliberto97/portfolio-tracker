@@ -4,6 +4,9 @@ from yfinance.data import YfData
 import yfinance as yf
 import pandas as pd
 
+# timeframes without intraday prices
+DAILY_TIMEFRAMES = ("6M", "1Y", "YTD", "MAX")
+
 # retrieving asset historical price based on price_timeframe
 def get_asset_price_from_yahoo(asset, price_timeframe="YTD", reference_currency="USD"):
 
@@ -28,6 +31,13 @@ def get_asset_price_from_yahoo(asset, price_timeframe="YTD", reference_currency=
     for interval in ("15m", "1d"):
         if asset_df.empty:
             asset_df = asset.history(period="5d", interval=interval)
+    # some commodities (e.g. cocoa) have no daily prices: they are taken from the hourly ones (last 2 years only)
+    if len(asset_df) <= 1 and price_timeframe in DAILY_TIMEFRAMES:
+        period = "730d" if price_timeframe == "MAX" else timeframes_dict[price_timeframe]['period']
+        hourly_df = asset.history(period=period, interval="1h").dropna(subset=['Close'])
+        if len(hourly_df) > 0:
+            asset_df = hourly_df.resample("W-FRI" if price_timeframe == "MAX" else "D").agg({"Close": "last", "Volume": "sum"})
+            asset_df = asset_df.dropna(subset=['Close'])
     # yahoo sometimes returns days without a price (NaN), which would break the whole page:
     # the last one gets the current market price, the others are removed
     market_price = asset.history_metadata.get("regularMarketPrice")
@@ -189,29 +199,27 @@ NEWS_TICKERS = {
     "BRK-A": ("BRK-B", "BRK-B")
 }
 
+# news in the format used by the page
+def format_news(news):
+    resolutions = news.get("thumbnail", {}).get("resolutions", [])
+    return {
+        "title": news["title"],
+        "publisher": news["publisher"],
+        "link": news["link"],
+        "thumbnail": min(resolutions, key=lambda r: r["width"])["url"] if resolutions else None,
+        "timestamp": pd.Timestamp(news["providerPublishTime"], unit="s", tz="UTC").isoformat()
+    }
+
+
 # retrieving the latest news about a stock
 # the endpoint used by yfinance for "asset.news" doesn't work anymore, the yahoo search still returns them
 def get_asset_news(ticker, max_news=8):
-
-    def _get_thumbnail(news):
-        resolutions = news.get("thumbnail", {}).get("resolutions", [])
-        return min(resolutions, key=lambda r: r["width"])["url"] if resolutions else None
-
     # the search is by text, so news not related to the ticker are discarded
     search_ticker, news_ticker = NEWS_TICKERS.get(ticker, (ticker, ticker))
     search_results = yf.Search(search_ticker, max_results=1, news_count=20).news
     related_news = [n for n in search_results if news_ticker in n.get("relatedTickers", [])]
     related_news.sort(key=lambda n: n["providerPublishTime"], reverse=True)
-    return [
-        {
-            "title": n["title"],
-            "publisher": n["publisher"],
-            "link": n["link"],
-            "thumbnail": _get_thumbnail(n),
-            "timestamp": pd.Timestamp(n["providerPublishTime"], unit="s", tz="UTC").isoformat()
-        }
-        for n in related_news[:max_news]
-    ]
+    return [format_news(n) for n in related_news[:max_news]]
 
 
 # yahoo links the news about the foreign companies to their stock traded in the US (e.g. NSRGY for Nestlé),
