@@ -128,7 +128,8 @@ def get_asset_price_from_binance(symbol, price_timeframe="YTD", reference_curren
         "historical_volumes": historical_volumes,
         "price_labels": price_labels,
         "price_tooltips": price_tooltips,
-        "last_price": round(historical_prices[-1], 2),
+        #very small prices are not rounded (e.g. 0.0000042)
+        "last_price": round(historical_prices[-1], 2) if historical_prices[-1] >= 1 else historical_prices[-1],
         "price_change": round((historical_prices[-1] - historical_prices[0]) / historical_prices[0] * 100, 2)
     }
 
@@ -299,6 +300,41 @@ def get_eth_btc_ratio():
         print(f"[CryptoPrices] ETH/BTC not available: {e!r}")
         return None
 
+#get the social insights of the last 24h: mindshare, sentiment and top influencers
+#returns None if they can't be retrieved and {} if CoinMarketCap doesn't have them for this crypto
+def get_social_insights(asset_id, max_influencers=3):
+    try:
+        res = requests.post(
+            "https://api.coinmarketcap.com/gravity/v3.1/socials/crypto/detail",
+            json={"cryptoId": asset_id, "queryChartData": False, "range": "24h", "type": "sentiment"}
+        )
+        data = res.json()["data"]
+        detail = next((d for d in data.get("detail") or [] if d["range"] == "24h"), None)
+        if detail is None or detail.get("mindshareDisplay") is None or detail.get("sentiment") is None:
+            return {}
+
+        influencers = []
+        for user in ((data.get("topInfluencers") or {}).get("list") or [])[:max_influencers]:
+            stats = next((s for s in user.get("socialInfoList") or [] if s["range"] == "24h"), {})
+            influencers.append({
+                "name": user.get("nickname") or user["handle"],
+                "link": f"https://coinmarketcap.com/community/profile/{user['handle']}/",
+                "avatar": (user.get("avatar") or {}).get("url"),
+                "sentiment": float(stats["sentiment"]) if stats.get("sentiment") is not None else None
+            })
+
+        top_percent = (detail.get("mindshareDisplayTopPercent") or {}).get("topPercent")
+        return {
+            "mindshare": float(detail["mindshareDisplay"]),
+            "mindshare_change": float(detail.get("mindshareDisplayChange") or 0),
+            "top_percent": round(float(top_percent)) if top_percent is not None else None,
+            "sentiment": float(detail["sentiment"]),
+            "influencers": influencers
+        }
+    except Exception as e:
+        print(f"[CryptoPrices] social insights not available: {e!r}")
+        return None
+
 # retrieving asset info from CoinMarketCap
 def get_asset_information(asset_id, asset_name, asset_symbol):
 
@@ -323,11 +359,13 @@ def get_asset_information(asset_id, asset_name, asset_symbol):
     #getting asset yield
     asset_info["yield"] = get_asset_yield(extra_info["id"])
 
-    #extra charts: rainbow (bitcoin only), ETH/BTC (ethereum only) and dominance (both)
+    #extra charts: rainbow (bitcoin only), ETH/BTC (ethereum only), dominance (both)
+    #and social insights (all the other cryptos)
     #has_errors is used to avoid caching incomplete data
     asset_info["rainbow"] = None
     asset_info["eth_btc"] = None
     asset_info["dominance"] = None
+    asset_info["social"] = None
     if asset_id == "BTCUSDT":
         asset_info["rainbow"] = generate_bitcoin_rainbow_chart()
         asset_info["dominance"] = get_dominance(asset_id)
@@ -336,5 +374,8 @@ def get_asset_information(asset_id, asset_name, asset_symbol):
         asset_info["eth_btc"] = get_eth_btc_ratio()
         asset_info["dominance"] = get_dominance(asset_id)
         asset_info["has_errors"] = asset_info["eth_btc"] is None or asset_info["dominance"] is None
+    else:
+        asset_info["social"] = get_social_insights(extra_info["id"])
+        asset_info["has_errors"] = asset_info["social"] is None
 
     return asset_info

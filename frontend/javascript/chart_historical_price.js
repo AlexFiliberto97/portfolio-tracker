@@ -1,3 +1,5 @@
+import { format_price } from './format_price.js';
+
 //gradient border
 function getBorderGradient(chart, startPrice) {
     const { ctx, chartArea, scales: { y } } = chart;
@@ -147,7 +149,7 @@ export async function generate_price_chart(labels, prices, volumes, tooltip_labe
             if (tooltipEl) {
                 const diffPercent = (((priceValue - startPrice) / startPrice) * 100).toFixed(2);
                 const sign = diffPercent >= 0 ? '+' : '';
-                const formattedPrice =  priceValue.toLocaleString('en-EN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const formattedPrice = format_price(priceValue);
 
                 tooltipEl.innerHTML = `${tooltip_labels[index]} &nbsp;&bull;&nbsp; <span style="color: ${accentColor};">${formattedPrice} (${sign}${diffPercent}%)</span>`;
                 tooltipEl.style.borderColor = accentColor;
@@ -235,7 +237,7 @@ export async function generate_price_chart(labels, prices, volumes, tooltip_labe
                             if (index === 0 || index === ticks.length - 1) {
                                 return '';
                             }
-                            return value.toLocaleString('en-EN');
+                            return Math.abs(value) < 1 ? format_price(value) : value.toLocaleString('en-EN');
                         }
                     }
                 },

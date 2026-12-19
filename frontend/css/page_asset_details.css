@@ -354,7 +354,8 @@ body {
 #supply-card,
 #esp-chart,
 #rainbow-chart,
-#eth-btc-chart {
+#eth-btc-chart,
+#social-card {
     grid-column: 1;
     grid-row: 1;
 }
@@ -665,6 +666,163 @@ body {
     padding: 5px 8px;
     border-radius: 4px;
     white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Social insights (crypto, except BTC and ETH)
+   -------------------------------------------------------------------------- */
+
+#social-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 18px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    text-align: left;
+    text-transform: none;
+}
+
+/* 24h mindshare and 24h sentiment, each centered in its half of the card */
+.social-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 20px 0 22px;
+    text-align: center;
+}
+
+.social-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.social-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 34px;
+    margin-top: 8px;
+}
+
+.social-value {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-strong);
+}
+
+.social-change {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.social-sentiment-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.social-sentiment-score.social-positive {
+    background: rgba(16, 185, 129, 0.16);
+}
+
+.social-sentiment-score.social-negative {
+    background: rgba(244, 63, 94, 0.16);
+}
+
+/* rising / falling arrow, with the same color of the text */
+.social-trend {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    background: currentColor;
+    mask: url("../tags/trend.svg") center / contain no-repeat;
+}
+
+.social-trend-down {
+    transform: scaleY(-1);
+}
+
+/* influencers side by side, down to the bottom of the card */
+#social-influencers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+    margin-top: 10px;
+}
+
+.social-influencer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.social-influencer[href]:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.social-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #1e1e24 center / cover;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.social-influencer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.social-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-strong);
+}
+
+.social-score {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.social-positive {
+    color: var(--chart-green);
+}
+
+.social-negative {
+    color: var(--red);
+}
+
+.social-neutral {
+    color: var(--text-muted);
 }
 
 /* --------------------------------------------------------------------------

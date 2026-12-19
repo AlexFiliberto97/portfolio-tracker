@@ -5,6 +5,8 @@ import { generate_price_chart } from './chart_historical_price.js';
 import { generate_dividends_chart } from "./chart_dividends.js";
 import { generate_rainbow_chart } from "./chart_rainbow.js";
 import { generate_history_chart } from "./chart_history.js";
+import { generate_social_card } from "./chart_social_insights.js";
+import { format_price } from "./format_price.js";
 import { generate_revenue_chart } from './chart_revenue.js';
 import { generate_token_info_card } from "./chart_token_info.js";
 import { generate_yield_card } from './chart_yield.js';
@@ -163,16 +165,13 @@ function hide_all_panels(){
     document.getElementById("dividends-chart").classList.add("invisible");
     document.getElementById("rainbow-chart").classList.add("invisible");
     document.getElementById("eth-btc-chart").classList.add("invisible");
+    document.getElementById("social-card").classList.add("invisible");
     document.getElementById("dominance-chart").classList.add("invisible");
     document.getElementById("supply-card").classList.add("invisible");
     document.getElementById("yield-panel").classList.add("invisible");
     document.getElementById("pie-chart_container").classList.add("invisible");
 }
 
-//price with thousands separators (keeps the extra decimals of very cheap coins)
-function format_price(price){
-    return Number(price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 10 });
-}
 
 //quarterly or annual financials (null if not available)
 function get_financials(asset_info, period){
@@ -346,6 +345,12 @@ window.addEventListener('pywebviewready', async () => {
                 format_label: (value) => value.toFixed(2),
                 format_value: (value) => value.toFixed(5)
             });
+        }
+
+        //social insights (all the cryptos except BTC and ETH)
+        if (asset_info.social?.mindshare != null){
+            document.getElementById("social-card").classList.remove("invisible");
+            generate_social_card(asset_info.social);
         }
 
         //dominance chart (BTC and ETH only)
