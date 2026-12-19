@@ -331,6 +331,7 @@ body {
 .panel-row {
     display: grid;
     column-gap: var(--panel-gap);
+    row-gap: var(--row-gap);
 }
 
 /* row without visible cards (depends on the asset type) */
@@ -352,10 +353,14 @@ body {
 #recommendations-chart,
 #supply-card,
 #esp-chart,
-#rainbow-chart,
-#dividends-chart {
+#rainbow-chart {
     grid-column: 1;
     grid-row: 1;
+}
+
+#dividends-chart {
+    grid-column: 1;
+    grid-row: 2;
 }
 
 #revenue-chart,
@@ -394,7 +399,9 @@ body {
     background: var(--surface);
 }
 
-.timeframe-selector {
+/* buttons at the top right of a chart: price timeframes and quarterly/annually */
+.timeframe-selector,
+.bloomberg-pill-switch {
     position: absolute;
     top: 15px;
     right: 25px;
@@ -408,7 +415,8 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.tf-btn {
+.tf-btn,
+.pill-btn {
     background: transparent;
     border: none;
     color: var(--text-muted);
@@ -422,12 +430,14 @@ body {
     font-family: 'Space Grotesk', sans-serif;
 }
 
-.tf-btn:hover {
+.tf-btn:hover,
+.pill-btn:hover {
     color: #e5e7eb;
     background: rgba(255, 255, 255, 0.08);
 }
 
-.tf-btn.active {
+.tf-btn.active,
+.pill-btn.active {
     background: rgba(16, 185, 129, 0.2);
     color: var(--chart-green);
     border: 1px solid rgba(16, 185, 129, 0.4);
@@ -468,93 +478,79 @@ body {
    Financials card (also used by yield and ETF panels)
    -------------------------------------------------------------------------- */
 
-.revenue-chart .bloomberg-pill-switch {
-    position: absolute;
-    top: 12px;
-    right: 15px;
-    z-index: 10;
-    display: inline-flex;
-    background: #0f172a;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 3px;
-    gap: 2px;
-}
-
-.revenue-chart .pill-btn {
-    background: transparent;
-    border: none;
-    color: #64748b;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
+.pill-btn {
     text-transform: uppercase;
 }
 
-.revenue-chart .pill-btn:hover {
-    color: var(--text-muted);
-}
-
-.revenue-chart .pill-btn.active {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
 /* --------------------------------------------------------------------------
-   EPS / rainbow card and dividends card
+   EPS / rainbow card and chart cards
    -------------------------------------------------------------------------- */
 
 .eps-card {
     padding: 10px;
 }
 
-.dividends-card {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+/* cards containing only a chart: the canvas fills the card,
+   margins, title and x axis position are set in javascript/chart_common.js */
+.chart-card {
+    display: block;
+    padding: 0;
 }
 
 /* --------------------------------------------------------------------------
    News card
    -------------------------------------------------------------------------- */
 
+.news-card {
+    overflow: hidden;
+}
+
+/* long version: ends together with the dividends card */
+#news-card.news-card-long {
+    grid-row: 1 / span 2;
+    height: auto;
+}
+
 .news-list {
     display: flex;
     flex-direction: column;
+    height: 100%;
 }
 
+/* the news share the whole height of the card */
 .news-item {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex: 1 1 0;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: 0 14px;
     text-decoration: none;
-    padding: 10px 6px;
     border-bottom: 1px solid var(--border);
 }
 
 .news-item:last-child {
     border-bottom: none;
-    padding-bottom: 4px;
 }
 
-.news-item:first-child {
-    padding-top: 4px;
+.news-item:hover {
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .news-thumb {
-    width: 44px;
-    height: 44px;
-    background-size: cover;
-    background-position: center;
-    border-radius: 6px;
+    width: 48px;
+    height: 48px;
+    background: #1e1e24 center / cover;
+    border-radius: 4px;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-muted);
 }
 
 .news-content {

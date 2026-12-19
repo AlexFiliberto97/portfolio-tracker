@@ -15,8 +15,7 @@ class PortfolioAPI:
             self,
             asset_id,
             get_price_only=False,
-            price_timeframe="YTD",
-            get_earnings_only=False
+            price_timeframe="YTD"
     ):
 
         #getting base asset info
@@ -24,11 +23,10 @@ class PortfolioAPI:
 
         #checking if there is a record in the cache
         asset_cache = utils.get_asset_info_from_cache(asset_id)
-        res = asset_cache if asset_cache else {}
 
-        # return price only from cache
-        if (asset_cache and price_timeframe) == "YTD" or get_earnings_only:
-            return res
+        # the cache contains everything but the prices of the other timeframes
+        if asset_cache and price_timeframe == "YTD":
+            return asset_cache
 
         # stock asset handling
         if asset_info["asset_type"] == "stock":
@@ -65,8 +63,9 @@ class PortfolioAPI:
                 html_tags.append(f"<span class='tag'><img src='{tag["tag_icon"]}'>{tag["tag_text"]}</span>")
         res["html_tags"] = html_tags
 
-        #writing asset info to the cache
-        utils.put_asset_info_to_cache(asset_id, res)
+        #writing asset info to the cache (not if something failed, so it's retrieved again next time)
+        if not res.pop("has_errors", False):
+            utils.put_asset_info_to_cache(asset_id, res)
         return res
 
     #get full list of available assets

@@ -1,3 +1,5 @@
+import { CHART_LAYOUT, chart_title, chart_x_axis, chart_y_axis, axis_arrows_plugin } from './chart_common.js';
+
 export async function generate_earnings_per_share_chart(labels, actual, estimate) {
     const ctxEps = document.getElementById('epsSurpriseChart').getContext('2d');
 
@@ -43,18 +45,9 @@ export async function generate_earnings_per_share_chart(labels, actual, estimate
                 mode: 'nearest',
                 intersect: true
             },
-            layout: {
-                padding: { right: 25, top: 10, left: 10, bottom: 10 }
-            },
+            layout: CHART_LAYOUT,
             plugins: {
-                title: {
-                    display: true,
-                    text: 'EARNINGS PER SHARE',
-                    align: 'center',
-                    color: '#ffffff',
-                    font: { family: 'Space Grotesk', size: 13, weight: '700' },
-                    padding: { top: 0, bottom: 12 }
-                },
+                title: chart_title('Earnings per share'),
                 legend: { display: false },
                 tooltip: {
                     position: 'nearest',
@@ -71,56 +64,10 @@ export async function generate_earnings_per_share_chart(labels, actual, estimate
                 }
             },
             scales: {
-                x: {
-                    border: { display: true, color: '#ffffff', width: 2 },
-                    grid: { display: false },
-                    ticks: {
-                        font: { family: 'Space Grotesk', size: 11, weight: '600' },
-                        padding: 8,
-                        color: '#9ca3af'
-                    }
-                },
-                y: {
-                    border: { display: true, color: '#ffffff', width: 2 },
-                    grid: { display: false },
-                    ticks: {
-                        color: '#9ca3af',
-                        font: { family: 'Space Grotesk', size: 11 },
-                        callback: (val) => val.toFixed(2)
-                    }
-                }
+                x: chart_x_axis(),
+                y: chart_y_axis((value) => value.toFixed(2))
             }
         },
-        plugins: [
-            {
-                id: 'epsAxesArrows',
-                afterDraw(chart) {
-                    const { ctx, chartArea } = chart;
-                    const xLeft = chartArea.left;
-                    const xEnd = chartArea.right;
-                    const yBottom = chartArea.bottom;
-                    const yTop = chartArea.top;
-
-                    ctx.save();
-                    ctx.fillStyle = '#ffffff';
-
-                    ctx.beginPath();
-                    ctx.moveTo(xEnd - 2, yBottom - 6);
-                    ctx.lineTo(xEnd + 10, yBottom);
-                    ctx.lineTo(xEnd - 2, yBottom + 6);
-                    ctx.closePath();
-                    ctx.fill();
-
-                    ctx.beginPath();
-                    ctx.moveTo(xLeft - 6, yTop + 2);
-                    ctx.lineTo(xLeft, yTop - 10);
-                    ctx.lineTo(xLeft + 6, yTop + 2);
-                    ctx.closePath();
-                    ctx.fill();
-
-                    ctx.restore();
-                }
-            }
-        ]
+        plugins: [axis_arrows_plugin()]
     });
 }

@@ -169,39 +169,47 @@ def get_asset_dividends(dividends_data, max_dividends=6):
         }
 
 
-# retrieve news data
-def get_asset_news(news_data, max_news=4):
-    res = []
-    n_news_added = 0
-    for n in news_data:
-        try:
-            title = n["content"]["title"],
-            publisher = n["content"]["provider"]["displayName"]
-            link = n["content"]["clickThroughUrl"]["url"]
-            thumbnail = n["content"]["thumbnail"]["originalUrl"]
-            timestamp = n["content"]["pubDate"]
-            if not title or not publisher or not link or not thumbnail or not timestamp: continue
-            res.append({
-                "title": title,
-                "publisher": publisher,
-                "link": link,
-                "thumbnail": thumbnail,
-                "timestamp": timestamp
-            })
+# companies with more than one share class: yahoo links their news to another ticker
+# asset ticker: (ticker to search, ticker the news are linked to)
+NEWS_TICKERS = {
+    "GOOGL": ("GOOGL", "GOOGN"),
+    "BRK-A": ("BRK-B", "BRK-B")
+}
 
-            n_news_added +=1
-            if n_news_added >= max_news: break
-        except: pass
-    return res
+# retrieving the latest news about a stock
+# the endpoint used by yfinance for "asset.news" doesn't work anymore, the yahoo search still returns them
+def get_asset_news(ticker, max_news=8):
+
+    def _get_thumbnail(news):
+        resolutions = news.get("thumbnail", {}).get("resolutions", [])
+        return min(resolutions, key=lambda r: r["width"])["url"] if resolutions else None
+
+    # the search is by text, so news not related to the ticker are discarded
+    search_ticker, news_ticker = NEWS_TICKERS.get(ticker, (ticker, ticker))
+    search_results = yf.Search(search_ticker, max_results=1, news_count=20).news
+    related_news = [n for n in search_results if news_ticker in n.get("relatedTickers", [])]
+    related_news.sort(key=lambda n: n["providerPublishTime"], reverse=True)
+    return [
+        {
+            "title": n["title"],
+            "publisher": n["publisher"],
+            "link": n["link"],
+            "thumbnail": _get_thumbnail(n),
+            "timestamp": pd.Timestamp(n["providerPublishTime"], unit="s", tz="UTC").isoformat()
+        }
+        for n in related_news[:max_news]
+    ]
 
 
 # run a retrieval function, returning a default value if it fails
 # (a missing piece of data should hide its own chart, not break the whole page)
-def get_or_default(retrieve, default=None):
+# the error is added to the errors list
+def get_or_default(retrieve, errors, default=None):
     try:
         return retrieve()
     except Exception as e:
         print(f"[YahooFinance] data not available: {e!r}")
+        errors.append(e)
         return default
 
 
@@ -211,6 +219,7 @@ def get_asset_information(asset_id):
     # getting generic asset info
     asset = yf.Ticker(asset_id)
     asset_info = {"currency": asset.info["currency"], "price": {}}
+    errors = []
 
     # getting asset price history
     asset_info["price"] = get_asset_price_from_yahoo(asset)
@@ -223,22 +232,25 @@ def get_asset_information(asset_id):
     #asset_info["price"]["price_change"] =  round((h_prices[-1] - h_prices[0])/h_prices[0] *100, 2)
 
     # getting asset analyst recommendations
-    asset_info["analyst_recommendations"] = get_or_default(lambda: get_asset_analyst_recommendations(asset))
+    asset_info["analyst_recommendations"] = get_or_default(lambda: get_asset_analyst_recommendations(asset), errors)
 
     # getting revenue and net income
-    quarterly_financials, annual_financials = get_or_default(lambda: get_asset_financials(asset), (None, None))
+    quarterly_financials, annual_financials = get_or_default(lambda: get_asset_financials(asset), errors, (None, None))
     asset_info["quarterly_financials"] = quarterly_financials
     asset_info["annual_financials"] = annual_financials
 
     # getting earnings per share and estimate
     asset_info["earnings_per_share"] = get_or_default(
-        lambda: get_earnings_per_share(asset.earnings_history, asset.get_earnings_estimate())
+        lambda: get_earnings_per_share(asset.earnings_history, asset.get_earnings_estimate()),
+        errors
     )
 
     # getting asset news
-    #asset_info["news"] = get_asset_news(asset.news)
-    asset_info["news"] = []
+    asset_info["news"] = get_or_default(lambda: get_asset_news(asset_id), errors, [])
 
     # getting asset dividends
-    asset_info["dividends"] = get_or_default(lambda: get_asset_dividends(asset.dividends))
+    asset_info["dividends"] = get_or_default(lambda: get_asset_dividends(asset.dividends), errors)
+
+    # used to avoid caching incomplete data
+    asset_info["has_errors"] = len(errors) > 0
     return sanitize_data(asset_info)

@@ -184,12 +184,23 @@ async function draw_revenue_chart(financials){
     );
 }
 
+//number of news in the normal card and in the long one (as tall as two cards)
+const SHORT_NEWS_COUNT = 4;
+const LONG_NEWS_COUNT = 8;
+
+//financials of the asset shown in the page, used by the quarterly/annually buttons
+let loaded_financials = {};
+
 //wait for page listener to be ready
 window.addEventListener('pywebviewready', async () => {
 
     //retrieving asset id from url param and asset info
     const asset_id = new URLSearchParams(window.location.search).get('asset_id');
     const asset_info = await window.pywebview.api.get_asset_information(asset_id);
+    loaded_financials = {
+        quarterly_financials: asset_info.quarterly_financials,
+        annual_financials: asset_info.annual_financials
+    };
     hide_all_panels();
 
     //setting thumbnail
@@ -271,10 +282,12 @@ window.addEventListener('pywebviewready', async () => {
             );
         }
 
-        //generate news chart
+        //generate news chart (long version with more news if there is the dividends chart on its left)
         if (asset_info.news && asset_info.news.length > 0){
             document.getElementById("news-card").classList.remove("invisible");
-            generate_news_chart(asset_info.news);
+            const is_long = asset_info.dividends != null && asset_info.news.length >= LONG_NEWS_COUNT;
+            document.getElementById("news-card").classList.toggle("news-card-long", is_long);
+            generate_news_chart(asset_info.news.slice(0, is_long ? LONG_NEWS_COUNT : SHORT_NEWS_COUNT));
         }
 
         //generate dividends chart
@@ -299,7 +312,7 @@ window.addEventListener('pywebviewready', async () => {
 
         //news
         document.getElementById("news-card").classList.remove("invisible");
-        generate_news_chart(asset_info.news.slice(0, 4));
+        generate_news_chart(asset_info.news.slice(0, SHORT_NEWS_COUNT));
 
         //rainbow chart (BTC only)
         if (asset_info.rainbow != null){
@@ -384,12 +397,9 @@ pillButtons.forEach(button => {
 
         pillButtons.forEach(btn => btn.classList.remove('active'));
         button.classList.add('active');
-        const period = button.dataset.period;
-        const asset_id = document.getElementById("asset-id").value;
-        let asset_info = await window.pywebview.api.get_asset_information(asset_id, false, "YTD", true);
 
         //generating revenue chart for the selected period
-        const financials = get_financials(asset_info, period);
+        const financials = get_financials(loaded_financials, button.dataset.period);
         if (financials) await draw_revenue_chart(financials);
     });
 });

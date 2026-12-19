@@ -85,7 +85,7 @@
             <div class="panel-row panel-row-narrow-wide">
 
                 <!-- analyst recommendations chart (stock) -->
-                <div class="range-card" id="recommendations-chart">
+                <div class="range-card chart-card" id="recommendations-chart">
                     <canvas id="analystRecChart"></canvas>
                 </div>
 
@@ -131,7 +131,7 @@
                 </div>
 
                 <!-- revenue/financials chart (stock) -->
-                <div class="revenue-chart" id="revenue-chart">
+                <div class="revenue-chart chart-card" id="revenue-chart">
                     <div class="bloomberg-pill-switch" id="earningsPeriodSwitch">
                         <button class="pill-btn active" data-period="quarterly">Quarterly</button>
                         <button class="pill-btn" data-period="annually">Annually</button>
@@ -150,11 +150,11 @@
                 </div>
             </div>
 
-            <!-- row 2: wide card on the left, narrow card on the right -->
+            <!-- rows 2 and 3: wide cards on the left, narrow card on the right (it can cover both rows) -->
             <div class="panel-row panel-row-wide-narrow">
 
                 <!-- earnings per share chart (stock) -->
-                <div class="eps-card" id="esp-chart">
+                <div class="eps-card chart-card" id="esp-chart">
                     <canvas id="epsSurpriseChart"></canvas>
                 </div>
 
@@ -167,13 +167,9 @@
                 <div class="news-card" id="news-card">
                     <div class="news-list" id="news-list"></div>
                 </div>
-            </div>
-
-            <!-- row 3: wide card on the left -->
-            <div class="panel-row panel-row-wide-narrow">
 
                 <!-- dividends chart (stock) -->
-                <div class="dividends-card" id="dividends-chart">
+                <div class="dividends-card chart-card" id="dividends-chart">
                     <canvas id="dividendsChartCanvas"></canvas>
                 </div>
             </div>

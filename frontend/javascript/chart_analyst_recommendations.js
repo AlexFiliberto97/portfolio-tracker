@@ -1,3 +1,5 @@
+import { CHART_LAYOUT, chart_title, chart_x_axis, axis_arrows_plugin } from './chart_common.js';
+
 export async function generate_analyst_recommendation_chart(labels, strongSell, sell, hold, buy, strongBuy) {
     const ctxRec = document.getElementById('analystRecChart').getContext('2d');
 
@@ -51,34 +53,17 @@ export async function generate_analyst_recommendation_chart(labels, strongSell, 
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: {
-                padding: { right: 25, top: 0, left: 10, bottom: 0 }
-            },
+            layout: CHART_LAYOUT,
             scales: {
-                x: {
-                    stacked: true,
-                    border: { display: true, color: '#ffffff', width: 2 },
-                    grid: { display: false },
-                    ticks: {
-                        color: '#ffffff',
-                        font: { family: 'Space Grotesk', size: 12, weight: '700' },
-                        padding: 8
-                    }
-                },
+                x: chart_x_axis({ stacked: true }),
                 y: {
                     stacked: true,
-                    display: false
+                    display: false,
+                    grace: '8%'     //room for the totals above the bars
                 }
             },
             plugins: {
-                title: {
-                    display: true,
-                    text: 'ANALYST RECOMMENDATIONS',
-                    align: 'center',
-                    color: '#ffffff',
-                    font: { family: 'Space Grotesk', size: 13, weight: '700' },
-                    padding: { top: 0, bottom: 12 }
-                },
+                title: chart_title('Analyst recommendations'),
                 legend: { display: false },
                 tooltip: {
                     backgroundColor: 'rgba(15, 23, 42, 0.95)',
@@ -95,9 +80,9 @@ export async function generate_analyst_recommendation_chart(labels, strongSell, 
         },
         plugins: [
             {
-                id: 'xAxisArrowAndLabels',
+                id: 'barLabels',
                 afterDatasetsDraw(chart) {
-                    const { ctx, chartArea, scales: { x } } = chart;
+                    const { ctx, scales: { x } } = chart;
 
                     ctx.save();
                     ctx.font = '700 11px "Space Grotesk", sans-serif';
@@ -133,21 +118,9 @@ export async function generate_analyst_recommendation_chart(labels, strongSell, 
                         }
                     }
                     ctx.restore();
-
-                    const yBottom = chartArea.bottom;
-                    const xEnd = chartArea.right;
-
-                    ctx.save();
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath();
-                    ctx.moveTo(xEnd - 2, yBottom - 6);
-                    ctx.lineTo(xEnd + 10, yBottom);
-                    ctx.lineTo(xEnd - 2, yBottom + 6);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.restore();
                 }
-            }
+            },
+            axis_arrows_plugin({ y_arrow: false })
         ]
     });
 }

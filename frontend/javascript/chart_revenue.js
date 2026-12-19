@@ -1,3 +1,5 @@
+import { CHART_LAYOUT, chart_title, chart_x_axis, chart_y_axis, axis_arrows_plugin } from './chart_common.js';
+
 // Variabile globale del modulo per tracciare l'istanza attiva del grafico
 let currentRevenueChart = null;
 
@@ -37,18 +39,9 @@ export async function generate_revenue_chart(labels, revenue, net_income, unit) 
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: {
-                padding: { right: 25, top: 10, left: 10, bottom: 10 }
-            },
+            layout: CHART_LAYOUT,
             plugins: {
-                title: {
-                    display: true,
-                    text: 'REVENUE VS NET INCOME',
-                    align: 'center',
-                    color: '#ffffff',
-                    font: { family: 'Space Grotesk', size: 13, weight: '700' },
-                    padding: { top: 0, bottom: 12 }
-                },
+                title: chart_title('Revenue vs net income'),
                 legend: { display: false },
                 tooltip: {
                     backgroundColor: 'rgba(15, 23, 42, 0.95)',
@@ -65,57 +58,10 @@ export async function generate_revenue_chart(labels, revenue, net_income, unit) 
                 }
             },
             scales: {
-                x: {
-                    border: { display: true, color: '#ffffff', width: 2 },
-                    grid: { display: false },
-                    ticks: {
-                        color: '#9ca3af',
-                        font: { family: 'Space Grotesk', size: 11 }
-                    }
-                },
-                y: {
-                    border: { display: true, color: '#ffffff', width: 2 },
-                    grid: { display: false },
-                    ticks: {
-                        color: '#9ca3af',
-                        font: { family: 'Space Grotesk', size: 11 },
-                        callback: function(value) {
-                            return value + unit;
-                        }
-                    }
-                }
+                x: chart_x_axis(),
+                y: chart_y_axis((value) => value + unit)
             }
         },
-        plugins: [{
-            id: 'financialsAxisArrows',
-            afterDraw(chart) {
-                const { ctx, chartArea } = chart;
-
-                ctx.save();
-                ctx.fillStyle = '#ffffff';
-
-                // Freccia asse X (destra)
-                const xEnd = chartArea.right;
-                const yBottom = chartArea.bottom;
-                ctx.beginPath();
-                ctx.moveTo(xEnd - 2, yBottom - 6);
-                ctx.lineTo(xEnd + 10, yBottom);
-                ctx.lineTo(xEnd - 2, yBottom + 6);
-                ctx.closePath();
-                ctx.fill();
-
-                // Freccia asse Y (alto)
-                const xLeft = chartArea.left;
-                const yTop = chartArea.top;
-                ctx.beginPath();
-                ctx.moveTo(xLeft - 6, yTop + 2);
-                ctx.lineTo(xLeft, yTop - 10);
-                ctx.lineTo(xLeft + 6, yTop + 2);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.restore();
-            }
-        }]
+        plugins: [axis_arrows_plugin()]
     });
 }
