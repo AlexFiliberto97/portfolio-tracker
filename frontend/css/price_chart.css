@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Price change badge, chart box, timeframe buttons and tooltip of the price charts
+   (shared by the asset page and the portfolio page)
+   ========================================================================== */
+
+.change-badge {
+    position: relative;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    margin-left: 12px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    line-height: 1;
+    top: -1px;
+}
+
+/* small up/down arrow before the percentage */
+.change-badge.positive::before,
+.change-badge.negative::before {
+    content: "";
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    transform: translateY(-2px);  /* centers the arrow on the digits */
+}
+
+.change-badge.positive::before {
+    border-bottom: 5px solid currentColor;
+}
+
+.change-badge.negative::before {
+    border-top: 5px solid currentColor;
+}
+
+.change-badge.positive {
+    color: var(--chart-green);
+    background-color: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.change-badge.negative {
+    color: var(--red);
+    background-color: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+}
+
+.change-badge.neutral {
+    color: var(--text-muted);
+    background-color: rgba(156, 163, 175, 0.12);
+    border: 1px solid rgba(156, 163, 175, 0.2);
+}
+
+.chart-container {
+    position: relative;
+    height: calc(var(--main-height) * 0.64);
+    margin-bottom: calc(1vh - 7.35px);   /* first row of cards starts at 88% of the window height */
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+}
+
+/* buttons at the top right of a chart: price timeframes and quarterly/annually */
+.timeframe-selector,
+.bloomberg-pill-switch {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    z-index: 10;
+    display: flex;
+    gap: 6px;
+    background: rgba(18, 24, 38, 0.55);
+    backdrop-filter: blur(6px);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tf-btn,
+.pill-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.tf-btn:hover,
+.pill-btn:hover {
+    color: #e5e7eb;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tf-btn.active,
+.pill-btn.active {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--chart-green);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+}
+
+.chart-tooltip {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+    z-index: 20;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #e5e7eb;
+    padding: 3px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, sans-serif;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transform: translateX(-50%);
+}

@@ -1,16 +1,25 @@
 from urllib.parse import urlencode
+from datetime import date
+import math
 from modules import YahooFinance
 from modules import Commodities
 from modules import CryptoPrices
 from modules import Favorites
 from modules import Accounts
 from modules import Currencies
-from modules.ProfileWindow import ProfileWindow
+from modules import Portfolios
+from modules import SettingsWindow
 from modules import JustEtf
 from modules import WebviewErrors
 from modules import utils
 
 CHART_PERIODS = ["1D", "1W", "1M", "6M", "1Y", "YTD", "MAX"]
+
+#values of the start page that are not an asset
+START_PAGES = ("last_asset", "favorites", "portfolio")
+
+#currency of the portfolios if there isn't a main one in the preferences
+DEFAULT_CURRENCY = "EUR"
 
 class PortfolioAPI:
 
@@ -19,7 +28,10 @@ class PortfolioAPI:
         #private, otherwise pywebview would expose them to the pages
         self._account = Accounts.load_current_account()
         self._start_url = self._get_start_url()
-        self._profile_window = ProfileWindow()
+        self._profile_window = SettingsWindow.SettingsWindow("frontend/profile.html", 400, 400)
+        self._portfolio_window = SettingsWindow.SettingsWindow("frontend/portfolio_settings.html", 400, 310)
+        self._add_asset_window = SettingsWindow.SettingsWindow("frontend/add_asset.html", 400, 290)
+        self._remove_asset_window = SettingsWindow.SettingsWindow("frontend/remove_asset.html", 400, 230)
         WebviewErrors.ignore_page_left_errors()
 
     #get asset information
@@ -89,12 +101,13 @@ class PortfolioAPI:
             utils.put_asset_info_to_cache(asset_id, res)
         return res
 
-    #delete the saved data of a page, so they are retrieved again: an asset or (without asset_id) the favorites
+    #delete the saved data of a page, so they are retrieved again: an asset or (without asset_id) favorites and portfolios
     def clear_saved_data(self, asset_id=None):
         if asset_id:
             utils.delete_asset_info_from_cache(asset_id)
         else:
             Favorites.prices_cache.clear()
+            Portfolios.history_cache.clear()
 
     #add icon and id (used for the link) to the holdings tracked by the app
     def link_holdings(self, holdings):
@@ -119,18 +132,117 @@ class PortfolioAPI:
         assets = [utils.get_asset_info_from_dict(asset_id, self.asset_information_dict) for asset_id in self._account.data["favorites"]]
         return [asset_info for asset_info in assets if asset_info]
 
+    def get_portfolios(self):
+        return self._account.get_portfolios()
+
+    def save_portfolio(self, portfolio_id, name, description, icon):
+        saved_id = self._account.save_portfolio(portfolio_id, name, description, icon)
+        if portfolio_id is None:
+            SettingsWindow.open_portfolio(saved_id)
+            self._portfolio_window.close_later()
+        else:
+            SettingsWindow.refresh_portfolios()
+        return saved_id
+
+    def delete_portfolio(self, portfolio_id):
+        self._account.delete_portfolio(portfolio_id)
+        SettingsWindow.refresh_portfolios(with_details=True)
+        self._close_portfolio_windows()
+
+    def _close_portfolio_windows(self):
+        for window in (self._portfolio_window, self._add_asset_window, self._remove_asset_window):
+            window.close_later()
+
+    #window with name, description and icon of a portfolio, or of a new one (None)
+    def open_portfolio_settings(self, portfolio_id):
+        self._portfolio_window.open(self, "Edit portfolio" if portfolio_id else "New portfolio", portfolio_id)
+
+    #portfolio shown in that window, None for a new one
+    def get_edited_portfolio(self):
+        return self._get_portfolio(self._portfolio_window.context)
+
+    def _get_portfolio(self, portfolio_id):
+        return next((portfolio for portfolio in self.get_portfolios() if portfolio["portfolio_id"] == portfolio_id), None)
+
+    #window to add an asset to a portfolio
+    def open_add_asset(self, portfolio_id):
+        self._add_asset_window.open(self, f"Add asset - {self._get_portfolio(portfolio_id)['name']}", portfolio_id)
+
+    def get_add_asset_portfolio(self):
+        return self._add_asset_window.context
+
+    def close_add_asset(self):
+        self._add_asset_window.close_later()
+
+    #window that asks for confirmation before removing an asset from a portfolio
+    def open_remove_asset(self, portfolio_id, asset_id):
+        self._remove_asset_window.open(self, "Remove asset", (portfolio_id, asset_id))
+
+    def get_asset_to_remove(self):
+        portfolio_id, asset_id = self._remove_asset_window.context
+        return {
+            "portfolio_id": portfolio_id,
+            "portfolio_name": self._get_portfolio(portfolio_id)["name"],
+            "asset_id": asset_id,
+            "asset_name": self._get_asset(asset_id)["asset_name"]
+        }
+
+    def close_remove_asset(self):
+        self._remove_asset_window.close_later()
+
+    #value, chart and assets of a portfolio, or of all of them together (None)
+    def get_portfolio_details(self, portfolio_id, period):
+        if period not in CHART_PERIODS:
+            raise ValueError(f"Period not valid: {period}")
+        purchases = self._account.get_purchases(portfolio_id)
+        assets = {asset_id: self._get_asset(asset_id) for asset_id in {purchase["asset_id"] for purchase in purchases}}
+        #the assets no longer in the app are skipped
+        purchases = [purchase for purchase in purchases if assets[purchase["asset_id"]]]
+        currency = self._account.data["preferences"]["currency"] or DEFAULT_CURRENCY
+        details = Portfolios.get_details(purchases, assets, currency, period)
+        for holding in details["holdings"]:
+            asset_info = assets[holding["asset_id"]]
+            holding["asset"] = {**asset_info, "html_tags": self.get_html_tags(asset_info)}
+        return details
+
+    def _get_asset(self, asset_id):
+        return utils.get_asset_info_from_dict(asset_id, self.asset_information_dict)
+
+    #price of an asset on a day (YYYY-MM-DD), suggested when a purchase is added
+    def get_price_on(self, asset_id, day):
+        return Portfolios.get_price_on(self._get_asset(asset_id), date.fromisoformat(day))
+
+    def add_purchase(self, portfolio_id, asset_id, day, quantity, price):
+        quantity, price = float(quantity), float(price)
+        if not (math.isfinite(quantity) and quantity > 0 and math.isfinite(price) and price >= 0):
+            raise ValueError("Quantity or price not valid")
+        if date.fromisoformat(day) > date.today():
+            raise ValueError("The purchase can't be in the future")
+        self._account.add_purchase(portfolio_id, {
+            "asset_id": asset_id,
+            "date": day,
+            "quantity": quantity,
+            "price": price,
+            "currency": self.get_price_on(asset_id, day)["currency"]
+        })
+        SettingsWindow.refresh_portfolios(with_details=True)
+
+    def remove_portfolio_asset(self, portfolio_id, asset_id):
+        self._account.remove_portfolio_asset(portfolio_id, asset_id)
+        SettingsWindow.refresh_portfolios(with_details=True)
+
     #account info shown in the top bar and in the profile window
     def get_account(self):
         return {"name": self._account.data["name"], "picture": self._account.get_picture()}
 
     def open_profile(self):
-        self._profile_window.open(self)
+        self._profile_window.open(self, "Profile")
 
     #page chosen in the preferences, None if the first page must be left as it is
     def _get_start_url(self):
         start_page = self._account.data["preferences"]["start_page"]
-        if start_page == "favorites":
-            return "favorites.html"
+        if start_page in ("favorites", "portfolio"):
+            return f"{start_page}.html"
         asset_id = self._account.data["last_asset"] if start_page == "last_asset" else start_page
         if not utils.get_asset_info_from_dict(asset_id, self.asset_information_dict):
             return None
@@ -149,7 +261,7 @@ class PortfolioAPI:
         preferences = self._account.data["preferences"]
         #the start page can be one of the favorites (or the asset already chosen, if it's not a favorite anymore)
         asset_ids = list(self._account.data["favorites"])
-        if preferences["start_page"] not in ("last_asset", "favorites", *asset_ids):
+        if preferences["start_page"] not in (*START_PAGES, *asset_ids):
             asset_ids.append(preferences["start_page"])
         assets = [utils.get_asset_info_from_dict(asset_id, self.asset_information_dict) for asset_id in asset_ids]
         return {
@@ -162,7 +274,7 @@ class PortfolioAPI:
 
     def set_preference(self, name, value):
         is_valid = {
-            "start_page": lambda: value in ("last_asset", "favorites") or utils.get_asset_info_from_dict(value, self.asset_information_dict),
+            "start_page": lambda: value in START_PAGES or utils.get_asset_info_from_dict(value, self.asset_information_dict),
             "chart_period": lambda: value in CHART_PERIODS,
             "currency": lambda: value is None or value in Currencies.CURRENCIES
         }
@@ -170,7 +282,8 @@ class PortfolioAPI:
             raise ValueError(f"Preference not valid: {name} = {value}")
         self._account.set_preference(name, value)
         if name == "currency":
-            self._profile_window.reload_main_window("favorites.html")
+            SettingsWindow.reload_main_window("favorites.html")
+            SettingsWindow.reload_main_window("portfolio.html")
 
     #all the accounts, the one in use is marked
     def get_accounts(self):
@@ -185,7 +298,8 @@ class PortfolioAPI:
     def _use_account(self, account):
         self._account = account
         Accounts.save_current_account(account.account_id)
-        self._profile_window.reload_main_window()
+        self._close_portfolio_windows()     #their portfolio belongs to the old account
+        SettingsWindow.reload_main_window()
 
     def switch_account(self, account_id):
         if account_id in Accounts.get_account_ids():
@@ -214,7 +328,7 @@ class PortfolioAPI:
 
     def update_account(self):
         account = self.get_account()
-        self._profile_window.show_account(account)
+        SettingsWindow.show_account(account)
         return account
 
     def is_favorite(self, asset_id):

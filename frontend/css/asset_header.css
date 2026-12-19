@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Page header: thumbnail, tags, name and price (shared by the asset page and the portfolio page)
+   ========================================================================== */
+
+.asset-header {
+    display: flex;
+    align-items: center;
+    height: 112px;
+    margin-top: 11px;
+}
+
+/* small box on the left of the thumbnail with the favorite star */
+.favorite-box {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    margin-left: 140px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+}
+
+.asset-thumbnail {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+}
+
+.asset-thumbnail img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    background: transparent;
+}
+
+/* tags, name and price stacked next to the thumbnail:
+   starts at 26.1% of the page width, rows spaced proportionally to the window height */
+.asset-heading {
+    align-self: flex-start;
+    flex: 1;
+    min-width: 0;
+    margin-top: calc(var(--main-height) * 0.065 - 20px);
+    margin-left: calc(26.1% - 302px);
+    display: flex;
+    flex-direction: column;
+}
+
+.tags-area {
+    height: 18px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.asset-long-name {
+    height: 27px;
+    margin-top: calc(var(--main-height) * 0.035 - 22.5px);
+    font-size: 18px;
+    line-height: 27px;
+    color: var(--text-label);
+    display: flex;
+    align-items: baseline;  /* the ticker text sits on the same line as the name */
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+}
+
+.ticker-badge {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background-color: #1e1e24;
+    position: relative;
+    border: 1px solid #34343b;
+    padding: 3px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    line-height: 1;
+    margin-left: 9px;
+    top: -1.5px;
+}
+
+.price-area {
+    height: 27px;
+    margin-top: calc(var(--main-height) * 0.038 - 27px);
+    font-size: 25px;
+    line-height: 27px;
+    color: var(--text-strong);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.8px;
+    display: flex;
+    align-items: baseline;  /* currency and change text sit on the same line as the price */
+}
+
+.currency-area {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 6px;
+    letter-spacing: 0.4px;
+}

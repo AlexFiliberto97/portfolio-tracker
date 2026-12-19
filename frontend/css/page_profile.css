@@ -1,5 +1,6 @@
 /* ==========================================================================
    Profile window: picture, name, preferences and accounts, in a small square window
+   (the windows of the portfolios use the same styles)
    ========================================================================== */
 
 .profile-view {
@@ -19,16 +20,14 @@
 }
 
 /* --------------------------------------------------------------------------
-   Picture: on hover it's split into two halves, upload and delete
+   Picture
    -------------------------------------------------------------------------- */
 
 .profile-picture-box {
-    position: relative;
     width: 92px;
     height: 92px;
     flex-shrink: 0;
     border-radius: 50%;
-    overflow: hidden;
 }
 
 .profile-picture {
@@ -37,51 +36,21 @@
     height: 100%;
 }
 
-.picture-btn {
-    position: absolute;
-    top: 0;
-    width: 50%;
-    height: 100%;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* portfolio icon: square, with the briefcase if there isn't one */
+.portfolio-picture-box,
+.portfolio-picture-box .profile-picture {
+    border-radius: 4px;
+}
+
+.portfolio-picture-box .profile-picture svg {
+    padding: 22%;
     box-sizing: border-box;
-    border: none;
-    outline: none;
-    color: #ffffff;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
-.picture-btn svg {
-    width: 18px;
-    height: 18px;
+.portfolio-description-field {
+    flex: none;
+    margin-top: 18px;
 }
-
-.picture-upload {
-    left: 0;
-    background: rgba(59, 130, 246, 0.6);
-}
-
-/* the border is the line between the two halves */
-.picture-delete {
-    right: 0;
-    background: rgba(244, 63, 94, 0.6);
-    border-left: 2px solid var(--bg);
-}
-
-.profile-picture-box:hover .picture-btn,
-.profile-picture-box:focus-within .picture-btn:focus-visible {
-    opacity: 1;
-}
-
-.picture-upload:hover { background: rgba(59, 130, 246, 0.9); }
-.picture-delete:hover { background: rgba(244, 63, 94, 0.9); }
-
-.without-picture .picture-upload { width: 100%; }
-.without-picture .picture-delete { display: none; }
 
 /* --------------------------------------------------------------------------
    Name and preferences
@@ -192,6 +161,23 @@
     color: #ffffff;
     background: #1f1f24;
     border-color: #3a3a42;
+}
+
+.profile-btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.profile-btn-main {
+    color: var(--chart-green);
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.profile-btn-main:hover {
+    color: var(--chart-green);
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.5);
 }
 
 .profile-btn-delete {

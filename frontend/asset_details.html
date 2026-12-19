@@ -7,6 +7,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/asset_header.css">
+    <link rel="stylesheet" href="css/price_chart.css">
     <link rel="stylesheet" href="css/page_asset_details.css">
     <link rel="stylesheet" href="css/top_bar.css">
 </head>
@@ -56,6 +58,12 @@
 
     <!-- sidebar -->
     <div class="sidebar">
+        <a href="portfolio.html" class="sidebar-btn" title="Portfolio">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+        </a>
         <a href="favorites.html" class="sidebar-btn" title="Favorites">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
@@ -94,7 +102,7 @@
                 </div>
                 <div class="price-area">
                     <span id="price-value"></span>
-                    <span id="currency-area"></span>
+                    <span id="currency-area" class="currency-area"></span>
                     <span id="price-change-badge" class="change-badge"></span>
                 </div>
             </div>
@@ -269,6 +277,7 @@
 
     <script src="javascript/account_picture.js"></script>
     <script src="javascript/top_bar.js"></script>
+    <script src="javascript/find_assets.js"></script>
     <script src="javascript/search_bar.js"></script>
     <script type="module" src="javascript/page_asset_details.js"></script>
 

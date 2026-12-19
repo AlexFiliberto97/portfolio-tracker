@@ -10,12 +10,12 @@
 </head>
 <body>
 
-    <!-- content of the profile window (opened by modules/ProfileWindow.py) -->
+    <!-- content of the profile window (opened by modules/SettingsWindow.py) -->
     <div class="profile-view" id="settings-view">
         <div class="profile-header">
 
             <!-- picture: on hover it's split into upload (left, blue) and delete (right, red) -->
-            <div class="profile-picture-box" id="picture-box">
+            <div class="picture-box profile-picture-box" id="picture-box">
                 <span class="account-picture profile-picture" id="profile-picture">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
                     <circle cx="16" cy="12.5" r="5.5"></circle>
@@ -57,7 +57,7 @@
                 <select class="profile-field" id="chart-period-select"></select>
             </label>
             <label class="preference-row">
-                <span>Favorites currency</span>
+                <span>Main currency</span>
                 <select class="profile-field" id="currency-select"></select>
             </label>
         </div>
@@ -91,6 +91,8 @@
     </div>
 
     <script src="javascript/account_picture.js"></script>
+    <script src="javascript/crop_picture.js"></script>
+    <script src="javascript/settings_window.js"></script>
     <script src="javascript/page_profile.js"></script>
 
 </body>

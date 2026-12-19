@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add asset</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/page_profile.css">
+    <link rel="stylesheet" href="css/page_add_asset.css">
+</head>
+<body>
+
+    <!-- content of the window to add an asset to a portfolio (opened by modules/SettingsWindow.py) -->
+    <form class="profile-view" id="asset-form" autocomplete="off">
+        <div class="asset-field">
+            <label class="profile-caption" for="asset-input">Asset</label>
+            <input type="text" class="profile-field" id="asset-input" placeholder="Search for an asset" spellcheck="false">
+            <div class="asset-results" id="asset-results"></div>
+        </div>
+
+        <div class="purchase-fields">
+            <div class="asset-field">
+                <label class="profile-caption" for="date-input">Date</label>
+                <input type="date" class="profile-field" id="date-input" required>
+            </div>
+            <div class="asset-field">
+                <label class="profile-caption" for="quantity-input">Quantity</label>
+                <input type="number" class="profile-field" id="quantity-input" min="0" step="any" required>
+            </div>
+            <div class="asset-field">
+                <label class="profile-caption" for="price-input">Price <span id="price-currency"></span></label>
+                <input type="number" class="profile-field" id="price-input" min="0" step="any" required>
+            </div>
+        </div>
+        <span class="asset-error" id="asset-error"></span>
+
+        <div class="profile-footer">
+            <button type="submit" class="profile-btn profile-btn-main" id="add-btn" disabled>Add asset</button>
+        </div>
+    </form>
+
+    <script src="javascript/find_assets.js"></script>
+    <script src="javascript/page_add_asset.js"></script>
+
+</body>
+</html>

@@ -211,3 +211,59 @@ body {
     height: 100%;
     object-fit: cover;
 }
+
+/* --------------------------------------------------------------------------
+   Editable picture: on hover it's split into two halves, upload and delete
+   -------------------------------------------------------------------------- */
+
+.picture-box {
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.picture-btn {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.picture-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.picture-upload {
+    left: 0;
+    background: rgba(59, 130, 246, 0.6);
+}
+
+/* the border is the line between the two halves */
+.picture-delete {
+    right: 0;
+    background: rgba(244, 63, 94, 0.6);
+    border-left: 2px solid var(--bg);
+}
+
+.picture-box:hover .picture-btn,
+.picture-box:focus-within .picture-btn:focus-visible {
+    opacity: 1;
+}
+
+.picture-upload:hover { background: rgba(59, 130, 246, 0.9); }
+.picture-delete:hover { background: rgba(244, 63, 94, 0.9); }
+
+.without-picture .picture-upload { width: 100%; }
+.without-picture .picture-delete { display: none; }

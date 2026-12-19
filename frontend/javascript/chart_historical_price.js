@@ -38,8 +38,13 @@ function getFillGradient(chart, startPrice) {
     return gradient;
 }
 
+const INVESTED_COLOR = '#3b82f6';
+
 //generate chart
-export async function generate_price_chart(labels, prices, volumes, tooltip_labels) {
+//the last parameters are only used by the portfolios:
+//changes: percentages shown in the tooltip, instead of the change from the first price
+//invested: money invested in each moment, shown in the tooltip and (if show_invested is true) as a second line
+export async function generate_price_chart(labels, prices, volumes, tooltip_labels, { changes = null, invested = null, show_invested = false } = {}) {
 
     //baseline price
     const startPrice = prices[0];
@@ -147,11 +152,12 @@ export async function generate_price_chart(labels, prices, volumes, tooltip_labe
 
             //tooltip badge
             if (tooltipEl) {
-                const diffPercent = (((priceValue - startPrice) / startPrice) * 100).toFixed(2);
+                const diffPercent = (changes ? changes[index] : ((priceValue - startPrice) / startPrice) * 100).toFixed(2);
                 const sign = diffPercent >= 0 ? '+' : '';
                 const formattedPrice = format_price(priceValue);
 
                 tooltipEl.innerHTML = `${tooltip_labels[index]} &nbsp;&bull;&nbsp; <span style="color: ${accentColor};">${formattedPrice} (${sign}${diffPercent}%)</span>`;
+                if (invested) tooltipEl.innerHTML += ` &nbsp;&bull;&nbsp; <span style="color: ${INVESTED_COLOR};">Invested ${format_price(invested[index])}</span>`;
                 tooltipEl.style.borderColor = accentColor;
                 tooltipEl.style.display = 'block';
 
@@ -205,7 +211,20 @@ export async function generate_price_chart(labels, prices, volumes, tooltip_labe
                     borderWidth: 0,
                     barPercentage: 0.85,
                     yAxisID: 'yVolume'
-                }
+                },
+
+                //money invested
+                ...(show_invested ? [{
+                    type: 'line',
+                    label: 'invested',
+                    data: invested,
+                    borderColor: INVESTED_COLOR,
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    pointHoverRadius: 0,
+                    hitRadius: 0,
+                    yAxisID: 'y'
+                }] : [])
             ]
         },
         options: {

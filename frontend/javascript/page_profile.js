@@ -1,67 +1,16 @@
-//side (px) of the saved picture: the photos are cropped and resized, so the pages stay fast
-const PICTURE_SIZE = 256;
-
 //time (ms) without typing after which the name is saved
 const NAME_SAVE_DELAY = 400;
 
 const name_input = document.getElementById('name-input');
-const picture_input = document.getElementById('picture-input');
-const picture_error = document.getElementById('picture-error');
 const empty_picture = document.querySelector('#profile-picture svg').cloneNode(true);
-
-//only one view is visible: settings, accounts or delete confirmation
-function show_view(view_id) {
-    document.querySelectorAll('.profile-view').forEach(view => view.classList.toggle('invisible', view.id !== view_id));
-}
-document.querySelectorAll('[data-view]').forEach(button => {
-    button.addEventListener('click', () => show_view(button.dataset.view));
-});
 
 /* ---------------------------------- picture ---------------------------------- */
 
-//without a picture there is nothing to delete, so the upload takes the whole circle
-function show_profile_picture(picture) {
-    show_account_picture(document.getElementById('profile-picture'), picture);
-    document.getElementById('picture-box').classList.toggle('without-picture', !picture);
-}
-
-//square image (data url) with the center of the photo
-async function crop_picture(file) {
-    const photo = await createImageBitmap(file);
-    const side = Math.min(photo.width, photo.height);
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = PICTURE_SIZE;
-    const context = canvas.getContext('2d');
-    context.imageSmoothingQuality = 'high';
-    context.drawImage(photo, (photo.width - side) / 2, (photo.height - side) / 2, side, side, 0, 0, PICTURE_SIZE, PICTURE_SIZE);
-    return canvas.toDataURL('image/png');
-}
-
-//null removes the picture
+//called by settings_window.js, null removes the picture
 async function save_picture(picture) {
     const account = await window.pywebview.api.set_account_picture(picture);
     show_profile_picture(account.picture);
 }
-
-document.getElementById('change-picture-btn').addEventListener('click', () => picture_input.click());
-document.getElementById('remove-picture-btn').addEventListener('click', () => {
-    picture_error.textContent = '';
-    save_picture(null);
-});
-
-picture_input.addEventListener('change', async () => {
-    const file = picture_input.files[0];
-    if (!file) return;
-    picture_error.textContent = '';
-    let picture;
-    try {
-        picture = await crop_picture(file);
-    } catch (error) {
-        picture_error.textContent = 'This image can\'t be opened';
-    }
-    picture_input.value = '';     //so the same file can be chosen again
-    if (picture) await save_picture(picture);
-});
 
 /* ----------------------------------- name ------------------------------------ */
 
@@ -117,6 +66,7 @@ async function load_profile() {
 
     fill_select(document.getElementById('start-page-select'), [
         ['last_asset', 'Last asset opened'],
+        ['portfolio', 'Portfolio'],
         ['favorites', 'Favorites'],
         ...profile.start_assets.map(asset => [asset.asset_id, asset.asset_name])
     ], profile.preferences.start_page);

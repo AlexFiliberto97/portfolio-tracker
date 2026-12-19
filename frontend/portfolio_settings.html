@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/page_profile.css">
+</head>
+<body>
+
+    <!-- content of the portfolio window (opened by modules/SettingsWindow.py) -->
+    <div class="profile-view" id="settings-view">
+        <div class="profile-header">
+
+            <!-- icon: on hover it's split into upload (left, blue) and delete (right, red) -->
+            <div class="picture-box profile-picture-box portfolio-picture-box" id="picture-box">
+                <span class="account-picture profile-picture" id="profile-picture">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                </span>
+                <button type="button" class="picture-btn picture-upload" id="change-picture-btn" title="Upload an icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </button>
+                <button type="button" class="picture-btn picture-delete" id="remove-picture-btn" title="Delete the icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                </button>
+            </div>
+            <input type="file" class="invisible" id="picture-input" accept="image/*">
+
+            <div class="profile-name">
+                <label class="profile-caption" for="name-input">Name</label>
+                <input type="text" class="profile-field" id="name-input" maxlength="40" autocomplete="off" spellcheck="false">
+                <span class="profile-error" id="picture-error"></span>
+            </div>
+        </div>
+
+        <!-- the changes are saved immediately, a new portfolio is created with its button -->
+        <div class="profile-name portfolio-description-field">
+            <label class="profile-caption" for="description-input">Description</label>
+            <input type="text" class="profile-field" id="description-input" maxlength="120" placeholder="Optional" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="profile-footer">
+            <button type="button" class="profile-btn profile-btn-main invisible" id="create-portfolio-btn">Create portfolio</button>
+            <button type="button" class="profile-btn profile-btn-delete invisible" id="delete-portfolio-btn">Delete portfolio</button>
+        </div>
+    </div>
+
+    <!-- confirmation before deleting the portfolio -->
+    <div class="profile-view invisible" id="delete-view">
+        <div class="delete-message">
+            <span class="delete-title" id="delete-title"></span>
+            <span>All its assets will be lost. This can't be undone.</span>
+        </div>
+        <div class="profile-footer">
+            <button type="button" class="profile-btn" data-view="settings-view">Cancel</button>
+            <button type="button" class="profile-btn profile-btn-delete" id="confirm-delete-btn">Delete</button>
+        </div>
+    </div>
+
+    <script src="javascript/account_picture.js"></script>
+    <script src="javascript/crop_picture.js"></script>
+    <script src="javascript/settings_window.js"></script>
+    <script src="javascript/page_portfolio_settings.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Portfolio page: portfolio tabs, value, chart and assets owned
+   ========================================================================== */
+
+/* everything is attached to the edges of the page */
+.portfolio-content {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.portfolio-icon {
+    border-radius: 4px;
+}
+
+.portfolio-icon svg {
+    box-sizing: border-box;
+    padding: 22%;
+}
+
+/* --------------------------------------------------------------------------
+   Tabs: all the portfolios together, each one of them and the new one
+   -------------------------------------------------------------------------- */
+
+.portfolio-tabs {
+    display: flex;
+    align-items: flex-start;
+    background: #1a1a1e;
+    border-bottom: 1px solid var(--border);
+}
+
+.portfolio-tabs-list {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.portfolio-tab {
+    height: 44px;
+    max-width: 220px;
+    padding: 0 18px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border);
+    outline: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.portfolio-tab:hover,
+.portfolio-tab:focus-visible {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.portfolio-tab.active {
+    color: #ffffff;
+    background: var(--bg);
+    box-shadow: inset 0 2px 0 var(--chart-green);
+}
+
+.portfolio-tab .portfolio-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.portfolio-tab-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Name, value and buttons
+   -------------------------------------------------------------------------- */
+
+/* the space of the favorite star of the asset page is left empty, so the thumbnail is in the same place */
+.portfolio-thumbnail {
+    margin-left: 190px;
+}
+
+.portfolio-thumbnail svg {
+    width: 56px;
+    height: 56px;
+    color: #8b8b96;
+}
+
+.portfolio-description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* aligned to the right side of the chart */
+.portfolio-actions {
+    margin-left: 16px;
+    margin-right: 8%;
+    display: flex;
+    gap: 8px;
+}
+
+/* new data being loaded */
+.price-area,
+#portfolio-assets {
+    transition: opacity 0.15s ease;
+}
+
+.loading .price-area,
+.loading #portfolio-assets {
+    opacity: 0.4;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.action-btn {
+    height: 32px;
+    padding: 0 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+    color: var(--text-label);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.action-btn:hover,
+.action-btn:focus-visible {
+    color: #ffffff;
+    background: #1f1f24;
+    border-color: #3a3a42;
+}
+
+.settings-btn {
+    width: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.action-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.action-btn-main {
+    color: var(--chart-green);
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.action-btn-main:hover:not(:disabled),
+.action-btn-main:focus-visible {
+    color: var(--chart-green);
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+.action-btn-delete {
+    color: var(--red);
+}
+
+.action-btn-delete:hover,
+.action-btn-delete:focus-visible {
+    color: var(--red);
+    background: rgba(244, 63, 94, 0.12);
+    border-color: rgba(244, 63, 94, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Chart
+   -------------------------------------------------------------------------- */
+
+/* same size and position of the chart in the asset page (see css/price_chart.css) */
+.portfolio-content .chart-container {
+    width: 84%;
+    margin: calc(var(--main-height) * 0.21 - 123px) 0 var(--row-gap) 8%;
+}
+
+/* --------------------------------------------------------------------------
+   Assets owned (see css/assets_table.css)
+   -------------------------------------------------------------------------- */
+
+#holdings-table { border-top: 1px solid var(--border); }
+
+.assets-table .asset-link { padding-left: 25px; }
+
+.col-quantity { width: 110px; }
+.col-price { width: 125px; }
+.col-gain { width: 150px; }
+.col-weight { width: 90px; }
+.col-remove { width: 64px; }
+
+.gain-amount {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.gain-percentage {
+    font-size: 11px;
+}
+
+/* an asset is removed from its portfolio, not from all of them together */
+.all-portfolios .col-remove {
+    display: none;
+}
+
+.remove-btn {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+    color: #6b6b75;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.remove-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.remove-btn:hover,
+.remove-btn:focus-visible {
+    color: var(--red);
+    background: rgba(244, 63, 94, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Page without portfolios or assets
+   -------------------------------------------------------------------------- */
+
+.portfolio-empty {
+    height: calc(var(--main-height) - 160px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.portfolio-empty-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.portfolio-empty .action-btn {
+    margin-top: 10px;
+}

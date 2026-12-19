@@ -2,7 +2,9 @@ from modules import utils
 import mimetypes
 import threading
 import base64
+import glob
 import json
+import uuid
 import os
 
 # each account has its own file with all its personal data (not in the repository): data/accounts/<account_id>.json
@@ -14,6 +16,7 @@ DEFAULT_ACCOUNT_ID = "default"
 CURRENT_ACCOUNT_FILE = "current.txt"
 
 MAX_NAME_LENGTH = 40
+MAX_DESCRIPTION_LENGTH = 120
 
 # the pictures chosen in the profile window are converted to this format by its page
 PICTURE_PREFIX = "data:image/png;base64,"
@@ -26,11 +29,12 @@ def get_empty_account(account_id):
         "name": "Account",     #full name, shown in the top bar
         "picture": None,    #file name of the profile picture, in the accounts folder
         "favorites": [],    #ids of the favorite assets, in the order in which they were added
+        "portfolios": [],   #see save_portfolio, each one has the list of its purchases (see add_purchase)
         "last_asset": None,     #id of the last asset opened
         "preferences": {
-            "start_page": "last_asset",     #"last_asset", "favorites" or the id of an asset
+            "start_page": "last_asset",     #"last_asset", "favorites", "portfolio" or the id of an asset
             "chart_period": "YTD",
-            "currency": None    #currency of the prices in the favorites, None: the one of each asset
+            "currency": None    #main currency, None: the favorites keep the one of each asset
         }
     }
 
@@ -92,7 +96,7 @@ class Account:
     # delete the files of the account
     def delete(self):
         with self.lock:
-            for path in (self.path, f"{ACCOUNTS_FOLDER}/{self.account_id}_picture.png"):
+            for path in (self.path, *glob.glob(f"{glob.escape(ACCOUNTS_FOLDER)}/{self.account_id}_*.png")):
                 if os.path.exists(path):
                     os.remove(path)
 
@@ -105,16 +109,19 @@ class Account:
             with self.lock:
                 self._save({**self.data, "last_asset": asset_id})
 
-    # profile picture as a data url (the pages can't read the accounts folder), None if there isn't one
     def get_picture(self):
-        if not self.data["picture"]:
+        return self._get_image(self.data["picture"])
+
+    # image as a data url (the pages can't read the accounts folder), None if there isn't one
+    def _get_image(self, file_name):
+        if not file_name:
             return None
-        path = f"{ACCOUNTS_FOLDER}/{self.data['picture']}"
+        path = f"{ACCOUNTS_FOLDER}/{file_name}"
         try:
             with open(path, "rb") as file:
                 picture = base64.b64encode(file.read()).decode()
         except OSError as e:
-            print(f"[Accounts] profile picture not available: {e!r}")
+            print(f"[Accounts] image not available: {e!r}")
             return None
         return f"data:{mimetypes.guess_type(path)[0] or 'image/png'};base64,{picture}"
 
@@ -125,24 +132,96 @@ class Account:
             with self.lock:
                 self._save({**self.data, "name": name})
 
-    # save a new profile picture (png data url) or remove it (None)
-    def set_picture(self, picture):
-        file_name = f"{self.account_id}_picture.png"
+    # save an image (png data url) or remove it (None), returns its file name
+    def _save_image(self, image_id, image):
+        file_name = f"{self.account_id}_{image_id}.png"
         path = f"{ACCOUNTS_FOLDER}/{file_name}"
+        if image is None:
+            if os.path.exists(path):
+                os.remove(path)
+            return None
+        if not image.startswith(PICTURE_PREFIX):
+            raise ValueError("The image must be a png")
+        content = base64.b64decode(image[len(PICTURE_PREFIX):], validate=True)
+        os.makedirs(ACCOUNTS_FOLDER, exist_ok=True)
+        with open(f"{path}.tmp", "wb") as file:
+            file.write(content)
+        os.replace(f"{path}.tmp", path)
+        return file_name
+
+    # change the profile picture (None removes it)
+    def set_picture(self, picture):
         with self.lock:
-            if picture is None:
-                self._save({**self.data, "picture": None})
-                if os.path.exists(path):
-                    os.remove(path)
-                return
-            if not picture.startswith(PICTURE_PREFIX):
-                raise ValueError("The profile picture must be a png")
-            content = base64.b64decode(picture[len(PICTURE_PREFIX):], validate=True)
-            os.makedirs(ACCOUNTS_FOLDER, exist_ok=True)
-            with open(f"{path}.tmp", "wb") as file:
-                file.write(content)
-            os.replace(f"{path}.tmp", path)
-            self._save({**self.data, "picture": file_name})
+            self._save({**self.data, "picture": self._save_image("picture", picture)})
+
+    # portfolios without their purchases, with the icon as a data url
+    def get_portfolios(self):
+        return [{
+            "portfolio_id": portfolio["portfolio_id"],
+            "name": portfolio["name"],
+            "description": portfolio["description"],
+            "icon": self._get_image(portfolio["icon"])
+        } for portfolio in self.data["portfolios"]]
+
+    # purchases of a portfolio, or of all of them (None)
+    def get_purchases(self, portfolio_id=None):
+        return [
+            purchase for portfolio in self.data["portfolios"] if portfolio_id in (None, portfolio["portfolio_id"])
+            for purchase in portfolio["purchases"]
+        ]
+
+    # create a portfolio (id None) or change an existing one, returns its id
+    def save_portfolio(self, portfolio_id, name, description, icon):
+        name = " ".join(name.split())[:MAX_NAME_LENGTH].strip()
+        if not name:
+            raise ValueError("The portfolio must have a name")
+        description = " ".join(description.split())[:MAX_DESCRIPTION_LENGTH].strip()
+        with self.lock:
+            is_new = portfolio_id is None
+            if is_new:
+                portfolio_id = uuid.uuid4().hex[:8]
+            elif not self._has_portfolio(portfolio_id):
+                raise ValueError("The portfolio doesn't exist")
+            info = {
+                "portfolio_id": portfolio_id,
+                "name": name,
+                "description": description,
+                "icon": self._save_image(f"portfolio_{portfolio_id}", icon)
+            }
+            if is_new:
+                self._save({**self.data, "portfolios": [*self.data["portfolios"], {**info, "purchases": []}]})
+            else:
+                self._update_portfolio(portfolio_id, lambda portfolio: {**portfolio, **info})
+        return portfolio_id
+
+    def delete_portfolio(self, portfolio_id):
+        with self.lock:
+            portfolios = [portfolio for portfolio in self.data["portfolios"] if portfolio["portfolio_id"] != portfolio_id]
+            if len(portfolios) < len(self.data["portfolios"]):
+                self._save({**self.data, "portfolios": portfolios})
+                self._save_image(f"portfolio_{portfolio_id}", None)
+
+    # purchase: asset_id, date (YYYY-MM-DD), quantity, price (of a unit) and its currency
+    def add_purchase(self, portfolio_id, purchase):
+        with self.lock:
+            if not self._has_portfolio(portfolio_id):
+                raise ValueError("The portfolio doesn't exist")
+            self._update_portfolio(portfolio_id, lambda portfolio: {**portfolio, "purchases": [*portfolio["purchases"], purchase]})
+
+    # remove all the purchases of an asset
+    def remove_portfolio_asset(self, portfolio_id, asset_id):
+        with self.lock:
+            self._update_portfolio(portfolio_id, lambda portfolio: {
+                **portfolio, "purchases": [purchase for purchase in portfolio["purchases"] if purchase["asset_id"] != asset_id]
+            })
+
+    def _has_portfolio(self, portfolio_id):
+        return any(portfolio["portfolio_id"] == portfolio_id for portfolio in self.data["portfolios"])
+
+    def _update_portfolio(self, portfolio_id, update):
+        self._save({**self.data, "portfolios": [
+            update(portfolio) if portfolio["portfolio_id"] == portfolio_id else portfolio for portfolio in self.data["portfolios"]
+        ]})
 
     def is_favorite(self, asset_id):
         return asset_id in self.data["favorites"]

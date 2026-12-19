@@ -1,4 +1,5 @@
 import { format_price } from './format_price.js';
+import { create_element, create_asset_cell, get_change_class } from './assets_table.js';
 
 //order of the change columns
 const CHANGE_PERIODS = ['1D', '1W', '1M', 'YTD', '1Y'];
@@ -9,13 +10,6 @@ const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 
 const favorites_table = document.getElementById('favorites-table');
 const favorites_rows = document.getElementById('favorites-rows');
-
-function create_element(tag, class_name, text = '') {
-    const element = document.createElement(tag);
-    element.className = class_name;
-    element.textContent = text;
-    return element;
-}
 
 //the message is shown instead of the table if there are no favorites
 function update_visibility() {
@@ -28,7 +22,7 @@ function create_star_cell(asset, row) {
     const button = create_element('button', 'favorite-btn active');
     button.type = 'button';
     button.title = 'Remove from favorites';
-    button.append(document.querySelector('.sidebar-btn svg').cloneNode(true));
+    button.append(document.querySelector('.sidebar-btn[title="Favorites"] svg').cloneNode(true));
     button.addEventListener('click', async (event) => {
         event.stopPropagation();     //the click on the row opens the asset
         await window.pywebview.api.set_favorite(asset.asset_id, false);
@@ -37,23 +31,6 @@ function create_star_cell(asset, row) {
     });
     const cell = create_element('td', 'col-star');
     cell.append(button);
-    return cell;
-}
-
-function create_asset_cell(asset, url) {
-    const image = document.createElement('img');
-    image.src = asset.asset_thumbnail;
-    image.alt = '';
-    const text = create_element('span', 'asset-text');
-    const ticker = create_element('span', 'asset-ticker', asset.asset_ticker);
-    ticker.insertAdjacentHTML('beforeend', asset.html_tags.join(''));
-    text.append(ticker, create_element('span', 'asset-name', asset.asset_name));
-    const link = create_element('a', 'asset-link');
-    link.href = url;
-    link.title = asset.asset_name;
-    link.append(image, text);
-    const cell = create_element('td', 'col-asset');
-    cell.append(link);
     return cell;
 }
 
@@ -72,12 +49,6 @@ function create_row(asset) {
         create_element('td', 'col-trend')
     );
     return row;
-}
-
-function get_change_class(change) {
-    if (change == null) return 'value-missing';
-    if (change === 0) return '';
-    return change > 0 ? 'change-up' : 'change-down';
 }
 
 //line with the prices of the last month, green or red like the 1M change
